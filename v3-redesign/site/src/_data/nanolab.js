@@ -417,6 +417,6 @@ module.exports = {
   gltf: P.model.src, rootId: ROOT, parts, partById, panel, mountTree, bom: drawingBom, needs, filters, inferred, SUBSYSTEMS,
   documented: P.parts.length, total: parts.length, cards: parts.filter((p) => !p.folded).length, inModel: parts.filter((p) => p.hasMesh).length,
   explodeCount: explodeUnits.length, renderFrames: FRAMES,
-  clientJson: JSON.stringify(client),
+  clientJson: JSON.stringify(client).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026"),
   nodeCount: nodes.length,
 };
