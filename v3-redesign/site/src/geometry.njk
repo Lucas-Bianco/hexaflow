@@ -1,0 +1,226 @@
+---
+layout: false
+permalink: geometry.html
+navId: geometry
+title: "Biomimicry & Geometry"
+description: "How a thorny devil lizard's grooved skin became a printed hexagonal capillary dome: why hexagons, and how high capillary action can lift water."
+---
+{% extends "layouts/base.njk" %}
+{% from "components.njk" import figure, marked, datatable, slot, assetslot, counter, hl, sidenote, sechead, stamp %}
+{% block main %}
+
+  <section class="opening short dark" aria-labelledby="title">
+    <img src="{{ '/assets/images/project-15.jpg' | url }}" alt="Top view of the printed hexagonal capillary dome seated in a square plate with four gold heat-set inserts" width="4000" height="1848">
+    <div class="opening-text">
+      <p class="label">Science &middot; Design</p>
+      <h1 id="title">Biomimicry &amp; Geometry</h1>
+      <p class="dek">The unique geometry of our water delivery system efficiently utilizes capillary action and its amplified uses in microgravity. The channels take their cue from a lizard that moves water across its skin with no pump at all.</p>
+    </div>
+    <p class="credit">The printed hexagonal capillary dome, seen from above. Photo: HexaFlow team.</p>
+  </section>
+
+  <div class="sheet">
+    <p class="pagehead"><span>HexaFlow &middot; Biomimicry &amp; Geometry</span><span>page {{ ('geometry' | neighbors).index | pad2 }} of {{ ('geometry' | neighbors).total }}</span></p>
+
+    <!-- 1 Biomimicry -->
+    <section class="wrap sec" id="biomimicry" aria-labelledby="bio-h">
+      {{ sechead("&sect; 1 &middot; Biomimicry", "Inspired by the thorny devil lizard", "bio-h") }}
+      <div class="two">
+        <div class="prose">
+          <p class="lede">The HexaFlow water delivery system draws from the <em>Moloch horridus</em>, the thorny devil lizard, which uses capillary action to transport water through microscopic grooved patterns on its skin. The honeycomb-like geometry of its scales passively moves water from any surface contact point directly to its mouth, with no muscular effort.</p>
+          <p>The idea came from Nate, who saw the thorny devil on <em>Wild Kratts</em> while the team was reconsidering hydroponics. Its grooved skin moves water by capillary action, against gravity, with no pump. That single observation rerouted the whole project toward a passive hex channel lattice.</p>
+          <p>HexaFlow replicates this hexagonal channel geometry at a functional scale using SLA 3D printing with resin. Resin is a polar material, so it bonds to water more strongly than water bonds to itself. That stronger adhesion is what drives efficient capillary transport through the hex network, and it lets the system hold water even when fully inverted.</p>
+          <p>Only the critical hex dome is SLA-printed in resin. The body is FDM, keeping cost and weight down where the polar adhesion is not load-bearing.</p>
+          
+        </div>
+        <div>
+          {{ figure("geometry-1.jpg", "Electron micrographs of thorny devil skin with a hexagon geometry diagram", 850, 780, "Fig. 1", "The lizard&rsquo;s skin under the electron microscope, with the channel geometry drawn as a hexagon lattice in the last panel. Micrographs and geometry from the skin morphology study cited in Sources.", "Figure from the skin morphology study (ResearchGate), see Sources.", '[{"t":"circle","x":24,"y":22,"rx":10,"ry":11},{"t":"circle","x":74,"y":24,"rx":13,"ry":14,"wait":0.1},{"t":"arrow","x1":74,"y1":40,"x2":76,"y2":66,"bend":0.2,"wait":0.05},{"t":"label","x":52,"y":90,"text":"grooves,\\nas a lattice"}]', 12, cls="photo fig") }}
+        </div>
+      </div>
+
+      <h3 class="ladder-h" id="morph-h">From skin to printed part</h3>
+      <div class="two even morph-two">
+        <div class="prose order-2"><p>Move the slider and the micrograph fades into the CAD of the dome the team printed. The hexagon drawn in the last panel of Fig. 1 is the one on the dome.</p><p>The slider does one small sweep the first time it scrolls into view, then it is yours.</p>{{ slot("Nate", "what it felt like to see the lizard geometry become a part") }}</div>
+      <div class="morph" data-morph>
+        <div class="morph-static two even">
+          {{ figure("geometry-1.jpg", "Electron micrographs of thorny devil skin with a hexagon geometry diagram", 850, 780, "Fig. 2a", "Skin of the thorny devil.", "", "", 7, cls="photo", dev=false) }}
+          {{ figure("geometry-2.jpg", "CAD render of the hexagonal capillary dome on a square plate", 873, 793, "Fig. 2b", "CAD render of the hexagonal capillary dome on a square plate.", "CAD: HexaFlow team.", "", 7, cls="photo", dev=false) }}
+        </div>
+        <figure class="morph-live">
+          <svg class="morph-svg" viewBox="0 0 870 790" role="img" aria-label="A picture that blends from the electron micrograph of lizard skin to the CAD render of the hexagonal dome as you move the slider" focusable="false">
+            <rect width="870" height="790" fill="#fff"/>
+            <image class="morph-a" href="{{ '/assets/images/geometry-1.jpg' | url }}" width="870" height="790" preserveAspectRatio="xMidYMid meet" opacity="1"/>
+            <image class="morph-b" href="{{ '/assets/images/geometry-2.jpg' | url }}" width="870" height="790" preserveAspectRatio="xMidYMid meet" opacity="0"/>
+          </svg>
+          <div class="morph-ctl">
+            <label for="morph-r"><span class="hand">skin</span></label>
+            <input id="morph-r" type="range" min="0" max="100" step="1" value="0" aria-valuetext="Skin micrograph">
+            <label for="morph-r"><span class="hand">printed dome</span></label>
+          </div>
+          <figcaption><span class="fn">Fig. 2</span><span class="morph-cap">Skin micrograph, from the skin morphology study.</span></figcaption>
+        </figure>
+      </div></div>
+    </section>
+
+    <!-- 2 Capillary physics -->
+    <section class="wrap sec" id="capillary-rise" aria-labelledby="cap-h">
+      {{ sechead("&sect; 2 &middot; Capillary physics", "Water that climbs in free-fall", "cap-h") }}
+      <div class="prose">
+        <p class="lede">The rise below was measured on the local drop rig (14 ft, about 0.9 s of free fall), not at NASA Glenn: a {{ hl("14.7 mm mean rise") }} across nine drops, a 10.12 mL saturated channel capacity, and a 0.51 mm channel width. No pump, no gravity required.</p>
+      </div>
+      <div class="nums">
+        {{ counter(14.7, 1, "mm", "Mean capillary rise", "measured on the local rig (14 ft), not NASA Glenn; Suite B", '[{"t":"circle","x":48,"y":50,"rx":52,"ry":56}]', 11) }}
+        {{ counter(10.12, 2, "mL", "Channel capacity", "fully saturated") }}
+        {{ counter(0.51, 2, "mm", "Channel width", "0.020 in gap") }}
+        {{ counter(9, 0, "", "Local-rig drop tests", "Suite B, 14 ft, not NASA Glenn") }}
+      </div>
+      <div class="prose">
+        <p>Total channel capacity is 10.12 mL (precisely 10.1155 mL) when fully saturated, roughly 10 minutes of constant flow at the 1 mL/min long-term pump rate to saturate. The drop-test pump runs at 150 mL/min to fill as much of that capacity as it can inside the 2.2 s drop window.</p>
+        {% call sidenote("which window?") %}The 5.18 s is the window the pump was sized for. The NASA Glenn tower the team used gives 2.2 s. See Aeroponics and Drop Testing.{% endcall %}
+      </div>
+
+      <h3 class="ladder-h" id="explore-h">How high can water climb?</h3>
+      <div class="prose">
+        <p>This explorer uses Jurin&rsquo;s law, the textbook formula for how high water rises in a thin tube. It is a model of an ideal tube, so it shows how the answer changes when you change the channel width or the gravity. It does not describe our hardware.</p>
+      </div>
+      <div class="panel explore" id="explore" data-explore aria-labelledby="explore-h">
+        <div class="explore-fig">
+          <svg id="ex-svg" viewBox="0 0 320 400" role="img" aria-label="A thin vertical channel dipping into a pool of water, with the water column rising to the height the formula gives" focusable="false"></svg>
+        </div>
+        <div class="explore-ctl">
+          <p class="label acc">Textbook model, not our measurement</p>
+          <p class="formula" aria-label="h equals two gamma cosine theta divided by rho g r">h = 2&gamma; cos &theta; / (&rho; g r)</p>
+          <div class="ctl">
+            <label for="ex-w">Channel width <output id="ex-w-o" for="ex-w">0.51 mm</output></label>
+            <input type="range" id="ex-w" min="0.30" max="1.00" step="0.01" value="0.51">
+            <div class="tickrow"><span class="hand t51">our channels, 0.51 mm</span><button type="button" class="seg" id="ex-snap">Snap to 0.51</button></div>
+          </div>
+          <div class="ctl">
+            <label for="ex-g">Gravity <output id="ex-g-o" for="ex-g">1.00 g</output></label>
+            <input type="range" id="ex-g" min="0" max="1" step="0.01" value="1">
+            <div class="tickrow"><span class="mono">1 g is Earth</span><button type="button" class="seg" id="ex-g0">Go to 0 g</button></div>
+          </div>
+          <div class="ctl">
+            <label for="ex-a">Contact angle <output id="ex-a-o" for="ex-a">30&deg;</output></label>
+            <input type="range" id="ex-a" min="0" max="80" step="1" value="30">
+            <div class="tickrow"><span class="mono">assumed, not measured</span></div>
+          </div>
+          <p class="readout"><span>Rise <b id="ex-h">50.5 mm</b></span><span>Channel radius <b id="ex-r">0.255 mm</b></span><span>g <b id="ex-gv">9.81 m/s&sup2;</b></span></p>
+          <p class="ex-words" id="ex-words" aria-live="polite">At 1 g with these settings the formula gives a rise of 50.5 mm.</p>
+        </div>
+      </div>
+      <p class="cap"><span class="fn">Fig. 3</span>Drawing shows the first 100 mm of the channel. Constants: water at 20 &deg;C, surface tension &gamma; = 0.0728 N/m, density &rho; = 998 kg/m&sup3;, g = 9.81 m/s&sup2; &times; the gravity slider, radius r = half the channel width. The contact angle &theta; is an assumed 30&deg;: the team has not measured it for the printed resin, so it is a slider. The model treats the channel as a round tube; ours are hexagonal, so read it as a trend, not a prediction. The 14.7 mm in the counter above is a different thing: a rise over a short free-fall, not a height that the water settles at.</p>
+
+      {% set rows = [
+        ["0.30 mm", "85.9 mm"],
+        ["0.51 mm (ours)", "50.5 mm"],
+        ["1.00 mm", "25.8 mm"]
+      ] %}
+      {{ datatable(1, "Worked values from the model at 1 g, contact angle 30&deg; (textbook model, not our measurement). At 0 g the formula has no gravity term to stop the water, so it predicts no limit: capillary flow would continue until the channel ends.", ["Channel width", "Model rise at 1 g"], rows) }}
+      {{ slot("Nate", "what the 14.7 mm tells you that the formula cannot") }}
+    </section>
+
+    <!-- 3 Hex geometry -->
+    <section class="wrap sec" id="hex-geometry" aria-labelledby="hex-h">
+      {{ sechead("&sect; 3 &middot; Hex geometry", "Why hexagons", "hex-h") }}
+      <div class="prose">
+        <p class="lede">The thorny devil&rsquo;s scales are a honeycomb, and the team copied that geometry literally. Hexagons were chosen for what they do: they tile a surface with the least wall for the most interior, which is exactly what a capillary channel wants. At NASA&rsquo;s Preliminary Design Review the reviewer called the hexagonal shape and thorny-devil method &ldquo;terrific.&rdquo; Peer teams warned that wicking may not behave the same way in microgravity, a note that shaped the next six months of testing.</p>
+      </div>
+      <ol class="why" aria-label="Four reasons for hexagons">
+        <li><span class="hand">01</span><h4>Tessellation with no gaps</h4><p>Hexagons tile a plane completely, unlike circles or squares packed on a grid. Every wall is a shared channel, so no resin is wasted on dead material between cells.</p></li>
+        <li><span class="hand">02</span><h4>Shortest wall per area</h4><p>Of all shapes that tessellate, the hexagon has the least perimeter for a given area. Less channel wall means more water contact per unit of resin, maximizing capillary force for a fixed print volume.</p></li>
+        <li><span class="hand">03</span><h4>Isotropic distribution</h4><p>A hex lattice spreads water equally in six directions across the dome. A square grid would favor two axes and leave corners dry. The hex matches the radial symmetry of a water droplet hitting the center.</p></li>
+        <li><span class="hand">04</span><h4>Matched to the biology</h4><p>The thorny devil itself uses honeycomb-scale geometry, so the capillary physics transfer directly from lizard skin to the printed dome. The copy is literal.</p></li>
+      </ol>
+
+      <h3 class="ladder-h" id="toy-h">Try it: the same area, three shapes</h3>
+      <div class="prose"><p>Each shape below encloses the same area. The tool tiles them and counts the dead space between channels and the wall each channel needs. The numbers are for one channel of area 1 in arbitrary units, so they hold at any size.</p></div>
+      <div class="panel toy" id="toy" data-toy aria-labelledby="toy-h">
+        <div class="toy-ctl" role="group" aria-label="Tiling options">
+          <div class="seg-group" role="group" aria-label="What to show">
+            <button type="button" class="seg" data-mode="gaps" aria-pressed="true">Show gaps</button>
+            <button type="button" class="seg" data-mode="walls" aria-pressed="false">Show walls</button>
+          </div>
+          <div class="seg-group" role="group" aria-label="How circles are packed">
+            <button type="button" class="seg" data-pack="grid" aria-pressed="true">Circles on a grid</button>
+            <button type="button" class="seg" data-pack="close" aria-pressed="false">Circles packed closest</button>
+          </div>
+        </div>
+        <div class="tiles">
+          <figure><svg class="tile-svg" id="tile-circle" viewBox="0 0 240 180" role="img" aria-label="Circles tiling a region, with gaps between them" focusable="false"></svg><figcaption><span class="fn">Circles</span><span id="tc-note">gap 21.5% of the tile</span></figcaption></figure>
+          <figure><svg class="tile-svg" id="tile-square" viewBox="0 0 240 180" role="img" aria-label="Squares tiling a region with no gaps" focusable="false"></svg><figcaption><span class="fn">Squares</span><span>no gap</span></figcaption></figure>
+          <figure><svg class="tile-svg" id="tile-hex" viewBox="0 0 240 180" role="img" aria-label="Hexagons tiling a region with no gaps" focusable="false"></svg><figcaption><span class="fn">Hexagons</span><span>no gap</span></figcaption></figure>
+        </div>
+        <p class="ex-words" id="toy-words" aria-live="polite">A hexagon needs 6.9% less wall than a square of the same area, and 47.5% less than a circle, because neighbouring hexagons share every wall. A circle has the shortest outline of the three, but circles cannot share walls and they leave gaps.</p>
+      </div>
+      {% set trows = [
+        ["Circles on a grid", "1.273", "0.273", "21.5%", "3.545", "3.545"],
+        ["Circles packed closest", "1.103", "0.103", "9.3%", "3.545", "3.545"],
+        ["Squares", "1.000", "0.000", "0.0%", "2.000", "4.000"],
+        ["Hexagons", "1.000", "0.000", "0.0%", "1.861", "3.722"]
+      ] %}
+      <div class="tablewrap">
+        <table class="data" id="toy-table">
+          <caption><b>Table 2</b>One channel of area 1, in arbitrary units. Tile area is the area one channel uses once the gaps are counted. Wall per channel counts each wall shared by two neighbours once. Squares and hexagons share walls; circles only touch at points, so each keeps its whole outline.</caption>
+          <thead><tr><th scope="col">Shape</th><th scope="col">Tile area</th><th scope="col">Gap per channel</th><th scope="col">Gap, % of tile</th><th scope="col">Wall per channel</th><th scope="col">Outline of one channel</th></tr></thead>
+          <tbody>
+            {% for r in trows %}<tr data-row="{{ loop.index0 }}"><th scope="row">{{ r[0] }}</th><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td><td class="v nw">{{ r[4] }}</td><td>{{ r[5] }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="ladder-h">Channel geometry</h3>
+      <dl class="facts five">
+        <div><dt>Side-to-side</dt><dd>0.167 in<small>4.24 mm</small></dd></div>
+        <div><dt>Side length</dt><dd>0.100 in<small>2.54 mm</small></dd></div>
+        <div><dt>Channel depth</dt><dd>0.050 in<small>1.27 mm</small></dd></div>
+        <div><dt>Channel width</dt><dd>0.51 mm</dd></div>
+        <div><dt>Gap between channels</dt><dd>0.51 mm<small>0.020 in</small></dd></div>
+      </dl>
+      <div class="prose"><p>The hexagons are spaced 0.020 in (0.51 mm) apart, and that gap is the capillary channel the water travels through. The polar adhesion of the resin, stronger than water-to-water cohesion, is what holds the water in the channels when the dome is inverted.</p></div>
+    </section>
+
+    <!-- 4 The TDC -->
+    <section class="wrap sec" id="the-tdc" aria-labelledby="tdc-h">
+      {{ sechead("&sect; 4 &middot; The TDC", "From a lizard to a printed part", "tdc-h") }}
+      {{ stamp("22 Oct 2025") }}
+      <div class="two">
+        <div class="prose">
+          <p class="lede">After the pivot on 22 October 2025, Nate prototyped the &ldquo;Moloch Horridus Water System&rdquo; in SolidWorks in two sizes. It worked, in his words, &ldquo;miraculously well,&rdquo; so the team renamed the core the TDC, short for Thorny-Devil Capillary.</p>
+          <p>The two-size prototype became the V2 assembly that now sits inside the nanolab: a resin hex dome on a 3D-printed frame, with channels 0.51 mm across and spaced 0.51 mm apart.</p>
+          <p>The 3D model of the TDC lives on <a href="{{ '/nanolab.html' | url }}">The Nanolab</a>; its CAD files and drawings are on <a href="{{ '/cad.html' | url }}">CAD &amp; Drawings</a>.</p>
+          {{ slot("Nate", "what the first prototype looked like and what &ldquo;miraculously well&rdquo; meant that day") }}
+        </div>
+        {{ figure("project-4.jpg", "Black printed shelf frame with the hexagon dome on top and white shelves inside", 1536, 2048, "Fig. 4", "A resin hex dome on a 3D-printed frame. Which version this is was not recorded.", "Photo: HexaFlow team.", '[{"t":"circle","x":50,"y":14,"rx":30,"ry":8},{"t":"label","x":4,"y":38,"text":"resin hex dome"},{"t":"arrow","x1":26,"y1":33,"x2":38,"y2":19,"bend":-0.2}]', 5, cls="photo fig tall") }}
+      </div>
+      <h3 class="ladder-h">The channels in print</h3>
+      <div class="photos two-up">
+        {{ figure("project-15.jpg", "Top view of the printed hexagonal capillary dome seated in a square plate with four gold heat-set inserts", 4000, 1848, "Fig. 5", "The printed dome, from above. The four gold pieces are heat-set inserts.", "Photo: HexaFlow team.", '[{"t":"circle","x":50,"y":50,"rx":23,"ry":43},{"t":"label","x":76,"y":20,"text":"the hex lattice,\\nprinted"},{"t":"arrow","x1":79,"y1":34,"x2":67,"y2":46,"bend":0.2}]', 15, cls="photo wide") }}
+        {{ figure("geometry-2.jpg", "CAD render of the hexagonal capillary dome on a square plate", 873, 793, "Fig. 6", "CAD render of the same dome on a square plate.", "CAD: HexaFlow team.", "", 5, photo=false, cls="photo") }}
+      </div>
+
+      {% set specs = [
+        ["Channel capacity", "10.12 mL", "Precisely 10.1155 mL when fully saturated. About 10 min at the 1 mL/min long-term pump rate to saturate."],
+        ["Hex spacing", "0.51 mm", "0.020 in gap between hexagons: the capillary channel."],
+        ["Side-to-side", "0.167 in", "4.24 mm hex span with a 0.100 in (2.54 mm) side length."],
+        ["Channel depth", "0.050 in", "1.27 mm etched channel depth across the dome."],
+        ["Manufacturing", "SLA resin dome", "Polar resin hex dome on an FDM body. Only the critical dome is SLA-printed."],
+        ["Surface property", "Polar resin", "Stronger water adhesion than water-to-water cohesion is what drives the capillary flow."],
+        ["Gravity required", "None", "Capillary action works in microgravity environments, which is the whole point."],
+        ["Inversion test", "Passes", "The system retains water at proper scale even when fully inverted."]
+      ] %}
+      <div class="tablewrap">
+        <table class="data">
+          <caption><b>Table 3</b>Technical specifications of the TDC.</caption>
+          <thead><tr><th scope="col">Property</th><th scope="col">Value</th><th scope="col">Detail</th></tr></thead>
+          <tbody>{% for r in specs %}<tr><th scope="row">{{ r[0] }}</th><td class="v">{{ r[1] }}</td><td class="n">{{ r[2] }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      <div class="note-box">
+        <p class="mono">Source</p>
+        <p>Skin morphology study of <em>Moloch horridus</em> via ResearchGate, and capillary channel geometry and polar adhesion principles adapted for SLA resin fabrication. Full list on <a href="{{ '/sources.html' | url }}">Sources &amp; Credits</a>.</p>
+      </div>
+    </section>
+  </div>
+{% endblock %}

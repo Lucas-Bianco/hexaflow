@@ -1,0 +1,17 @@
+[
+  { "from": "process", "to": "journey.html" },
+  { "from": "prototyping", "to": "journey.html" },
+  { "from": "geometry", "to": "geometry.html" },
+  { "from": "secondary-substrates", "to": "substrates.html" },
+  { "from": "substrate-covers", "to": "substrates.html#covers" },
+  { "from": "aeroponics", "to": "aeroponics.html" },
+  { "from": "ai-control", "to": "ai-control.html" },
+  { "from": "user-interface", "to": "ai-control.html#web-interface" },
+  { "from": "assembly", "to": "nanolab.html" },
+  { "from": "modular-enclosure", "to": "nanolab.html#modular" },
+  { "from": "bom", "to": "nanolab.html#parts" },
+  { "from": "cad-drawings", "to": "cad.html" },
+  { "from": "drop-testing", "to": "drop-testing.html" },
+  { "from": "full-project-photos", "to": "gallery.html" },
+  { "from": "sources", "to": "sources.html" }
+]

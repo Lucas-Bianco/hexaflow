@@ -1,0 +1,101 @@
+{
+  "title": "HexaFlow",
+  "tagline": "build log",
+  "school": "Tri-County RVTHS",
+  "contactEmail": "tcnanolab@gmail.com",
+  "projectStart": {
+    "iso": "2025-09",
+    "label": "September 2025"
+  },
+  "groups": [
+    {
+      "id": "story",
+      "label": "Story",
+      "pages": [
+        {
+          "id": "home",
+          "label": "Home",
+          "file": "index.html"
+        },
+        {
+          "id": "mission",
+          "label": "Mission",
+          "file": "mission.html"
+        },
+        {
+          "id": "journey",
+          "label": "Design Journey",
+          "file": "journey.html"
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "Science",
+      "pages": [
+        {
+          "id": "geometry",
+          "label": "Biomimicry & Geometry",
+          "file": "geometry.html"
+        },
+        {
+          "id": "substrates",
+          "label": "Substrates",
+          "file": "substrates.html"
+        },
+        {
+          "id": "aeroponics",
+          "label": "Aeroponics",
+          "file": "aeroponics.html"
+        },
+        {
+          "id": "ai",
+          "label": "AI Vision & Control",
+          "file": "ai-control.html"
+        }
+      ]
+    },
+    {
+      "id": "hardware",
+      "label": "Hardware",
+      "pages": [
+        {
+          "id": "nanolab",
+          "label": "The Nanolab",
+          "file": "nanolab.html"
+        },
+        {
+          "id": "cad",
+          "label": "CAD & Drawings",
+          "file": "cad.html"
+        },
+        {
+          "id": "drop",
+          "label": "Drop Testing",
+          "file": "drop-testing.html"
+        }
+      ]
+    },
+    {
+      "id": "people",
+      "label": "People",
+      "pages": [
+        {
+          "id": "team",
+          "label": "Meet the Team",
+          "file": "team.html"
+        },
+        {
+          "id": "gallery",
+          "label": "Gallery",
+          "file": "gallery.html"
+        },
+        {
+          "id": "sources",
+          "label": "Sources & Credits",
+          "file": "sources.html"
+        }
+      ]
+    }
+  ]
+}

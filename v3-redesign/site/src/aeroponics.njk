@@ -1,0 +1,298 @@
+---
+layout: false
+permalink: aeroponics.html
+navId: aeroponics
+title: "Aeroponics"
+description: "Why the team went aeroponic, and how water gets from the reservoir through the pump, the injector and the hexagonal channels to the roots."
+---
+{% extends "layouts/base.njk" %}
+{% from "components.njk" import figure, marked, datatable, slot, assetslot, counter, hl, sidenote, sechead, stamp %}
+{% block main %}
+{% set pump = bom.pumpSpecs %}
+
+  <section class="opening short dark" aria-labelledby="title">
+    <img src="{{ '/assets/images/project-4.jpg' | url }}" alt="Black printed shelf frame with the hexagon dome on top and white shelves inside" width="1536" height="2048">
+    <div class="opening-text">
+      <p class="label">Science &middot; Biology</p>
+      <h1 id="title">Aeroponics</h1>
+      <p class="dek">Plants suspended in air, roots drinking directly from the hexagonal channel system. Aeroponics is the growing method we researched and designed the Nanolab around. We have not grown a plant in the Nanolab yet; that is a next step.</p>
+    </div>
+    <p class="credit">The hexagon dome on its printed frame. Photo: HexaFlow team.</p>
+  </section>
+
+  <div class="sheet">
+    <p class="pagehead"><span>HexaFlow &middot; Aeroponics</span><span>page {{ ('aeroponics' | neighbors).index | pad2 }} of {{ ('aeroponics' | neighbors).total }}</span></p>
+
+    <!-- 1 Why aeroponic -->
+    <section class="wrap sec" id="why-aeroponic" aria-labelledby="why-h">
+      {{ sechead("&sect; 1 &middot; The pivot", "Why aeroponic over hydroponic", "why-h") }}
+      {{ stamp("22 Oct 2025") }}
+      <div class="two">
+        <div class="prose">
+          <p class="lede">The team tested eight substrate materials in October. Nearly all of them grew mould; only pine bark produced any growth at all. On 22 October the team abandoned growing media entirely and went aeroponic. The pivot was driven by a simple insight: {{ hl("with no growing medium, there is nothing to stay wet") }}, which the research we read links to a lower risk of root rot.</p>
+          <p>The plan for microgravity is for a plant to sit on the TDC Delivery System with its roots drawing water directly from the channel system, sidestepping the complications of substrate-water interaction in zero gravity. The AI vision model is designed to read root moisture from the camera feed and water only when the roots look dry.</p>
+          <p><strong>Where this stands:</strong> this project was built mainly to study how water moves in microgravity. Keeping a living plant healthy is still untested: even with watering, a plant could still fail from too little water or from root rot. Growing a plant in the Nanolab is next steps, and this page shows the research behind that plan, not results.</p>
+          <p>The root-zone oxygen rationale is straightforward. In aeroponics, roots hang suspended in air rather than buried in a wet medium. That gives them maximum exposure to O2 and CO2, which the aeroponics research we read links to faster growth than roots in waterlogged substrate. We have not measured this ourselves.</p>
+          {{ slot("Sabrina", "what changed your mind about growing media on the day of the pivot") }}
+        </div>
+        <div>
+          {{ counter(98, 0, "%", "Water savings vs. traditional growing", "LettUs Grow&rsquo;s figure, not our measurement", '[{"t":"circle","x":30,"y":50,"rx":40,"ry":56}]', 13) }}
+          <div class="note-box">
+            <p class="mono">Root-zone oxygen</p>
+            <p>Roots hang in air with maximum oxygen exposure. Enhanced atmospheric gas exchange (O2 and CO2) drives accelerated growth compared to medium-bound roots that are starved of oxygen in waterlogged substrate.</p>
+          </div>
+          <div class="note-box">
+            <p class="mono">Modular reservoir</p>
+            <p>The customizable water and nutrient reservoir is built from recycled plastic, VEX fittings, and heat-sealed seams. A modular design that scales across HexaFlow configurations and future expansion.</p>
+          </div>
+        </div>
+      </div>
+
+      {% set alts = [
+        ["Ebb-and-Flow", "Flood 15 min every 2 to 3 h, dual reservoir", "Rejected for added complexity versus medium-free aeroponics."],
+        ["Wick System (CapMat II)", "1.0 mm mat, 8.0 cm capillary lift, the Apogee dwarf-wheat ISS approach", "Rejected because the retained medium stays wet and invites root rot."],
+        ["Arcillite / Illite", "Granular substrate media", "Rejected because the medium holds moisture against the roots."],
+        ["Hex System w/ Plant Hook", "Hex-channel mechanical support", "Rejected because aeroponics won on simplicity."]
+      ] %}
+      <h3 class="ladder-h">Alternatives considered, and rejected</h3>
+      <div class="tablewrap">
+        <table class="data">
+          <caption><b>Table 1</b>Four other ways to water the plants, and why each lost.</caption>
+          <thead><tr><th scope="col">Option</th><th scope="col">What it is</th><th scope="col">Why it lost</th></tr></thead>
+          <tbody>{% for a in alts %}<tr class="res-fail"><th scope="row"><span class="nm">{{ a[0] }}</span></th><td class="n">{{ a[1] }}</td><td>{{ a[2] }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2 How it mists -->
+    <section class="wrap sec" id="how-it-mists" aria-labelledby="mist-h">
+      {{ sechead("&sect; 2 &middot; Water delivery", "How it mists", "mist-h") }}
+      <div class="prose">
+        <p class="lede">Water travels a precise path from the reservoir, through the pump, into the injector nozzle, and up through the TDC hex channels by capillary action. Roots drink directly from the channel walls. Follow the water through the cutaway, and switch between the two pump configurations.</p>
+      </div>
+
+      <div class="cutaway-wrap" id="cutaway-wrap" data-cutaway>
+        <div class="cutaway-fig">
+          <svg class="cut r1 r2 r3 r4 r5" id="cut" data-cfg="drop" viewBox="0 0 470 620" role="img" aria-labelledby="cut-t" focusable="false">
+            <title id="cut-t">Cutaway of the water path: a 50 mL reservoir at the bottom, a pump above it, a tube up to the injector nozzle, the hexagonal capillary dome, and plant roots hanging in air above the dome</title>
+            <defs>
+              <clipPath id="dome-clip"><path d="M 70 262 Q 70 150 170 150 Q 270 150 270 262 Z"/></clipPath>
+              <pattern id="hexpat" width="26" height="45" patternUnits="userSpaceOnUse" patternTransform="translate(2 4)">
+                <path d="M13 0 L26 7.5 L26 22.5 L13 30 L0 22.5 L0 7.5 Z M13 30 V45 M0 22.5 L-13 30 M26 22.5 L39 30" class="hexline"/>
+              </pattern>
+            </defs>
+            <!-- roots (stage 5) -->
+            <g class="part p5">
+              <path class="root" d="M130 28 Q122 62 128 96 Q132 122 124 150"/>
+              <path class="root" d="M170 22 Q178 58 168 92 Q162 124 170 152"/>
+              <path class="root" d="M210 28 Q202 62 212 98 Q216 124 210 150"/>
+              <g class="mist">
+                <circle cx="140" cy="48" r="3"/><circle cx="188" cy="64" r="2.5"/><circle cx="154" cy="88" r="2"/><circle cx="214" cy="52" r="2"/><circle cx="146" cy="118" r="2.5"/><circle cx="196" cy="104" r="1.8"/><circle cx="120" cy="76" r="2"/><circle cx="224" cy="86" r="2.2"/>
+              </g>
+            </g>
+            <!-- dome (stage 4) -->
+            <g class="part p4">
+              <path class="dome" d="M 70 262 Q 70 150 170 150 Q 270 150 270 262 Z"/>
+              <g clip-path="url(#dome-clip)">
+                <rect x="70" y="150" width="200" height="112" fill="url(#hexpat)"/>
+                <rect class="dome-water" x="70" y="150" width="200" height="112"/>
+              </g>
+              <path class="ink" d="M 70 262 H 270"/>
+            </g>
+            <!-- nozzle (stage 3) -->
+            <g class="part p3">
+              <path class="ink fillp" d="M 154 264 L 186 264 L 178 298 L 162 298 Z"/>
+              <rect class="ink fillp" x="162" y="298" width="16" height="22"/>
+            </g>
+            <!-- tube + water flow -->
+            <path class="ink" d="M 164 320 V 400 M 176 320 V 400"/>
+            <path class="ink" d="M 164 452 V 520 M 176 452 V 520"/>
+            <path class="flow" d="M 170 524 V 296" pathLength="1"/>
+            <!-- pump (stage 2) -->
+            <g class="part p2">
+              <circle class="ink fillp" cx="170" cy="426" r="30"/>
+              <circle class="ink" cx="170" cy="426" r="15" opacity=".5"/>
+              <text class="pump-p" x="170" y="433" text-anchor="middle">P</text>
+            </g>
+            <!-- reservoir (stage 1) -->
+            <g class="part p1">
+              <rect class="ink fillp" x="86" y="520" width="168" height="92"/>
+              <rect class="res-water" x="89" y="544" width="162" height="65"/>
+              <path class="ink" d="M 89 544 q 20 -5 40 0 t 40 0 t 40 0 t 40 0" opacity=".6"/>
+            </g>
+
+            <!-- active-stage rings -->
+            <ellipse class="ring rg1" cx="170" cy="566" rx="100" ry="58"/>
+            <ellipse class="ring rg2" cx="170" cy="426" rx="46" ry="44"/>
+            <ellipse class="ring rg3" cx="170" cy="290" rx="38" ry="40"/>
+            <ellipse class="ring rg4" cx="170" cy="212" rx="112" ry="84"/>
+            <ellipse class="ring rg5" cx="170" cy="86" rx="82" ry="86"/>
+
+            <!-- pen labels -->
+            <g class="lab lab5"><path class="lead" d="M 252 70 C 238 72 228 76 222 82"/><text class="hand-t" x="262" y="66">roots hang in air</text><text class="mono-t" x="262" y="84">drink from the channel walls</text></g>
+            <g class="lab lab4"><path class="lead" d="M 290 206 C 282 206 276 206 270 206"/><text class="hand-t" x="298" y="200">hex channels</text><text class="mono-t" x="298" y="218">0.51 mm, capillary</text></g>
+            <g class="lab lab3"><path class="lead" d="M 220 290 C 210 290 200 292 192 292"/><text class="hand-t" x="228" y="286">injector nozzle</text><text class="mono-t" x="228" y="304">hole can be sealed for drops</text></g>
+            <g class="lab lab2"><path class="lead" d="M 214 428 C 224 428 232 426 238 426"/><text class="hand-t" x="246" y="422">pump</text>
+              <text class="mono-t cfg cfg-drop" x="246" y="440">150 mL/min, 5000 RPM</text><text class="mono-t cfg cfg-long" x="246" y="440">1 mL/min</text>
+              <text class="hand-s cfg cfg-drop" x="246" y="466">AI steps aside,</text><text class="hand-s cfg cfg-drop" x="246" y="486">pump runs a set time</text><text class="hand-s cfg cfg-long" x="246" y="466">AI vision decides</text><text class="hand-s cfg cfg-long" x="246" y="486">when to water</text></g>
+            <g class="lab lab1"><path class="lead" d="M 258 566 C 268 566 276 566 282 566"/><text class="hand-t" x="290" y="562">reservoir</text><text class="mono-t" x="290" y="580">50 mL, VEX fittings,</text><text class="mono-t" x="290" y="594">heat-sealed seams</text>
+              <text class="hand-s cfg cfg-long" x="290" y="614">TDS and pH sensors active</text></g>
+          </svg>
+        </div>
+
+        <div class="cutaway-side">
+          <div class="seg-group cfg-tabs js-only" role="tablist" aria-label="Pump configuration">
+            <button type="button" class="seg" role="tab" data-cfg-btn="drop" aria-selected="true">Drop test mode</button>
+            <button type="button" class="seg" role="tab" data-cfg-btn="long" aria-selected="false">Long-term mode</button>
+          </div>
+          <ol class="stages" id="stages">
+            <li data-stage="1"><span class="hand">1</span><h4>Reservoir</h4><p>A 50 mL reservoir pouch of recycled plastic, VEX fittings and heat-sealed seams. It is a removable, friction-fit pocket that stops moisture contaminating the electronics.</p></li>
+            <li data-stage="2"><span class="hand">2</span><h4>Pump active</h4><p>The pump pushes water up the tube. The drop-test build runs a {{ pump.dropTest.rate }} pump ({{ pump.dropTest.rpm }}); the long-term build runs a {{ pump.longTerm.rate }} pump.</p></li>
+            <li data-stage="3"><span class="hand">3</span><h4>Injector nozzle</h4><p>The water injector sits at the system base and lets water into the channel network. Its hole can be sealed during drop tests.</p></li>
+            <li data-stage="4"><span class="hand">4</span><h4>TDC capillary channels</h4><p>Water climbs the 0.51 mm hexagonal channels by capillary action, with no help from gravity.</p></li>
+            <li data-stage="5"><span class="hand">5</span><h4>Root zone misted</h4><p>Roots hang in air and drink straight from the channel walls, with maximum exposure to O2 and CO2.</p></li>
+          </ol>
+          <div class="cut-btns js-only">
+            <button type="button" class="btn solid" id="cut-play">Follow the water</button>
+            <button type="button" class="seg" id="cut-all">Show all stages</button>
+          </div>
+          <p class="mono" id="cut-status" aria-live="polite">Showing all five stages.</p>
+        </div>
+      </div>
+      <p class="cap stack"><span class="fn">Fig. 1</span>A cutaway sketch of the water path, not to scale. Pump labels follow the configuration you pick. Pump rates and the 50 mL reservoir are from the team&rsquo;s parts list.</p>
+
+      <dl class="facts four">
+        <div><dt>Triggered watering</dt><dd>Dry roots<small>Designed so AI vision waters only when the roots look dry. Not yet tested with a living plant.</small></dd></div>
+        <div><dt>Root system</dt><dd>Suspended<small>Roots hang in air with maximum oxygen exposure.</small></dd></div>
+        <div><dt>Root gas exchange</dt><dd>Faster<small>Roots are constantly exposed to the air (from the research we read).</small></dd></div>
+        <div><dt>Gravity required</dt><dd>None<small>The system works in microgravity environments.</small></dd></div>
+      </dl>
+
+      <div class="two even">
+        <div class="prose">
+          <h3>AI-driven watering</h3>
+          <p>The locally-running AI model is designed to watch the roots via camera and dispense water incrementally, checking hydration before stopping the pump. The vision model reads moisture straight from the camera feed and drives the pump accordingly, a feedback loop designed to avoid both overwatering and underwatering. See <a href="{{ '/ai-control.html' | url }}">AI Vision &amp; Control</a>.</p>
+        </div>
+        <div class="prose">
+          <h3>Plant clips and the inversion test</h3>
+          <p>Plant clips secure vegetation both on Earth and in space. Inserted into TDC holes, they grip the stem firmly enough that the team verified retention by inverting the TDC with kale threaded through both clips for one full minute. The plants stayed put.</p>
+          {{ slot("Nate", "the moment you flipped it over and the kale held") }}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Pump specs -->
+    <section class="wrap sec" id="pump-specs" aria-labelledby="pump-h">
+      {{ sechead("&sect; 3 &middot; Dual configuration", "Pump specifications", "pump-h") }}
+      <div class="prose">
+        <p class="lede">One enclosure supports two pump configurations. The drop-test build runs a high-capacity pump to flood the channels during the microgravity window. The long-term build swaps in a precision pump that saves power and fine-tunes delivery under AI control.</p>
+      </div>
+      <div class="seg-group cfg-tabs js-only" role="tablist" aria-label="Pump configuration, second control">
+        <button type="button" class="seg" role="tab" data-cfg-btn="drop" aria-selected="true">Drop test mode</button>
+        <button type="button" class="seg" role="tab" data-cfg-btn="long" aria-selected="false">Long-term mode</button>
+      </div>
+      <div class="cfg-panels" id="cfg-panels">
+        <article class="cfg-panel" data-cfg-panel="drop">
+          <p class="label acc">Drop test mode</p>
+          <h3>High-capacity pump</h3>
+          <ul class="ticks">
+            <li>Rate: <strong>{{ pump.dropTest.rate }}</strong></li>
+            <li>Speed: <strong>{{ pump.dropTest.rpm }}</strong></li>
+            <li>Target: fill toward the channels&rsquo; <strong>&asymp; 10.12 mL</strong> max capacity during the 2.2 s drop window</li>
+            <li>AI disengages during the drop window for constant pumping over a user-defined duration.</li>
+            <li>Maximizes channel fill during the microgravity event.</li>
+          </ul>
+        </article>
+        <article class="cfg-panel" data-cfg-panel="long">
+          <p class="label acc">Long-term mode</p>
+          <h3>Precision pump</h3>
+          <ul class="ticks">
+            <li>Rate: <strong>{{ pump.longTerm.rate }}</strong></li>
+            <li>Power savings: <strong>{{ pump.longTerm.savings }}</strong></li>
+            <li>AI vision actively monitors root moisture.</li>
+            <li>Fine-grained control over water delivery.</li>
+            <li>Adaptive data collection and imaging protocols.</li>
+            <li>TDS and pH sensors active.</li>
+          </ul>
+        </article>
+      </div>
+      {% set prow = [
+        ["Rate", pump.dropTest.rate, pump.longTerm.rate],
+        ["Speed", pump.dropTest.rpm, "no figure given"],
+        ["Target volume", "As much of the &asymp; 10.12 mL channel capacity as possible in 2.2 s", "no figure given"],
+        ["Power", "no figure given", pump.longTerm.savings],
+        ["AI", "Disengages during the drop window; constant pumping for a user-defined duration", "Vision actively monitors root moisture"],
+        ["Sensors", "no figure given", "TDS and pH sensors active"]
+      ] %}
+      {{ datatable(2, "The two pump configurations side by side.", ["", "Drop test mode", "Long-term mode"], prow) }}
+      <div class="prose">
+        <p>The drop-test pump runs at 150 mL/min to fill as much of the channels&rsquo; &asymp; 10.12 mL capacity as it can inside the 2.2-second window of the NASA Glenn 2.2-Second Drop Tower in Ohio, a separate and smaller facility from the 5.18-second Zero Gravity Research Facility.</p>
+      </div>
+    </section>
+
+    <!-- 4 Water-subsystem parts -->
+    <section class="wrap sec" id="water-parts" aria-labelledby="wp-h">
+      {{ sechead("&sect; 4 &middot; Hardware", "Water-subsystem parts", "wp-h") }}
+      <div class="prose">
+        <p class="lede">Two parts make up the water subsystem: the Water Injector, which provides precise water entry into the capillary channel network at the system base, and the Pump Adapter, which lets one enclosure accept both the drop-test and long-term pumps.</p>
+      </div>
+      <div class="parts-list">
+        {% for p in parts.parts %}{% if p.subsystem == "Water" %}
+        <article class="part-entry">
+          {{ figure(p.image | replace("/images/", ""), "CAD image of the " + p.name, (2048 if p.id == "water-injection" else 1536), (1690 if p.id == "water-injection" else 2048), "Part " + loop.index, p.name + ", CAD image.", "CAD: HexaFlow team.", "", 5, photo=false, cls="photo fig") }}
+          <div>
+            <p class="label acc">Water subsystem</p>
+            <h3>{{ p.name }}</h3>
+            <p class="lede">{{ p.role }}</p>
+            <p>{{ p.description | copyfix }}</p>
+            <dl class="facts three">
+              <div><dt>Mounts to</dt><dd>Nanolab Assembly</dd></div>
+              <div><dt>CAD files</dt><dd>{% for f in p.nativeFiles %}<small>{{ f | replace("/cad-files/", "") }}</small>{% endfor %}</dd></div>
+              <div><dt>Drawing</dt><dd><small>{{ (p.drawingFile | replace("/cad-files/", "")) if p.drawingFile else "none" }}</small></dd></div>
+            </dl>
+            <p class="cap">CAD files and drawings are listed here by name. Downloads come with CAD &amp; Drawings.</p>
+          </div>
+        </article>
+        {% endif %}{% endfor %}
+      </div>
+    </section>
+
+    <!-- 5 Build & verification -->
+    <section class="wrap sec" id="build-verification" aria-labelledby="bv-h">
+      {{ sechead("&sect; 5 &middot; Testing", "Build and verification", "bv-h") }}
+      <div class="prose">
+        <p class="lede">The aeroponic system was verified through plant-clip retention trials and root inspection. Kale secured in the TDC withstood a full-minute inversion. The customizable water and nutrient reservoir is built from recycled plastic, VEX fittings, and heat-sealed seams, a modular design that scales across HexaFlow configurations.</p>
+      </div>
+      <div class="photos four-up">
+        {{ figure("aeroponics-1-web.jpg", "Top view of the printed hexagon dome with a kale seedling held in the plant clips, four gold inserts at the corners", 1400, 1050, "Fig. 2", "Kale seedling held by the plant clips in the TDC, seen from above.", "Photo: HexaFlow team.", '[{"t":"circle","x":47,"y":50,"rx":9,"ry":22},{"t":"label","x":60,"y":20,"text":"kale in the clips"},{"t":"arrow","x1":62,"y1":26,"x2":53,"y2":40,"bend":0.2}]', 21, cls="photo fig") }}
+        {{ figure("aeroponics-2-web.jpg", "A hand holding the printed enclosure upside down with a small sprout hanging from it", 1050, 1400, "Fig. 3", "The TDC held upside down for the inversion test, sprout still in place.", "Photo: HexaFlow team.", '[{"t":"circle","x":56,"y":87,"rx":9,"ry":6},{"t":"label","x":4,"y":72,"text":"upside down,\\nplant stays"},{"t":"arrow","x1":28,"y1":80,"x2":47,"y2":86,"bend":-0.15}]', 5, cls="photo fig") }}
+        {{ figure("aeroponics-3-web.jpg", "The top of the printed TDC held in a hand, a kale seedling standing in the dome", 1050, 1400, "Fig. 4", "The TDC with a kale seedling, held in a hand.", "Photo: HexaFlow team.", "", 5, cls="photo fig") }}
+        {{ figure("aeroponics-4.jpg", "A clear plastic pouch with a fitting in one corner", 516, 918, "Fig. 5", "A heat-sealed pouch with a fitting, the kind the reservoir is built from.", "Photo: HexaFlow team.", "", 5, cls="photo fig") }}
+      </div>
+    </section>
+
+    <!-- 6 Crops + programs + works cited -->
+    <section class="wrap sec" id="crops" aria-labelledby="crops-h">
+      {{ sechead("&sect; 6 &middot; Biology", "Suitable crops, from our research", "crops-h") }}
+      <p class="lede">These come from the aeroponics sources we read. We have not grown any of them in the Nanolab yet.</p>
+      <div class="two even">
+        <div class="prose"><h3>Suitable</h3>
+          <ul class="ticks"><li>Leafy greens</li><li>Vegetables</li><li>Small flowering plants</li><li>Kale, held in the plant clips through a one-minute inversion test (no growth test yet)</li></ul></div>
+        <div class="prose"><h3>Not suitable</h3>
+          <ul class="ticks"><li>Root vegetables, which grow deformed without soil pressure</li></ul></div>
+      </div>
+
+      <h3 class="ladder-h">Space aeroponics programs</h3>
+      <p class="mono">Precedent</p>
+      <div class="covers two-col">
+        <article><p class="label acc">China</p><h4>Lunar Farming Program</h4><p>Integrated aeroponics into lunar agriculture experiments, demonstrating the method viability in space environments.</p></article>
+        <article><p class="label acc">Sierra Space</p><h4>Astro Garden (XROOTS)</h4><p>eXposed Root On-Orbit Test System, developing aeroponic cultivation for long-duration spaceflight.</p></article>
+      </div>
+
+      <div class="note-box">
+        <p class="mono">Works cited</p>
+        <p>LettUs Grow &middot; Atlas Scientific &middot; Food Gardening Network &middot; NASA Science &middot; Agrotonomy &middot; NoSoilSolutions &middot; Greenhouse Canada &middot; NASA XROOTS Program Documentation. Links on <a href="{{ '/sources.html' | url }}">Sources &amp; Credits</a>.</p>
+      </div>
+    </section>
+  </div>
+{% endblock %}

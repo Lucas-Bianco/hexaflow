@@ -1,0 +1,180 @@
+{
+ "dims": {
+  "project-1": {
+   "file": "project-1.jpg",
+   "w": 1536,
+   "h": 2048
+  },
+  "project-2": {
+   "file": "project-2.jpg",
+   "w": 1536,
+   "h": 2048
+  },
+  "project-3": {
+   "file": "project-3.jpg",
+   "w": 1536,
+   "h": 2048
+  },
+  "project-4": {
+   "file": "project-4.jpg",
+   "w": 1536,
+   "h": 2048
+  },
+  "project-5": {
+   "file": "project-5.jpg",
+   "w": 1536,
+   "h": 2048
+  },
+  "project-6": {
+   "file": "project-6.jpg",
+   "w": 1536,
+   "h": 2048
+  },
+  "project-7": {
+   "file": "project-7.jpg",
+   "w": 1536,
+   "h": 2048
+  },
+  "project-8": {
+   "file": "project-8.jpg",
+   "w": 2304,
+   "h": 4096
+  },
+  "project-9": {
+   "file": "project-9.jpg",
+   "w": 2304,
+   "h": 4096
+  },
+  "project-10": {
+   "file": "project-10.jpg",
+   "w": 2304,
+   "h": 4096
+  },
+  "project-11": {
+   "file": "project-11.jpg",
+   "w": 2304,
+   "h": 4096
+  },
+  "project-12": {
+   "file": "project-12.jpg",
+   "w": 2304,
+   "h": 4096
+  },
+  "project-13": {
+   "file": "project-13.jpg",
+   "w": 2304,
+   "h": 4096
+  },
+  "project-14": {
+   "file": "project-14-web.jpg",
+   "w": 1500,
+   "h": 2000
+  },
+  "project-15": {
+   "file": "project-15.jpg",
+   "w": 4000,
+   "h": 1848
+  },
+  "substrate-1": {
+   "file": "substrate-1.jpg",
+   "w": 621,
+   "h": 263
+  },
+  "substrate-2": {
+   "file": "substrate-2.jpg",
+   "w": 665,
+   "h": 149
+  },
+  "substrate-3": {
+   "file": "substrate-3-web.jpg",
+   "w": 1400,
+   "h": 1181
+  },
+  "substrate-4": {
+   "file": "substrate-4.jpg",
+   "w": 1536,
+   "h": 2048
+  },
+  "substrate-5": {
+   "file": "substrate-5.jpg",
+   "w": 1363,
+   "h": 1418
+  },
+  "substrate-6": {
+   "file": "substrate-6.jpg",
+   "w": 1697,
+   "h": 2087
+  },
+  "substrate-7": {
+   "file": "substrate-7.jpg",
+   "w": 1035,
+   "h": 578
+  },
+  "substrate-8": {
+   "file": "substrate-8.jpg",
+   "w": 1536,
+   "h": 2048
+  },
+  "cover-1": {
+   "file": "cover-1.jpg",
+   "w": 784,
+   "h": 602
+  },
+  "cover-2": {
+   "file": "cover-2.jpg",
+   "w": 877,
+   "h": 941
+  },
+  "cover-3": {
+   "file": "cover-3.jpg",
+   "w": 1536,
+   "h": 2048
+  },
+  "cover-4": {
+   "file": "cover-4.jpg",
+   "w": 651,
+   "h": 735
+  },
+  "cover-5": {
+   "file": "cover-5.jpg",
+   "w": 1258,
+   "h": 1231
+  },
+  "cover-6": {
+   "file": "cover-6.jpg",
+   "w": 1536,
+   "h": 2048
+  },
+  "cover-7": {
+   "file": "cover-7.jpg",
+   "w": 1536,
+   "h": 2048
+  },
+  "cover-8": {
+   "file": "cover-8.jpg",
+   "w": 1536,
+   "h": 2048
+  },
+  "drop-test-1": {
+   "file": "drop-test-1.jpg",
+   "w": 1080,
+   "h": 1582
+  },
+  "drop-test-2": {
+   "file": "drop-test-2.jpg",
+   "w": 1080,
+   "h": 1138
+  },
+  "drop-test-3": {
+   "file": "drop-test-3.jpg",
+   "w": 1152,
+   "h": 2048
+  },
+  "team-fdr": {
+   "file": "team-fdr.jpg",
+   "w": 2000,
+   "h": 1500
+  }
+ },
+ "skipped": []
+}

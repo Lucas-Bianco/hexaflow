@@ -1,0 +1,102 @@
+{#- Macros for the Nanolab page: mount tree, panel rows, needs cells, render slot, spec card. Import with
+    {% from "nanolab-macros.njk" import tree, panelnode, needcell, renderslot, speccard %}  -#}
+
+{#- Mount tree node (recursive). Nothing is hidden without JS; main.js adds the toggle buttons. -#}
+{% macro tree(n) %}
+<li class="tn{% if not n.stated %} is-guess{% endif %}" id="tn-{{ n.id }}" data-node="{{ n.id }}" data-depth="{{ n.depth }}">
+  <div class="tn-row">
+    <button type="button" class="tn-name" data-tree="{{ n.id }}"><span class="tn-pip" aria-hidden="true"></span><span class="tn-t">{{ n.name }}</span></button>
+    <span class="tn-meta">
+      {%- if n.num %}Part {{ n.num }}{% endif -%}
+      {%- if n.qty %}{% if n.num %} &middot; {% endif %}{{ n.qtyLabel or "BOM" }} &times;{{ n.qty }}{% endif -%}
+      {%- if n.inModel and n.inModel > 1 %} &middot; {{ n.inModel }} in the model{% endif -%}
+      {%- if not n.hasMesh and n.depth > 0 %} &middot; not in the 3D model{% endif -%}
+    </span>
+    {% if not n.stated %}<span class="chip">to confirm</span>{% endif %}
+  </div>
+  {% if n.rel %}<p class="tn-rel">{{ n.rel }}{% if n.src %} <small>Source: {{ n.src }}</small>{% endif %}</p>{% endif %}
+  {% if n.via | length %}<p class="tn-via"><b>Joined by</b> {% for v in n.via %}<button type="button" class="tn-fast" data-tree="{{ v.id }}">{{ v.name }}{% if v.qty %} &times;{{ v.qty }}{% endif %}</button>{% endfor %}<small>(the BOM total; how many sit at each door is not stated)</small></p>{% endif %}
+  {% if n.kids | length %}
+  <ul class="tn-kids">
+    {% for k in n.kids %}{{ tree(k) }}{% endfor %}
+  </ul>
+  {% endif %}
+</li>
+{% endmacro %}
+
+{#- Parts-panel row (eye toggle + name). Recursive for sub-components. -#}
+{% macro panelnode(p) %}
+<li class="pn-item" data-part="{{ p.id }}">
+  <div class="pn-row">
+    <button type="button" class="eye" data-eye="{{ p.id }}" aria-pressed="true" aria-label="Hide {{ p.name }}"><span class="eye-hex" aria-hidden="true"></span></button>
+    <button type="button" class="pn-name" data-pick="{{ p.id }}">{{ p.name }}{% if p.inModel > 1 %} <small>&times;{{ p.inModel }}</small>{% endif %}</button>
+  </div>
+  {% if p.kids | length %}<ul class="pn-kids">{% for k in p.kids %}{{ panelnode(k) }}{% endfor %}</ul>{% endif %}
+</li>
+{% endmacro %}
+
+{#- One cell of the needs table: list of statements, or "not stated" -#}
+{% macro needcell(list, label) %}
+<td data-label="{{ label }}">
+  {% if list | length %}
+  <ul class="nd-list">{% for x in list %}<li>{{ x.t }} <a class="nd-src" href="{{ ('/' + x.href) | url }}">{{ x.src }}</a></li>{% endfor %}</ul>
+  {% else %}<span class="nd-none">not stated</span>{% endif %}
+</td>
+{% endmacro %}
+
+{#- The render slot. Phase 4b drops files, no template change:
+      assets/renders/<part-id>/hero.webp, assets/renders/<part-id>/turntable/00.webp .. 35.webp, optional in-assembly.webp.
+      data/nanolab.js checks the disk at build time (like dropRuns.js). Until then: marked slot plus a live snapshot from the glTF. -#}
+{% macro renderslot(p) %}
+{% set r = p.render %}
+<div class="rs" data-part="{{ p.id }}">
+  {% if r.turntable %}
+  <div class="rs-stage turntable" tabindex="0" role="slider" aria-label="Rotate the {{ p.name }} render. Drag, or use the arrow keys." aria-valuemin="0" aria-valuemax="{{ r.frames - 1 }}" aria-valuenow="0" data-base="{{ (r.base + 'turntable/') | url }}" data-frames="{{ r.frames }}">
+    <img src="{{ (r.base + 'turntable/00.webp') | url }}" alt="{{ p.name }}, studio render, frame 1 of {{ r.frames }}" loading="lazy" draggable="false">
+    <span class="rs-tag mono">Drag to rotate</span>
+  </div>
+  {% if r.hero %}<p class="rs-more"><a href="{{ (r.base + 'hero.webp') | url }}">Hero render</a>{% if r.inAssembly %} &middot; <a href="{{ (r.base + 'in-assembly.webp') | url }}">Where it sits in the assembly</a>{% endif %}{% for v in r.views %} &middot; <a href="{{ (r.base + v.file) | url }}">{{ v.label }}</a>{% endfor %}</p>{% endif %}
+  {% elif r.hero %}
+  <div class="rs-stage"><img src="{{ (r.base + 'hero.webp') | url }}" alt="{{ p.name }}, studio render" loading="lazy"><span class="rs-tag mono">Studio render</span></div>
+  {% else %}
+  {% if p.hasMesh %}<div class="rs-stage is-slot"><img class="rs-snap" alt="" hidden></div>{% endif %}
+  {% endif %}
+</div>
+{% endmacro %}
+
+{#- Spec card for one part -#}
+{% macro speccard(p) %}
+<article class="pc{% if not p.num %} is-sub{% endif %}" id="part-{{ p.id }}" data-sub="{{ p.subsystem }}" data-part="{{ p.id }}">
+  <header class="pc-h">
+    <p class="mono pc-k">{% if p.num %}Part {{ p.num }}{% else %}{{ "Sub-part" if p.parent and p.parent != "nanolab-assembly" else "Fastener" }}{% endif %} &middot; {{ p.subsystem }}</p>
+    <h3>{{ p.name }}</h3>
+  </header>
+  {{ renderslot(p) }}
+  <p class="pc-role">{{ p.role }}</p>
+  {% if p.description and p.description != p.role %}<p class="pc-desc">{{ p.description }}</p>{% endif %}
+  {% if p.subBlurb %}<p class="pc-desc">{{ p.subBlurb }}</p>{% endif %}
+  {% if p.modelNote %}<p class="pc-model"><span class="chip">render model</span> {{ p.modelNote }}</p>{% endif %}
+  {% if p.inferredNote %}<p class="pc-guess"><span class="chip">to confirm</span> {{ p.inferredNote }}</p>{% endif %}
+  <dl class="pc-spec">
+    <div><dt>Material</dt><dd>{% if p.material %}{{ p.material.text }} <small>drawing {{ p.material.sheet }} title block</small>{% elif p.materialEst %}{{ p.materialEst.text }} <span class="chip">estimated</span> <small>{{ p.materialEst.basis }}</small>{% else %}<span class="nd-none">not stated</span>{% endif %}</dd></div>
+    <div><dt>Quantity</dt><dd>{% if p.qty %}{{ p.qty }} <small>{% if p.qtyNote %}{{ p.qtyNote }}{% else %}drawing BOM{% endif %}{% if p.bomItem %}, item {{ p.bomItem }}{% endif %}</small>{% else %}<span class="nd-none">not stated in the BOM</span>{% endif %}{% if p.inModel and not p.isRoot %} <small>&middot; {{ p.inModel }} in the 3D model</small>{% elif not p.hasMesh %} <small>&middot; not in the 3D model</small>{% endif %}</dd></div>
+    {% if p.modelNames | length %}<div><dt>Named in the model</dt><dd class="mono-s">{{ p.modelNames | join(", ") }}</dd></div>{% endif %}
+    {% if p.mount %}<div><dt>Mounts to</dt><dd>{{ p.mount.parentName }} <small>{{ p.mount.rel }}{% if not p.mount.stated %} <span class="chip">to confirm</span>{% endif %}</small>{% if p.mount.via | length %}<small> Joined by {{ p.mount.via | join(", ") }}.</small>{% endif %}</dd></div>{% endif %}
+    {% if p.onTree | length %}<div><dt>Mounts to it</dt><dd>{% for k in p.onTree %}<a href="#part-{{ k.cardId }}">{{ k.name }}</a>{{ ", " if not loop.last }}{% endfor %}</dd></div>{% endif %}
+    {% if p.needs %}
+    <div><dt>Power</dt><dd>{% if p.needs.power | length %}{% for x in p.needs.power %}{{ x.t }}{{ " " if not loop.last }}{% endfor %}{% else %}<span class="nd-none">not stated</span>{% endif %}</dd></div>
+    <div><dt>Data</dt><dd>{% if p.needs.data | length %}{% for x in p.needs.data %}{{ x.t }}{{ " " if not loop.last }}{% endfor %}{% else %}<span class="nd-none">not stated</span>{% endif %}</dd></div>
+    <div><dt>Water</dt><dd>{% if p.needs.water | length %}{% for x in p.needs.water %}{{ x.t }}{{ " " if not loop.last }}{% endfor %}{% else %}<span class="nd-none">not stated</span>{% endif %}</dd></div>
+    <div><dt>Other parts</dt><dd>{% if p.needs.other | length %}{% for x in p.needs.other %}{{ x.t }}{{ " " if not loop.last }}{% endfor %}{% else %}<span class="nd-none">not stated</span>{% endif %}</dd></div>
+    {% else %}
+    <div><dt>Power, data, water</dt><dd><span class="nd-none">not stated</span></dd></div>
+    {% endif %}
+    <div><dt>Downloads</dt><dd>{% if p.files | length %}{% for f in p.files %}<a class="dl" href="{{ f.href | url }}" download>{{ f.name }}</a> <small>{{ f.size }}</small>{{ " " if not loop.last }}{% endfor %}{% else %}<span class="nd-none">no file on this site</span>{% endif %}{% if p.drawing %} <a class="dl" href="{{ ('/cad.html#sheet-' + p.drawing.n) | url }}">Drawing {{ p.drawing.no }}</a>{% endif %}</dd></div>
+    <div><dt>Version history</dt><dd>{% if p.versions | length %}{% for v in p.versions %}<a href="{{ '/cad.html#previous' | url }}">{{ v.name }}</a> <small>{{ v.count }} file{{ "s" if v.count != 1 }}, {{ v.span }}{% if v.inferred %} <span class="chip">to confirm</span>{% endif %}</small>{{ "; " if not loop.last }}{% endfor %}{% else %}<span class="nd-none">none matched by name</span>{% endif %}</dd></div>
+  </dl>
+  <p class="pc-act">
+    {% if p.hasMesh %}<button type="button" class="seg js-only" data-show3d="{{ p.id }}">Show in 3D</button>{% endif %}
+    <a class="seg" href="#tn-{{ p.id }}" data-gotree="{{ p.id }}">In the tree</a>
+  </p>
+</article>
+{% endmacro %}

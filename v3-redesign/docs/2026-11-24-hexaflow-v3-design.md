@@ -1,6 +1,7 @@
 # HexaFlow v3: design spec (DRAFT for Lucas, 2026-11-24)
 
-Status: draft. Every idea below is a proposal until Lucas says yes. Open questions are in section 9.
+Status: approved to build (Lucas, 2026-11-24, answers in section 9). Everything stays LOCAL: no commits, no pushes,
+no hosting until Lucas says so (it will go on GitHub Pages later).
 Examples to look at while reading: `v3-redesign/examples/d-journal/` (Home, Design Journey, Drop Testing).
 
 ## 1. Why we are redoing it
@@ -31,8 +32,10 @@ hovers, scroll-jacking, em dashes and "isn't X, it's Y" copy, invented quotes or
 
 ## 3. Constraints
 
-- Plain HTML, CSS and JavaScript. No React, no Tailwind. One exception proposed: three.js (loaded as an ES
-  module) only on The Nanolab page for the live 3D model. (Question 3.)
+- Plain HTML, CSS and JavaScript in the browser. No React, no Tailwind. Libraries are allowed where they make
+  the site better (Lucas: "if anything else needs to be used I'm all for it"): three.js on The Nanolab, and a
+  small static-site generator (Eleventy) at build time for the shared tabs, header and footer. The output is
+  still plain HTML files that work without JavaScript.
 - Facts only from v2's `src/data/*.js` and page copy, the team, or the CAD files. Never invent.
 - Hosted on GitHub Pages at `lucas-bianco.github.io/hexaflow/`: every link relative, so the same files also work
   on a custom domain later.
@@ -80,8 +83,10 @@ label that points at what it limited in the design.
 Moving: the constraint box draws itself and labels appear one by one.
 
 ### 6.3 Design Journey (more interactive, better organised)
-Keeps: all nine milestones and their text, phases, dates, images, the "Nine milestones across seven months"
-framing (see Question 6 about seven vs nine months).
+Keeps: all nine milestones and their text, phases, dates, images. DECIDED: the project length is written as
+"since September 2025" (it has run more than a year: Sept 2025 start, NASA Glenn drops Aug 2026, ASGSR Dec 2026),
+with the month count computed on the page so it never goes stale. The timeline extends past Spring 2026 to the
+Glenn drops and ASGSR.
 New, interactive:
 - A horizontal timeline strip at the top (Sep to Aug) with every milestone as a dot. Filter chips: by phase
   (Problem, Ideation, Design, Build, Test), by subsystem (water, substrate, enclosure, electronics, vision) and by
@@ -182,6 +187,13 @@ New: filter by category, person and month; a lightbox with captions and dates; a
 whiteboards and failed prints.
 
 ### 6.12 Meet the Team (NEW tab)
+Lucas gathers everyone's photo and text. He wants this page fun and with impact. Ideas to build (Claude's):
+- Opens on the group photo; tap a person to jump to their section (once Lucas says who is where).
+- Each person's handwritten first name signs itself as their section arrives.
+- "Follow their work": choosing a person highlights everything they led across the site (their "Led by" parts
+  light up on a small line drawing of the nanolab; their milestones light up on the Journey timeline).
+- A "note to next year's HUNCH team" from each person, in their handwriting font, as the closing line.
+- Until the text arrives, each section shows clearly marked slots (never invented content).
 One section per person, a "mini resume" each person writes for themselves. DECIDED (Lucas, 2026-11-24):
 - Photo (individual, chosen by them), first name, role on HexaFlow.
 - A few lines in their own words: why they joined, the hardest moment, what they are proudest of.
@@ -245,14 +257,16 @@ New: a plain privacy note (no tracking, no cookies) and an accessibility note, w
 3. three.js on The Nanolab only, for the live 3D model, is that OK, or should the page use only Blender renders?
 4. Meet the Team: who collects everyone's photo and text? (Template answered: photo, role, own words, optional
    what's next + one link.)
-5. Renders: STEP export answered (Lucas exports). Still open: the real colours and materials of each printed
-   part (filament colours, resin) for the Blender materials.
-6. Facts that disagree in v2: "nine months" (Home) vs "seven months" (Journey); "nine drops" means the local rig,
-   three at Glenn. Which wording do you want?
-7. A tiny build script for the shared header, or hand-copied HTML?
-8. The "Led by" credits in d-journal are Claude's guesses from your roles; the team should confirm each one.
-9. Missing assets: Drop 2 and dry-run frames, the drop-test video, dates for undated photos, and individual
-   photos for Meet the Team.
+5. Renders: Lucas exports STEP. Materials: DECIDED "make it look like the real thing": real materials and colours,
+   taken from the team's photos of each printed part (PETG, PLA, resin, PCB, metal screws); Claude lists its
+   reading per part for Lucas to correct.
+6. DECIDED: "since September 2025" (the real length, over a year). "Nine drops" = local rig, three at Glenn,
+   each labelled.
+7. DECIDED: whatever makes the best site: Eleventy builds the shared parts into plain HTML.
+8. DECIDED: the team confirms each "Led by" credit; until then they show as written.
+9. LATER (Lucas will send): Drop 2 and dry-run frames, the drop-test video, dates for undated photos, individual
+   team photos and text. The site has a ready place for each (marked slots, a Drop 2 tab that lights up when its
+   frames exist, a video slot on Drop Testing).
 
 ## 10. Build order (after answers)
 
@@ -262,3 +276,11 @@ New: a plain privacy note (no tracking, no cookies) and an accessibility note, w
 4. Science pages (Geometry, Substrates, Aeroponics, AI).
 5. Meet the Team, Gallery, CAD, Mission, Sources.
 6. Full content check, phone pass, launch.
+
+## Changes after review (2026-11-25, Lucas)
+
+- No "Led by" credits anywhere, and no "Follow their work" feature: crediting one lead makes teammates who also did a lot of work look like they did little. Each person speaks for themselves on Meet the Team instead.
+- Home does not open with a team photo; it opens on the project itself (hardware and the hex dome).
+- The team photo is the NASA HUNCH Final Design Review (FDR) photo (`team-fdr.jpg`).
+- HUNCH was NOT chosen by the team: it is part of their school curriculum. Never say or imply they chose/joined/applied to HUNCH (Meet the Team "Why I joined" became "What I learned").
+- No "note to next year's HUNCH team" on Meet the Team (Lucas, 2026-11-26).

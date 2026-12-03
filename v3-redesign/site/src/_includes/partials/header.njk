@@ -1,0 +1,44 @@
+{% from "components.njk" import ink %}
+<header class="mast">
+  <div class="mast-top">
+    <a class="wordmark" href="{{ '/index.html' | url }}"><img src="{{ '/assets/images/logo-gold-64.png' | url }}" alt="" width="28" height="25">HexaFlow</a>
+
+    {# Desktop: group tabs (row 1) + page tabs of the current group (row 2) #}
+    <nav class="tabs-groups" aria-label="Site sections">
+      <ul>
+      {% for g in site.groups %}
+        <li><a href="{{ ('/' + g.pages[0].file) | url }}"{% if g.id == nb.group %} aria-current="true"{% endif %}>{{ g.label }}{% if g.id == nb.group %}{{ ink() }}{% endif %}</a></li>
+      {% endfor %}
+      </ul>
+    </nav>
+
+    {# Phone: All pages sheet (works without JavaScript) #}
+    <details class="allpages">
+      <summary>All pages</summary>
+      <div class="allpages-sheet">
+        {% for g in site.groups %}
+        <p class="g">{{ g.label }}</p>
+        <ol>
+          {% for p in g.pages %}<li><a href="{{ ('/' + p.file) | url }}"{% if p.id == navId %} aria-current="page"{% endif %}>{{ p.label }}</a></li>{% endfor %}
+        </ol>
+        {% endfor %}
+      </div>
+    </details>
+  </div>
+
+  <nav class="tabs-pages" aria-label="Pages in {{ nb.group }}">
+    <ul>
+    {% for g in site.groups %}{% if g.id == nb.group %}{% for p in g.pages %}
+      <li><a href="{{ ('/' + p.file) | url }}"{% if p.id == navId %} aria-current="page"{% endif %}>{{ p.label }}{% if p.id == navId %}{{ ink() }}{% endif %}</a></li>
+    {% endfor %}{% endif %}{% endfor %}
+    </ul>
+  </nav>
+
+  <nav class="tabs-strip" aria-label="All pages">
+    <ul>
+    {% for g in site.groups %}{% for p in g.pages %}
+      <li><a href="{{ ('/' + p.file) | url }}"{% if p.id == navId %} aria-current="page"{% endif %}>{{ p.label }}{% if p.id == navId %}{{ ink() }}{% endif %}</a></li>
+    {% endfor %}{% endfor %}
+    </ul>
+  </nav>
+</header>

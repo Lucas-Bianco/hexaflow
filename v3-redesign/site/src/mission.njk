@@ -1,0 +1,140 @@
+---
+layout: false
+permalink: mission.html
+navId: mission
+title: "Mission"
+description: "Why HexaFlow exists: study how water and plant substrates behave in microgravity, inside NASA HUNCH's 2U box, on a 100 dollar budget the team set itself. The constraints are drawn to scale."
+---
+{% extends "layouts/base.njk" %}
+{% from "components.njk" import counter, sechead, hl, sidenote, penword %}
+{% block main %}
+
+  <section class="opening short dark" aria-labelledby="title">
+    <img src="{{ '/assets/images/project-1.jpg' | url }}" alt="The assembled HexaFlow nanolab, a tall white 3D-printed enclosure with a USB cable." width="1536" height="2048">
+    <div class="opening-text">
+      <p class="label">Story &middot; Mission &middot; The why</p>
+      <h1 id="title">Why we built HexaFlow</h1>
+      <p class="tagline">An engineering design problem, with a plant in it.</p>
+      <p class="dek">HexaFlow is a modular capillary-action nanolab. The real goal was understanding how fluids and plant substrates behave in microgravity, a step toward feeding long-distance spaceflight.</p>
+      <p class="actions"><a class="btn solid" href="{{ '/journey.html' | url }}">Read the design journey</a> <a class="btn" href="{{ '/geometry.html' | url }}">Explore the geometry</a></p>
+    </div>
+    <p class="credit">The assembled nanolab. Photo: HexaFlow team.</p>
+  </section>
+
+  <div class="sheet">
+    <p class="pagehead"><span>HexaFlow &middot; Mission</span><span>page {{ (navId | neighbors).index | pad2 }} of {{ (navId | neighbors).total }}</span></p>
+
+    <!-- The problem -->
+    <section class="wrap sec" id="problem" aria-labelledby="problem-h">
+      {% call sechead("&sect; 1 &middot; The problem", "Study fluids, not just grow plants", "problem-h") %}{% endcall %}
+      <div class="two">
+        <div class="prose">
+          <p class="lede">The real goal was understanding how fluids and plant substrates behave in microgravity, a step toward feeding long-distance spaceflight. Plants were the means. {{ hl("The behavior of water in weightlessness was the subject.") }}</p>
+          <p>That framing shaped every choice that followed. Long-distance spaceflight needs a way to feed crews, but growing plants in microgravity is hard because water does not behave the way it does on Earth. It floats in blobs, clings to surfaces, and refuses to flow downhill.</p>
+        </div>
+        <div class="prose">
+          <p>Before you can farm in orbit, you have to understand how water moves when gravity stops helping. HexaFlow is built to study that movement, inside a 2U nanolab, in the seconds of free-fall a drop tower gives you.</p>
+          <p>NASA HUNCH handed the team a box of constraints and asked them to build inside it. The next section is that box.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The constraints -->
+    <section class="wrap sec" id="constraints" aria-labelledby="cons-h">
+      {% call sechead("&sect; 2 &middot; The constraints", "The box we had to build inside", "cons-h") %}{% endcall %}
+      <div class="prose">
+        <p class="lede">NASA HUNCH gave the rules. The nanolab had to fit a 2U envelope, run on 5 V USB-A power, and deliver water mechanically. Condensation could not touch the sensors. Everything had to be modular, with a web interface. The team added one rule of its own: a $100 budget.</p>
+      </div>
+
+      <div class="nums six" aria-label="The five numeric constraints">
+        {{ counter(2, 0, "U", "Nanolab envelope", "10 &times; 10 cm footprint, 20 cm tall") }}
+        {{ counter(5, 0, "V", "USB-A power", "500 mA") }}
+        {{ counter(100, 0, "", "$100 total build", "our own budget cap") }}
+        {{ counter(50, 0, "mL", "Water budget", "fully mechanical delivery") }}
+        {{ counter(24, 0, "V", "Start signal", "NASA HUNCH trigger") }}
+      </div>
+
+      <figure class="mf" id="boxfig" aria-labelledby="mf-cap">
+        <svg viewBox="0 0 1000 680" role="img" aria-labelledby="mf-title mf-desc" focusable="false">
+          <title id="mf-title">The 2U nanolab drawn to scale with nine constraints</title>
+          <desc id="mf-desc">A wireframe box standing tall: 10 centimetres wide, 10 deep and 20 high. Nine numbered pen labels point at the part of the design each constraint limited. The numbered list under the drawing says the same in words.</desc>
+
+          <!-- the box: 1 cm = 20 units across and up (10 cm wide = 200, 20 cm tall = 400); depth drawn at half length (cabinet oblique) -->
+          <path class="dr s1 box" pathLength="1" d="M400 190 H600 V590 H400 Z"/>
+          <path class="dr s2 box" pathLength="1" d="M400 190 L470 120 H670 L600 190"/>
+          <path class="dr s3 box" pathLength="1" d="M670 120 V520 L600 590"/>
+
+          <!-- dimensions -->
+          <g class="dim">
+            <path class="dr s4" pathLength="1" d="M400 618 V638 M600 618 V638 M400 628 H600"/>
+            <path class="dr s4" pathLength="1" d="M352 190 H378 M352 590 H378 M365 190 V590"/>
+            <path class="dr s4" pathLength="1" d="M608 604 L622 618 M678 534 L692 548 M615 611 L685 541"/>
+            <text class="dt t4" x="500" y="668" text-anchor="middle">10 cm</text>
+            <text class="dt t4" x="340" y="470" text-anchor="middle" transform="rotate(-90 340 470)">20 cm</text>
+            <text class="dt t4" x="680" y="590" text-anchor="middle" transform="rotate(-45 680 590)">10 cm deep</text>
+          </g>
+
+          <!-- inside: sliding shelves (8) -->
+          <path class="dr s5" pathLength="1" d="M418 280 H582 M418 370 H582 M418 460 H582 M418 274 V286 M418 364 V376 M418 454 V466 M582 274 V286 M582 364 V376 M582 454 V466"/>
+          <!-- reservoir pouch (4) -->
+          <path class="dr s6" pathLength="1" d="M415 586 V558 Q415 548 425 548 H455 Q465 548 465 558 V586"/>
+          <!-- TDC dome (3, 5): lattice on the top face -->
+          <ellipse class="dr s7" pathLength="1" cx="535" cy="155" rx="52" ry="20"/>
+          <ellipse class="dr s7" pathLength="1" cx="535" cy="155" rx="30" ry="11"/>
+          <path class="dr s7" pathLength="1" d="M516 155 l4 -3 h8 l4 3 l-4 3 h-8 z M536 155 l4 -3 h8 l4 3 l-4 3 h-8 z"/>
+          <!-- condensation wall (7) and electronics plate -->
+          <path class="dr s8 dashed" d="M560 204 V584"/>
+          <path class="dr s8" pathLength="1" d="M568 214 H592 V244 H568 Z M573 226 H580 M584 226 H588"/>
+          <!-- USB-A port and cable (2) -->
+          <path class="dr s9" pathLength="1" d="M615 300 H655 V322 H615 Z M655 311 H690 Q708 311 714 328"/>
+          <!-- 24 V start signal wire (6) -->
+          <path class="dr s10" pathLength="1" d="M398 150 H378 M378 142 H362 V158 H378 Z"/>
+          <!-- web interface screen (9) -->
+          <path class="dr s11" pathLength="1" d="M780 470 H890 V532 H780 Z M835 532 V550 M811 550 H859"/>
+          <path class="dr s11 dashed" d="M780 500 Q720 505 640 480"/>
+
+          <!-- pins and pen labels, drawn last, one by one -->
+          <g class="pin k1"><path class="ld" d="M322 214 Q352 214 388 198"/><circle cx="400" cy="190" r="15"/><text class="pn" x="400" y="197" text-anchor="middle">1</text><text class="pl" x="316" y="214" text-anchor="end">2U envelope<tspan x="316" dy="28">10 &#215; 10 cm, 20 tall</tspan></text></g>
+          <g class="pin k2"><path class="ld" d="M732 262 Q690 268 645 298"/><circle cx="635" cy="311" r="15"/><text class="pn" x="635" y="318" text-anchor="middle">2</text><text class="pl" x="740" y="256">5 V USB-A<tspan x="740" dy="28">500 mA cap</tspan></text></g>
+          <g class="pin k3"><path class="ld" d="M470 58 V76 M478 106 Q494 124 508 138"/><circle cx="470" cy="92" r="15"/><text class="pn" x="470" y="99" text-anchor="middle">3</text><text class="pl" x="470" y="22" text-anchor="middle">$100 budget<tspan x="470" dy="28">our own cap</tspan></text></g>
+          <g class="pin k4"><path class="ld" d="M322 548 Q370 562 424 560"/><circle cx="440" cy="560" r="15"/><text class="pn" x="440" y="567" text-anchor="middle">4</text><text class="pl" x="316" y="540" text-anchor="end">50 mL water<tspan x="316" dy="28">removable pouch</tspan></text></g>
+          <g class="pin k5"><path class="ld" d="M644 74 Q634 80 624 86 M602 106 Q585 124 566 142"/><circle cx="610" cy="92" r="15"/><text class="pn" x="610" y="99" text-anchor="middle">5</text><text class="pl" x="650" y="58">mechanical water<tspan x="650" dy="28">so: capillary action</tspan></text></g>
+          <g class="pin k6"><path class="ld" d="M300 126 Q316 138 326 146"/><circle cx="342" cy="150" r="15"/><text class="pn" x="342" y="157" text-anchor="middle">6</text><text class="pl" x="316" y="92" text-anchor="end">24 V start signal<tspan x="316" dy="28">no part named</tspan></text></g>
+          <g class="pin k7"><path class="ld" d="M574 336 Q660 400 730 398"/><circle cx="560" cy="330" r="15"/><text class="pn" x="560" y="337" text-anchor="middle">7</text><text class="pl" x="740" y="392">keep water off<tspan x="740" dy="28">the electronics</tspan></text></g>
+          <g class="pin k8"><path class="ld" d="M322 362 Q370 372 404 370"/><circle cx="418" cy="370" r="15"/><text class="pn" x="418" y="377" text-anchor="middle">8</text><text class="pl" x="316" y="356" text-anchor="end">modular<tspan x="316" dy="28">sliding shelves</tspan></text></g>
+          <g class="pin k9"><path class="ld" d="M790 574 Q782 556 790 538"/><circle cx="835" cy="501" r="15"/><text class="pn" x="835" y="508" text-anchor="middle">9</text><text class="pl" x="740" y="590">web interface<tspan x="740" dy="28">no need to open it</tspan></text></g>
+        </svg>
+        <figcaption id="mf-cap"><span class="fn">Fig. 1</span>The 2U box to scale, standing 10 cm wide, 10 cm deep and 20 cm tall, redrawn as a wireframe. Width and height use one scale; depth is drawn at half length, as in a cabinet oblique drawing. Each pen label points at the part of the design that constraint limited, using only links the project copy states.</figcaption>
+      </figure>
+
+      <ol class="pins" aria-label="What each constraint limited">
+        <li><span class="pn">1</span><div><b>2U envelope, 10 &times; 10 cm footprint, 20 cm tall.</b> Every dimension of the enclosure answers to a NASA HUNCH constraint.</div></li>
+        <li><span class="pn">2</span><div><b>5 V USB-A power, 500 mA cap.</b> The whole system is powered over 5 V USB-A. The long-term pump saves 320 mA compared with the drop-test pump.</div></li>
+        <li><span class="pn">3</span><div><b>$100 total build, the team&rsquo;s own limit.</b> TDC V2 combines resin construction with 3D-printed framing to cut weight and cost.</div></li>
+        <li><span class="pn">4</span><div><b>50 mL of water on board.</b> The reservoir is a 50 mL pouch in a removable, friction-fit pocket.</div></li>
+        <li><span class="pn">5</span><div><b>Fully mechanical water delivery.</b> The mechanical water delivery cap is what pushed the design toward capillary action in the first place.</div></li>
+        <li><span class="pn">6</span><div><b>24 V start signal.</b> A NASA HUNCH trigger. The project copy names no part it shaped, so the label points at the wiring only and claims nothing more.</div></li>
+        <li><span class="pn">7</span><div><b>Condensation isolated from the sensors.</b> Water and sensing had to stay separated. The reservoir became removable to stop moisture contaminating the electronics.</div></li>
+        <li><span class="pn">8</span><div><b>Modular.</b> Interchangeable experiments on a sliding shelf system that swaps without tools.</div></li>
+        <li><span class="pn">9</span><div><b>Web interface.</b> For control and data collection, so the nanolab could run and record without being opened.</div></li>
+      </ol>
+
+      <p class="cad-note">The constraints above mirror the design constraints documented in the bill of materials. The mechanical water delivery cap is what pushed the design toward capillary action in the first place.</p>
+    </section>
+
+    <!-- The approach -->
+    <section class="wrap sec" id="approach" aria-labelledby="appr-h">
+      {% call sechead("&sect; 3 &middot; Our approach", "Capillary action, aeroponics, and AI vision", "appr-h") %}{% endcall %}
+      <div class="two">
+        <div class="prose">
+          <p class="lede">HexaFlow meets the constraints with three ideas working together. The hexagonal channels take their cue from the thorny devil lizard (<em>Moloch horridus</em>), which transports water through grooved skin by capillary action, with no pump. SLA resin prints those channels. Resin&rsquo;s polar bonds grip water more tightly than water grips itself, driving capillary transport strong enough that the system holds water even when inverted.</p>
+        </div>
+        <div class="prose">
+          <p>The plan is for plants to hang in air and draw water straight from the channels, aeroponic, with no growing medium to stay wet. A vision model reads root moisture from the camera and drives the pump only when the roots look dry, a feedback loop designed to avoid overwatering. Keeping a living plant healthy this way is still untested.</p>
+          <p>Three systems, one closed-loop nanolab: a biomimetic capillary substrate, an aeroponic grow channel, and an AI vision model that decides when to water. Each one solves a piece of the problem the constraints created.</p>
+        </div>
+      </div>
+      <p class="actions"><a class="btn" href="{{ '/journey.html' | url }}">Read the design journey</a> <a class="btn" href="{{ '/geometry.html' | url }}">Explore the geometry</a></p>
+    </section>
+  </div>
+{% endblock %}

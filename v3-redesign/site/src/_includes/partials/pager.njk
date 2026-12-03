@@ -1,0 +1,6 @@
+<nav class="pager" aria-label="Previous and next page">
+  <div class="wrap pager-in">
+    {% if nb.prev %}<a class="prev" rel="prev" href="{{ ('/' + nb.prev.file) | url }}"><span class="mono">Previous &middot; {{ (nb.index - 1) | pad2 }}</span><span class="t">{{ nb.prev.label }}</span></a>{% else %}<span></span>{% endif %}
+    {% if nb.next %}<a class="next" rel="next" href="{{ ('/' + nb.next.file) | url }}"><span class="mono">Next &middot; {{ (nb.index + 1) | pad2 }}</span><span class="t">{{ nb.next.label }}</span></a>{% else %}<span></span>{% endif %}
+  </div>
+</nav>

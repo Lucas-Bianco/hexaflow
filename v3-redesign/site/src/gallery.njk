@@ -1,0 +1,92 @@
+---
+layout: false
+permalink: gallery.html
+navId: gallery
+title: "Gallery"
+description: "Every HexaFlow photo with its caption: the build, the team, the substrate tests and the drop tests, with a keyboard-friendly lightbox and a process filter."
+---
+{% extends "layouts/base.njk" %}
+{% from "components.njk" import assetslot, sechead %}
+{% block main %}
+{% set total = gallery.items | length %}
+
+  <section class="opening short dark" aria-labelledby="title">
+    <img src="{{ '/assets/images/drop-test-2.jpg' | url }}" alt="Hexagonal capillary dome seen from above on a wooden table, with dyed water beading on the lattice." width="1080" height="1138">
+    <div class="opening-text">
+      <p class="label">People &middot; Gallery &middot; Photos of Full Project and TDC</p>
+      <h1 id="title">The build, the team, the drops, in pictures</h1>
+      <p class="dek">Project photographs of the full HexaFlow assembly, the TDC module, the substrate and cover tests, and the drop test runs at the NASA Glenn 2.2-Second Drop Tower in Ohio. Tap any photo to open the lightbox, then use the arrow keys to move through the set.</p>
+    </div>
+    <p class="credit">Dyed water on the printed hexagonal dome. Photo: HexaFlow team.</p>
+  </section>
+
+  <div class="sheet" id="gallery-root" data-total="{{ total }}">
+    <p class="pagehead"><span>HexaFlow &middot; Gallery</span><span>page {{ (navId | neighbors).index | pad2 }} of {{ (navId | neighbors).total }}</span></p>
+
+    <section class="wrap sec g-filters-sec" aria-labelledby="filter-h">
+      <div class="sec-head">
+        <span class="num">Find a photo</span>
+        <h2 id="filter-h">{{ total }} photos, four categories</h2>
+      </div>
+
+      <div class="g-filters js-only" role="group" aria-label="Filter the photos">
+        <div class="seg-group" role="group" aria-label="Category">
+          <button type="button" class="seg" data-cat="all" aria-pressed="true">All <span class="n">{{ total }}</span></button>
+          {% for c in gallery.categories %}
+          <button type="button" class="seg" data-cat="{{ c.id }}" aria-pressed="false">{{ c.label }} <span class="n">{{ c.count }}</span></button>
+          {% endfor %}
+        </div>
+        <button type="button" class="seg g-process" data-process aria-pressed="false" title="Test logs, scoring sheets, CAD renders and prototype covers">Process <span class="n">{{ gallery.processCount }}</span></button>
+        {% if gallery.months | length > 1 %}
+        <label class="g-month">Month
+          <select data-month>
+            <option value="all">All months</option>
+            {% for m in gallery.months %}<option value="{{ m }}">{{ m }}</option>{% endfor %}
+          </select>
+        </label>
+        {% endif %}
+        <button type="button" class="seg g-reset" data-reset>Show everything</button>
+      </div>
+      <p class="g-status mono js-only" role="status" aria-live="polite" data-status>Showing all {{ total }} photos.</p>
+      <p class="g-hint">
+        <b>Process</b> marks working documents rather than finished parts: the October grow-test tray, the scoring spreadsheet, CAD renders of the covers and the clear prototype covers. No sketches, whiteboards or failed prints can be identified in the current photos.
+        {% if gallery.months | length < 2 %}A month filter appears by itself once the team gives the photos dates; none is recorded yet.{% endif %}
+      </p>
+    </section>
+
+    {% for c in gallery.categories %}
+    <section class="wrap sec g-cat" id="{{ c.id }}" data-cat="{{ c.id }}" aria-labelledby="cat-{{ c.id }}">
+      <div class="sec-head">
+        <span class="num">{{ c.label }}</span>
+        <h2 id="cat-{{ c.id }}">{% if c.id == "build" %}The assembly, piece by piece{% elif c.id == "team" %}At the TDC showcase{% elif c.id == "substrates" %}Substrate tests and the covers that hold them{% else %}Three drops at NASA Glenn{% endif %}</h2>
+        <p class="g-intro">{{ c.intro }}</p>
+      </div>
+
+      {% for subId in (["samples", "covers"] if c.id == "substrates" else [""]) %}
+      {% if subId %}<div class="g-sub" data-sub="{{ subId }}"><h3>{{ gallery.subs[subId].label }}</h3>{% if gallery.subs[subId].intro %}<p class="g-intro">{{ gallery.subs[subId].intro }}</p>{% endif %}</div>{% endif %}
+      <ul class="g-grid">
+        {% for it in gallery.items %}{% if it.cat == c.id and ((not subId) or it.sub == subId) %}
+        <li class="g-item" data-cat="{{ it.cat }}"{% if it.process %} data-process="{{ it.process }}"{% endif %}{% if it.date %} data-month="{{ it.date }}"{% endif %}>
+          <a class="g-link" href="{{ it.full | url }}" data-lb="gallery" data-fig="{{ it.n }}" data-caption="{{ it.caption }}" data-credit="{{ it.credit }}" data-date="{{ it.date or '' }}"{% if it.check %} data-check="{{ it.check }}"{% endif %}{% if it.process %} data-process-kind="{{ it.process }}"{% endif %} data-w="{{ it.w }}" data-h="{{ it.h }}" data-alt="{{ it.alt }}">
+            <img src="{{ it.thumb | url }}" alt="{{ it.alt }}" loading="lazy" decoding="async" width="{{ it.tw }}" height="{{ it.th }}">
+          </a>
+          <p class="g-cap"><span class="fn">Fig. {{ it.n | pad2 }}</span>{{ it.caption }}{% if it.process %}<em class="g-tag">process</em>{% endif %}{% if it.check %}<em class="g-tag warn">check caption</em>{% endif %}</p>
+        </li>
+        {% endif %}{% endfor %}
+        {% for u in gallery.unreadable %}{% if u.cat == c.id and (not subId) %}
+        <li class="g-item g-hole" data-cat="{{ u.cat }}">
+          <span class="slot asset"><span class="hand">[{{ u.caption }}: photo not readable yet]</span><small>{{ u.id }}.jpg is {{ u.why }}</small></span>
+        </li>
+        {% endif %}{% endfor %}
+      </ul>
+      {% endfor %}
+
+      {% if c.id == "drop" %}
+      <p class="g-album">More drop test photos live in the Google album. The full set of results from the NASA Glenn runs is there: <a href="{{ gallery.albumUrl }}" target="_blank" rel="noopener noreferrer">photos.app.goo.gl/YoSgDdvfpjroUKgU9</a>.</p>
+      {% endif %}
+    </section>
+    {% endfor %}
+
+    <p class="g-empty wrap js-only" data-empty hidden>Nothing matches those filters. <button type="button" class="seg" data-reset>Show everything</button></p>
+  </div>
+{% endblock %}

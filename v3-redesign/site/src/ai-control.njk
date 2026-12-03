@@ -1,0 +1,270 @@
+---
+layout: false
+permalink: ai-control.html
+navId: ai
+title: "AI Vision & Control"
+description: "A locally-running vision model reads root moisture and drives the pump in a closed loop: the cameras, every sensor and why, the carrier board and the control loop."
+---
+{% extends "layouts/base.njk" %}
+{% from "components.njk" import figure, marked, datatable, slot, assetslot, counter, hl, sidenote, sechead, stamp %}
+{% block main %}
+{% set pump = bom.pumpSpecs %}
+
+  <section class="opening short dark" aria-labelledby="title">
+    <img src="{{ '/assets/images/ai-3.jpg' | url }}" alt="A green printed circuit board with a hexagonal pattern of pins, lit purple on a desk" width="1536" height="2048">
+    <div class="opening-text">
+      <p class="label">Science &middot; Automation</p>
+      <h1 id="title">AI Vision &amp; Control</h1>
+      <p class="dek">A locally-running vision model watches the roots and drives the pump in a closed loop. HexaFlow waters plants only when they actually need it.</p>
+    </div>
+    <p class="credit">The custom carrier board, built. Photo: HexaFlow team.</p>
+  </section>
+
+  <div class="sheet">
+    <p class="pagehead"><span>HexaFlow &middot; AI Vision &amp; Control</span><span>page {{ ('ai' | neighbors).index | pad2 }} of {{ ('ai' | neighbors).total }}</span></p>
+
+    <section class="wrap sec" id="numbers" aria-labelledby="num-h">
+      <h2 id="num-h" class="visually-hidden">Key numbers</h2>
+      <div class="nums">
+        {{ counter(1080, 0, "p", "Main camera", "InoMaker optic") }}
+        {{ counter(130, 0, "°", "Field of view", "Wide root-zone framing") }}
+        {{ counter(153, 0, "mm", "pH probe length", "Atlas Scientific kit", '[{"t":"circle","x":46,"y":48,"rx":56,"ry":58}]', 14) }}
+        {{ counter(47, 0, "mm", "Nanolab clearance", "Geometry caught at assembly", '[{"t":"circle","x":34,"y":48,"rx":42,"ry":58,"wait":0.4}]', 15) }}
+      </div>
+      <p class="cap stack">The probe is 153 mm long and the nanolab had 47 mm of clearance for it.</p>
+    </section>
+
+    <!-- 1 Vision -->
+    <section class="wrap sec" id="vision" aria-labelledby="vis-h">
+      {{ sechead("&sect; 1 &middot; Vision", "The cameras, and what they watch for", "vis-h") }}
+      <div class="two">
+        <div class="prose">
+          <p class="lede">The locally-running AI model observes plant roots through a camera and dispenses water incrementally, verifying adequate hydration before it stops the pump. The result is a {{ hl("closed-loop system") }} that responds to actual plant conditions rather than a fixed timer.</p>
+          <p>The vision model reads moisture straight from the camera feed and drives the pump accordingly, a <strong>feedback loop</strong> designed to avoid both overwatering and underwatering. Its job is to detect dry roots and trigger the pump only when needed.</p>
+          {{ slot("Aidan", "how the vision model was trained on root moisture, in your words") }}
+        </div>
+        {{ figure("ai-2.jpg", "A hand holding the carrier board with a Raspberry Pi Zero 2W on it, four USB ports on the left edge and two cables at the back", 1536, 2048, "Fig. 1", "AI control electronics: the Raspberry Pi Zero 2W on the carrier board, with the camera ports along the edge.", "Photo: HexaFlow team.", '[{"t":"circle","x":60,"y":50,"rx":26,"ry":9},{"t":"label","x":48,"y":30,"text":"Pi Zero 2W"},{"t":"circle","x":30,"y":57,"rx":13,"ry":9,"wait":0.1},{"t":"label","x":3,"y":30,"text":"four USB ports\\nfor cameras"},{"t":"arrow","x1":14,"y1":38,"x2":23,"y2":48,"bend":0.2}]', 8, cls="photo fig tall") }}
+      </div>
+      {% set cams = [
+        ["Raspberry Pi Zero 2W", "Compute", "Runs the AI, monitoring, and UI. Chosen because it was already on hand and natively supports the Pi Camera 3."],
+        ["InoMaker 1080p", "Main optic", "130&deg; field of view for wide coverage of the root zone, paired with the Pi Zero 2W."],
+        ["Two extra modules", "Secondary cameras", "Multi-angle coverage, including a USB-B camera clipped to watch the pump and reservoir."],
+        ["Camera + LED module", "Mount and lighting", "Holds the root-zone camera and LED lighting. An anti-glare strip prevents lens flare during imaging so the vision model gets a clean read on root moisture."]
+      ] %}
+      {{ datatable(1, "What each camera and the computer do. The last row is the CAD part that holds the camera.", ["Part", "Role", "What it does"], cams) }}
+    </section>
+
+    <!-- 2 Sensors -->
+    <section class="wrap sec" id="sensors" aria-labelledby="sen-h">
+      {{ sechead("&sect; 2 &middot; Sensors", "Every sensor chosen for a reason", "sen-h") }}
+      <div class="prose">
+        <p class="lede">Every sensor was chosen for a concrete reason, and against a documented alternative. The notes below come straight from the bill of materials.</p>
+      </div>
+      {% set sens = [
+        ["BME680", "Temperature, humidity, VOC", "BME280 / CCS811", "Chosen for simplicity.", ""],
+        ["Adafruit 4026", "Capacitive moisture probe", "Resistive probes", "Resistive probes oxidize in continuous contact with water. The Adafruit 4026 is capacitive, so it won&rsquo;t oxidize over time.", "https://www.adafruit.com/product/4026"],
+        ["Atlas Scientific pH kit", "pH measurement", "Arduino Gravity pH", "The Arduino Gravity pH uses a glass reed that can&rsquo;t work in microgravity. The probe is 153 mm long, but the nanolab had only 47 mm of clearance, a geometry problem caught at assembly.", ""],
+        ["TDS sensor", "Dissolved nutrient load", "", "Tracks nutrient concentration in the reservoir.", ""],
+        ["ADS1115 ADC", "Analog signal conditioning", "", "More reliable connections for analog sensors.", ""],
+        ["BS170 MOSFET", "Load switching", "", "Switches the pump and lighting loads on command from the Pi.", ""],
+        ["NeoPixel strip", "Programmable-spectrum lighting", "", "Drives the grow channel with a tunable light spectrum.", ""]
+      ] %}
+      <div class="tablewrap">
+        <table class="data sensors">
+          <caption><b>Table 2</b>Seven parts that sense or switch, and why each one is there.</caption>
+          <thead><tr><th scope="col">Part</th><th scope="col">Job</th><th scope="col">Chosen over</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            {% for r in sens %}<tr><th scope="row">{{ r[0] }}</th><td class="v">{{ r[1] | safe }}</td><td class="n">{{ r[2] if r[2] else "no alternative listed" }}</td><td>{{ r[3] | safe }}{% if r[4] %} <a href="{{ r[4] }}" target="_blank" rel="noopener noreferrer">Source listing</a>{% endif %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {{ slot("Aidan", "the sensor that gave you the most trouble, and why") }}
+    </section>
+
+    <!-- 3 Control loop -->
+    <section class="wrap sec" id="control-loop" aria-labelledby="loop-h">
+      {{ sechead("&sect; 3 &middot; The control loop", "Sense, decide, actuate", "loop-h") }}
+      <div class="prose">
+        <p class="lede">The loop runs on a Raspberry Pi Zero 2W. The camera images the roots, the vision model checks moisture against a threshold, and the pump delivers water only when the decision says to. Then it loops back and looks again. Step through one cycle below.</p>
+      </div>
+      <div class="loop" id="loop" data-loop>
+        <div class="loop-fig">
+          <svg class="lp all" id="lp" viewBox="0 0 560 410" role="img" aria-labelledby="lp-t" focusable="false">
+            <title id="lp-t">The control loop as four boxes in a circle: Camera, then AI model, then Decision, then Pump, with an arrow from the pump back to the camera</title>
+            <defs><marker id="lp-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" class="mk"/></marker></defs>
+            <g class="arrows">
+              <path class="arr a1 on" d="M 214 82 H 346" pathLength="1" marker-end="url(#lp-head)"/>
+              <path class="arr a2 on" d="M 435 126 V 262" pathLength="1" marker-end="url(#lp-head)"/>
+              <path class="arr a3 on" d="M 346 304 H 214" pathLength="1" marker-end="url(#lp-head)"/>
+              <path class="arr a4 on" d="M 125 262 V 126" pathLength="1" marker-end="url(#lp-head)"/>
+              <path class="arr a5 on" d="M 352 252 L 218 136" pathLength="1" marker-end="url(#lp-head)"/>
+            </g>
+            <text class="a-lab l3" x="280" y="296" text-anchor="middle">dry</text>
+            <text class="a-lab l5" x="248" y="162" text-anchor="end">moist: keep watching</text>
+            <text class="a-lab l4" x="138" y="204">then look again</text>
+            <g class="node n1 on" data-n="1"><rect x="40" y="40" width="174" height="86"/><text class="nt" x="127" y="76" text-anchor="middle">Camera</text><text class="ns" x="127" y="100" text-anchor="middle">images the roots</text></g>
+            <g class="node n2 on" data-n="2"><rect x="346" y="40" width="174" height="86"/><text class="nt" x="433" y="76" text-anchor="middle">AI model</text><text class="ns" x="433" y="100" text-anchor="middle">moisture check</text></g>
+            <g class="node n3 on" data-n="3"><rect x="346" y="262" width="174" height="86"/><text class="nt" x="433" y="298" text-anchor="middle">Decision</text><text class="ns" x="433" y="322" text-anchor="middle">below threshold?</text></g>
+            <g class="node n4 on" data-n="4"><rect x="40" y="262" width="174" height="86"/><text class="nt" x="127" y="298" text-anchor="middle">Pump</text><text class="ns" x="127" y="322" text-anchor="middle">water delivered</text></g>
+            <text class="phase" x="127" y="30" text-anchor="middle">SENSE</text>
+            <text class="phase" x="433" y="30" text-anchor="middle">SENSE</text>
+            <text class="phase" x="433" y="372" text-anchor="middle">DECIDE</text>
+            <text class="phase" x="127" y="372" text-anchor="middle">ACTUATE</text>
+            <text class="hand-c" x="280" y="344" text-anchor="middle" id="lp-cycle">one cycle</text>
+          </svg>
+        </div>
+        <div class="loop-side">
+          <fieldset class="reading js-only">
+            <legend class="mono">What the roots read this cycle</legend>
+            <label><input type="radio" name="lp-read" value="dry" checked> Dry</label>
+            <label><input type="radio" name="lp-read" value="moist"> Moist</label>
+          </fieldset>
+          <div class="cut-btns js-only">
+            <button type="button" class="btn solid" id="lp-step">Step through the loop</button>
+            <button type="button" class="seg" id="lp-reset">Reset</button>
+          </div>
+          <p class="mono" id="lp-status" aria-live="polite">Showing the whole loop.</p>
+          <ol class="loop-steps" id="lp-steps">
+            <li data-step="1"><span class="hand">01 &middot; Sense</span><h4>Camera images roots</h4><p>The InoMaker 1080p camera frames the root zone. The vision model reads moisture straight from the feed, with the capacitive soil moisture sensor as a fallback cross-check.</p></li>
+            <li data-step="2"><span class="hand">01 &middot; Sense</span><h4>The model checks moisture</h4><p>The vision model reads moisture from the camera feed and hands the reading to the decision step.</p></li>
+            <li data-step="3"><span class="hand">02 &middot; Decide</span><h4>Below threshold?</h4><p>The AI model compares root moisture against a threshold. If roots are dry, it commands the pump. If not, it keeps watching. The aim is to avoid both overwatering and underwatering.</p></li>
+            <li data-step="4"><span class="hand">03 &middot; Actuate</span><h4>Pump delivers water</h4><p>A BS170 MOSFET switches the pump on. Water is delivered incrementally, and the model verifies adequate hydration before stopping. Then the loop restarts.</p></li>
+          </ol>
+        </div>
+      </div>
+      <p class="cap stack"><span class="fn">Fig. 2</span>The loop as the team describes it. Steps 1 and 2 are the sense phase, 3 is decide, 4 is actuate. Choose &ldquo;moist&rdquo; and the cycle skips the pump and goes straight back to watching.</p>
+
+      <h3 class="ladder-h">Dual configuration modes</h3>
+      <div class="cfg-panels static two-up-cfg">
+        <article class="cfg-panel">
+          <p class="label acc">Drop test mode</p>
+          <h4>Drop testing configuration</h4>
+          <ul class="ticks">
+            <li>AI disengages during the drop window.</li>
+            <li>Constant pumping for a user-defined duration.</li>
+            <li>Driven by a <strong>150 mL/min (5000 RPM)</strong> pump.</li>
+            <li>Fills toward the channels&rsquo; <strong>&asymp; 10.12 mL</strong> max capacity during the 2.2 s test window.</li>
+            <li>Maximizes channel fill during the microgravity event.</li>
+          </ul>
+        </article>
+        <article class="cfg-panel">
+          <p class="label acc">Long-term mode</p>
+          <h4>Long-term growing configuration</h4>
+          <ul class="ticks">
+            <li>AI vision actively monitors root moisture.</li>
+            <li>Driven by a <strong>1 mL/min</strong> pump for long-term operation.</li>
+            <li>Saves <strong>320 mA</strong> versus the drop-test pump.</li>
+            <li>Fine-grained control over water delivery.</li>
+            <li>Adaptive data collection and imaging protocols.</li>
+            <li>TDS and pH sensors active.</li>
+          </ul>
+        </article>
+      </div>
+      <dl class="facts three">
+        <div><dt>Drop-test pump</dt><dd>{{ pump.dropTest.rate }}<small>{{ pump.dropTest.rpm }}</small></dd></div>
+        <div><dt>Long-term pump</dt><dd>{{ pump.longTerm.rate }}<small>{{ pump.longTerm.savings }}</small></dd></div>
+        <div><dt>Drop-test target</dt><dd>&asymp; 10.12 mL<small>Channel capacity, in 2.2 s</small></dd></div>
+      </dl>
+      <p class="cap stack">The same two configurations, with the water path drawn, are on <a href="{{ '/aeroponics.html' | url }}">Aeroponics</a>.</p>
+    </section>
+
+    <!-- 4 Carrier board -->
+    <section class="wrap sec" id="carrier-board" aria-labelledby="cb-h">
+      {{ sechead("&sect; 4 &middot; Carrier board", "One board, every connection", "cb-h") }}
+      <div class="prose">
+        <p class="lede">A custom carrier board consolidates every electronics connection into one board. Simpler wiring, fewer failure points. Tap a number on the board layout to see what each connector does.</p>
+      </div>
+      <ol class="features">
+        {% for f in bom.carrierBoardFeatures %}<li><span class="hand">{{ loop.index }}</span><p>{{ f | nodash }}</p></li>
+        {% endfor %}
+      </ol>
+
+      <div class="hotboard" id="hotboard" data-hotboard>
+        <figure class="hot-fig">
+          <div class="hot-host">
+            <img src="{{ '/assets/images/ai-1.jpg' | url }}" alt="Layout of the HexaFlow carrier board: a ring of eight LEDs around a hexagon pattern, four USB ports along the bottom, a long pin header down the right edge and labelled headers along the top" width="460" height="433" loading="lazy">
+          </div>
+          <figcaption><span class="fn">Fig. 3</span>The carrier board layout, HexaFlow Adaptable Compute + Growth Module V1.1, by Aidan Forrester. Every label below is read from the layout&rsquo;s own text.</figcaption>
+        </figure>
+        <div class="hot-side">
+          <p class="mono hot-hint js-only">Tap or hover a number. Arrow keys also move between them.</p>
+          <ol class="hot-list" id="hot-list">
+            <li data-hot="1" data-ax="182" data-ay="338" data-x="0" data-y="335" data-w="365" data-h="88"><h4>Camera ports, USB2 to USB5</h4><p>Four USB ports for cameras: embedded support for up to 4 cameras at once, through a 4-camera USB hub on the board.</p></li>
+            <li data-hot="2" data-ax="200" data-ay="118" data-x="162" data-y="78" data-w="76" data-h="79"><h4>USB1, &ldquo;Pi USB In&rdquo;</h4><p>The connection to the Raspberry Pi, over USB Type B and a standard USB port.</p></li>
+            <li data-hot="3" data-ax="383" data-ay="120" data-x="366" data-y="56" data-w="34" data-h="266"><h4>P1, long pin header</h4><p>A two-column pin header down the right edge, as long as a 40-pin Raspberry Pi header. Labelled P1 on the board.</p></li>
+            <li data-hot="4" data-ax="258" data-ay="36" data-x="198" data-y="6" data-w="122" data-h="60"><h4>H1, power and signal breakouts</h4><p>A socket labelled GND x3, 3v3, 5v x2 and SDA x3 on one row, GND x3, 3v3, 5v x2 and SCL x3 on the other. Power and signal breakouts consolidated in one place for simpler wiring.</p></li>
+            <li data-hot="5" data-ax="150" data-ay="18" data-x="136" data-y="6" data-w="28" data-h="24"><h4>A0 to A3, analog inputs</h4><p>Four labelled analog channels. Direct ADC embedding (the ADS1115) gives analog sensors a more reliable connection.</p></li>
+            <li data-hot="6" data-ax="84" data-ay="40" data-x="34" data-y="8" data-w="100" data-h="58"><h4>H2 and H3, pump and NeoPixel outputs</h4><p>Two 2 x 2 headers under the labels &ldquo;Pump Out&rdquo; and &ldquo;NeoPixel DOUT&rdquo;. GPIO 16 is the readable pin number on the pump row.</p></li>
+            <li data-hot="7" data-ax="436" data-ay="48" data-x="418" data-y="28" data-w="36" data-h="40"><h4>Q1, BS170 MOSFET</h4><p>Load switching: it switches the pump and lighting loads on command from the Pi.</p></li>
+            <li data-hot="8" data-ax="217" data-ay="235" data-x="84" data-y="138" data-w="266" data-h="194"><h4>LED1 to LED8 and the hexagon</h4><p>Eight WS2812B-2020 LEDs ring a hexagon pattern. The parts list describes the grow light as a NeoPixel strip, so how these eight LEDs relate to it is for Aidan to say.</p></li>
+          </ol>
+          <p class="mono hot-noscript">Positions of the numbers were placed by eye on the layout.</p>
+        </div>
+      </div>
+
+      <div class="photos two-up">
+        {{ figure("ai-3.jpg", "A green printed circuit board with a hexagonal pattern of pins, lit purple on a desk", 1536, 2048, "Fig. 4", "The custom carrier board, built. The eight LEDs sit around the hexagon pattern.", "Photo: HexaFlow team. Undated.", '[{"t":"circle","x":44,"y":45,"rx":21,"ry":13},{"t":"label","x":4,"y":22,"text":"eight LEDs\\nround the hexagon"},{"t":"arrow","x1":24,"y1":29,"x2":36,"y2":39,"bend":0.2},{"t":"label","x":56,"y":72,"text":"pin rows"},{"t":"arrow","x1":64,"y1":68,"x2":69,"y2":58,"bend":-0.2}]', 17, cls="photo fig tall") }}
+      </div>
+    </section>
+
+    <!-- 5 Web interface -->
+    <section class="wrap sec" id="web-interface" aria-labelledby="web-h">
+      {{ sechead("&sect; 5 &middot; Web interface", "A dashboard over local network", "web-h") }}
+      <div class="two">
+        <div class="prose">
+          <p class="lede">A locally-networked dashboard delivers real-time monitoring, graphing, photo galleries, and full system control, built to run on any device aspect ratio.</p>
+          <h3>Development &amp; version control</h3>
+          <p>Version control was a day-one decision. With major revisions expected across the build, the team standardized on GitHub from the start. Incremental commits paired with explanatory messages kept UI development organized and every change traceable.</p>
+          <p><a class="btn" href="https://github.com/AidanForrester/TC-HUNCH-Nanolab" target="_blank" rel="noopener noreferrer">AidanForrester/TC-HUNCH-Nanolab</a></p>
+        </div>
+        <div>
+          <figure class="jr-video">
+            <video controls muted playsinline preload="metadata" poster="{{ '/assets/media/ui-demo-poster.jpg' | url }}">
+              <source src="{{ '/assets/media/ui-demo.webm' | url }}" type="video/webm">
+              <source src="{{ '/assets/media/ui-demo.mp4' | url }}" type="video/mp4">
+            </video>
+            <figcaption><span class="fn">Demo</span>A walkthrough of the V2 interface: live sensor readouts and camera switching, the test and 6-hourly photo galleries, the NanoLab controls, live analytics with PNG/JSON export, and comparing charts from imported data.</figcaption>
+          </figure>
+        </div>
+      </div>
+      {% set ui = [
+        ["Live camera feed", "Real-time monitoring with sensor and AI readouts alongside the camera view, plus support for swappable camera sources."],
+        ["Real-time graphing", "Live-updating graphs with comparison views. Export data as JSON or PNG."],
+        ["Photo galleries", "Automatic capture every 6 hours during plant growth, with rapid burst captures during drop tests."],
+        ["Quick-access buttons", "One-click controls for lighting modes, on-demand photo capture, and test initiation."],
+        ["Configurable settings", "Substrate type, photo frequency, light brightness, and sensor parameters, all adjustable from the interface."],
+        ["All aspect ratios", "Astronaut hardware specs were unknown at build time, so the interface was built to work on any screen size."]
+      ] %}
+      <div class="covers three">
+        {% for f in ui %}<article><h4>{{ f[0] }}</h4><p>{{ f[1] }}</p></article>{% endfor %}
+      </div>
+    </section>
+
+    <!-- 6 Electronics parts -->
+    <section class="wrap sec" id="electronics-parts" aria-labelledby="ep-h">
+      {{ sechead("&sect; 6 &middot; Electronics", "The electronics subsystem, part by part", "ep-h") }}
+      <div class="prose">
+        <p class="lede">The Electronics-subsystem parts from the CAD assembly. The 3D models are on <a href="{{ '/nanolab.html' | url }}">The Nanolab</a>; the CAD files and the schematic PDF are on <a href="{{ '/cad.html' | url }}">CAD &amp; Drawings</a>.</p>
+      </div>
+      <div class="parts-list">
+        {% for p in parts.parts %}{% if p.subsystem == "Electronics" %}
+        <article class="part-entry">
+          {{ figure(("ai-1.jpg" if p.id == "hexaflow-pcb" else (p.image | replace("/images/", ""))), ("Layout of the " + p.name if p.id == "hexaflow-pcb" else "CAD image of the " + p.name), (460 if p.id == "hexaflow-pcb" else 516), (433 if p.id == "hexaflow-pcb" else 918), "Part " + loop.index, (p.name + ", board layout." if p.id == "hexaflow-pcb" else p.name + ", CAD image."), "Design: HexaFlow team.", "", 5, photo=false, cls="photo fig") }}
+          <div>
+            <p class="label acc">Electronics subsystem</p>
+            <h3>{{ p.name | nodash }}</h3>
+            <p class="lede">{{ p.role | copyfix }}</p>
+            <p>{{ p.description | copyfix }}</p>
+            <dl class="facts three">
+              <div><dt>Mounts to</dt><dd>Nanolab Assembly</dd></div>
+              <div><dt>CAD files</dt><dd>{% for f in p.nativeFiles %}<small>{{ f | replace("/cad-files/", "") }}</small>{% endfor %}</dd></div>
+              <div><dt>Drawing</dt><dd><small>{{ (p.drawingFile | replace("/cad-files/", "")) if p.drawingFile else "none" }}</small></dd></div>
+            </dl>
+          </div>
+        </article>
+        {% endif %}{% endfor %}
+      </div>
+    </section>
+  </div>
+{% endblock %}

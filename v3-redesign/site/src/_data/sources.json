@@ -1,0 +1,725 @@
+{
+  "sources": [
+    {
+      "title": "Skin morphology study of Moloch horridus",
+      "url": null,
+      "category": "Geometry & Biomimicry",
+      "note": "ResearchGate — primary source for thorny devil capillary channel geometry"
+    },
+    {
+      "title": "Capillary action in micro-scale channels",
+      "url": null,
+      "category": "Geometry & Biomimicry",
+      "note": "Fluid transport without gravity; polar adhesion properties of resin materials"
+    },
+    {
+      "title": "Hexagonal geometry in biological systems",
+      "url": null,
+      "category": "Geometry & Biomimicry",
+      "note": "Honeycomb efficiency, channel optimization principles"
+    },
+    {
+      "title": "LettUs Grow",
+      "url": "https://www.lettusgrow.com/aeroponic-technology",
+      "category": "Aeroponics",
+      "note": "LettUs Grow — Aeroponics. (n.d.). LettUs Grow."
+    },
+    {
+      "title": "Atlas Scientific",
+      "url": "https://atlas-scientific.com",
+      "category": "Aeroponics",
+      "note": "Contact-free pH probe — selected over the Arduino Gravity glass-reed sensor, which cannot work in microgravity"
+    },
+    {
+      "title": "Food Gardening Network",
+      "url": "https://foodgardening.mequoda.com/daily/vegetable-gardening/best-plants-for-aeroponic-vegetable-gardens/",
+      "category": "Aeroponics",
+      "note": "MacArthur, A. (2024, February 12). 5 of the Best Plants for Aeroponic Vegetable Gardens. Food Gardening Network."
+    },
+    {
+      "title": "NASA Science",
+      "url": "https://science.nasa.gov/science-research/science-enabling-technology/technology-highlights/a-novel-approach-to-growing-gardens-in-space/",
+      "category": "Aeroponics",
+      "note": "A Novel Approach to Growing Gardens in Space - NASA Science. (2022, February 15). Science.nasa.gov."
+    },
+    {
+      "title": "Agrotonomy",
+      "url": "https://agrotonomy.com/can-i-grow-potatoes-and-carrots-on-a-tower-garden/",
+      "category": "Aeroponics",
+      "note": "Agrotonomy. (2021). Can I Grow Potatoes and Carrots on a Tower Garden? Agrotonomy.com."
+    },
+    {
+      "title": "NoSoilSolutions",
+      "url": "https://nosoilsolutions.com/aeroponics/",
+      "category": "Aeroponics",
+      "note": "NoSoilSolutions. (2014, September 19). What is Aeroponics? - NoSoilSolutions."
+    },
+    {
+      "title": "Greenhouse Canada",
+      "url": "https://www.greenhousecanada.com/rooting-for-success-mid-air/",
+      "category": "Aeroponics",
+      "note": "Dick, M. (2022, February 1). Rooting for success mid-air. Greenhouse Canada."
+    },
+    {
+      "title": "NASA XROOTS Program Documentation",
+      "url": "https://science.nasa.gov/biological-physical/investigations/xroots/",
+      "category": "Aeroponics",
+      "note": "eXposed Root On-Orbit Test System (XROOTS) Tech Demo - NASA Science. (n.d.). Science.nasa.gov."
+    },
+    {
+      "title": "Atlas Scientific",
+      "url": "https://atlas-scientific.com/blog/advantages-of-aeroponics/",
+      "category": "Aeroponics",
+      "note": "Exploring The Advantages Of Aeroponics. (2024, January 29). Atlas Scientific."
+    },
+    {
+      "title": "Plant nutrition in hydroponic systems",
+      "url": null,
+      "category": "Secondary Substrates",
+      "note": "Nutrient uptake in soil-free growing environments"
+    },
+    {
+      "title": "Rockwool as a growing medium",
+      "url": null,
+      "category": "Secondary Substrates",
+      "note": "Water retention, sterility, and root penetrability"
+    },
+    {
+      "title": "Clay pebbles in hydroponics",
+      "url": null,
+      "category": "Secondary Substrates",
+      "note": "Drainage, microgravity containment, and root support"
+    },
+    {
+      "title": "Illite clay mineral properties",
+      "url": null,
+      "category": "Secondary Substrates",
+      "note": "Microgravity feasibility and system compatibility"
+    },
+    {
+      "title": "Pine bark as a substrate",
+      "url": null,
+      "category": "Secondary Substrates",
+      "note": "Preliminary test results — only material showing growth"
+    },
+    {
+      "title": "The Influences of Moisture on the Mechanical, Morphological and Thermogravimetric Properties of Mineral Wool Made from Basalt Glass Fibers",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Physical and Hydraulic Properties of Baked Ceramic Aggregates Used for Plant Growth Medium",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Hardware Validation of the Advanced Plant Habitat on ISS: Canopy Photosynthesis in Reduced Gravity",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "CIPAIR Claflin 2012 NASA Student Intern Report — From Kennedy, to Beyond: Growing Plants in Space",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Sources of Plant Nutrients and Soil Amendments",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Hydroponics",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Hydroponic Systems",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Can Hydroponics Be Used in Space",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "How Plants Absorb Nutrients and Create Fuel",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "How Plants Absorb Nutrients",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Comparison of Substrate, Hydroponic and Aeroponic Cultivation Systems for the Production of Carrot Root",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "A Comprehensive Guide to Rockwool Hydroponics",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "FAQ — Frequently Asked Questions (ROCKWOOL)",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "All You Need to Know About Growing With Stone Wool",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Microaggregate Growth in a Clay Undergoing Drying",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Particle Aggregation in Microgravity: Informal Experiments on the International Space Station",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Evaluation of the Particle Sizes of Four Clay Minerals",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Long Term Flocculation of Clay in the Absence of Gravity",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "XRD-based 40Ar/39Ar Age Correction for Fine-Grained Illite",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "LECA for Plants: One Secret to Thriving Indoor Gardens",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Which Plants Can You Grow in Leca?",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Illite — An Overview",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Illite (Britannica)",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Dynamic Role of 'Illite-Like' Clay Minerals in Temperate Soils: Facts and Hypotheses",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Clay Minerals as Influenced by Environments of Their Formation",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "What Is Pine Bark and Is It Good for All Plants",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Organic Growing Medium: Choosing Pine Bark for Healthy Plants",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "Plants That Grow Under Pine Trees",
+      "url": null,
+      "category": "Secondary Substrates Works Cited",
+      "note": "Cited in the secondary substrates research (28 works)."
+    },
+    {
+      "title": "China Lunar Farming Program",
+      "url": null,
+      "category": "Space Agriculture & Microgravity",
+      "note": "Integration of aeroponics into lunar surface agriculture"
+    },
+    {
+      "title": "Sierra Space Astro Garden",
+      "url": null,
+      "category": "Space Agriculture & Microgravity",
+      "note": "XROOTS — aeroponic plant cultivation for long-duration spaceflight"
+    },
+    {
+      "title": "ISS VEGGIE Experiment",
+      "url": "https://www.nasa.gov/wp-content/uploads/2019/04/veggie_fact_sheet_508.pdf",
+      "category": "Space Agriculture & Microgravity",
+      "note": "NASA plant growth hardware aboard the International Space Station"
+    },
+    {
+      "title": "Advanced Plant Habitat (APH)",
+      "url": "https://science.nasa.gov/mission/advanced-plant-habitat/",
+      "category": "Space Agriculture & Microgravity",
+      "note": "Controlled environment chamber for plant research on ISS"
+    },
+    {
+      "title": "NASA Glenn 2.2 Second Drop Tower",
+      "url": "https://www1.grc.nasa.gov/facilities/drop-tower/",
+      "category": "Drop Testing",
+      "note": "The 2.2-Second Drop Tower at NASA Glenn Research Center, Ohio — the facility where the HexaFlow drop tests were run. Distinct from the 5.18-second Zero Gravity Research Facility, a separate larger facility at NASA Glenn."
+    },
+    {
+      "title": "Raspberry Pi documentation",
+      "url": "https://www.raspberrypi.com/documentation/",
+      "category": "Electronics & Software",
+      "note": "GPIO, USB, and carrier board integration references"
+    },
+    {
+      "title": "OpenCV / computer vision",
+      "url": "https://opencv.org/",
+      "category": "Electronics & Software",
+      "note": "Plant root moisture detection via image analysis"
+    },
+    {
+      "title": "GitHub — AidanForrester/TC-HUNCH-Nanolab",
+      "url": "https://github.com/AidanForrester/TC-HUNCH-Nanolab",
+      "category": "Electronics & Software",
+      "note": "Project version control and UI development log"
+    },
+    {
+      "title": "CN105638413A — Plant cultivation in microgravity",
+      "url": "https://patents.google.com/patent/CN105638413A",
+      "category": "Patents & Prior Art",
+      "note": "Reviewed during the existing-solutions survey"
+    },
+    {
+      "title": "US20220369580A1 — Plant growth system",
+      "url": "https://patents.google.com/patent/US20220369580A1",
+      "category": "Patents & Prior Art",
+      "note": "Reviewed during the existing-solutions survey"
+    },
+    {
+      "title": "CN108633718A — Cultivation apparatus",
+      "url": "https://patents.google.com/patent/CN108633718A",
+      "category": "Patents & Prior Art",
+      "note": "Reviewed during the existing-solutions survey"
+    },
+    {
+      "title": "Adafruit 4026 — Capacitive soil moisture sensor",
+      "url": "https://www.adafruit.com/product/4026",
+      "category": "Components",
+      "note": "Chosen over resistive probes, which oxidise in continuous contact with water"
+    },
+    {
+      "title": "Thorny devil (Moloch horridus) photograph",
+      "url": "https://commons.wikimedia.org/wiki/File:Thorny_dragon.jpg",
+      "category": "Media Credits",
+      "note": "Wikimedia Commons — used on the Geometry page"
+    },
+    {
+      "title": "Astro",
+      "url": "https://astro.build",
+      "category": "Site Colophon",
+      "note": "Static site framework behind these 16 pages"
+    },
+    {
+      "title": "Three.js",
+      "url": "https://threejs.org",
+      "category": "Site Colophon",
+      "note": "WebGL renderer powering the interactive Assembly Viewer"
+    },
+    {
+      "title": "Lenis",
+      "url": "https://lenis.darkroom.engineering",
+      "category": "Site Colophon",
+      "note": "Smooth-scroll library driving the scroll-linked sections"
+    },
+    {
+      "title": "Tailwind CSS",
+      "url": "https://tailwindcss.com",
+      "category": "Site Colophon",
+      "note": "Utility layer used alongside the project design tokens"
+    },
+    {
+      "title": "Looking at Liquid Motion in Microgravity — ISS National Lab",
+      "url": "https://issnationallab.org/iss360/looking-at-liquid-motion-in-microgravity/",
+      "category": "Works Cited",
+      "note": "issnationallab.org"
+    },
+    {
+      "title": "Growing plants in microgravity — Google Patents search",
+      "url": "https://patents.google.com/scholar/86731586280368132?q=growing+plants+in+microgravity&oq=growing+plants+in+microgravity",
+      "category": "Works Cited",
+      "note": "patents.google.com"
+    },
+    {
+      "title": "How Plants Are Grown in Space — FoodUnfolded",
+      "url": "https://www.foodunfolded.com/article/how-plants-are-grown-in-space-space-food-technology",
+      "category": "Works Cited",
+      "note": "foodunfolded.com"
+    },
+    {
+      "title": "Growing Plants in Space — USDA ARS",
+      "url": "https://www.ars.usda.gov/oc/utm/growing-plants-in-space/",
+      "category": "Works Cited",
+      "note": "ars.usda.gov"
+    },
+    {
+      "title": "Acta Horticulturae 1134.29",
+      "url": "https://doi.org/10.17660/actahortic.2016.1134.29",
+      "category": "Works Cited",
+      "note": "doi.org"
+    },
+    {
+      "title": "NASA TechPort — Project 97036",
+      "url": "https://techport.nasa.gov/projects/97036",
+      "category": "Works Cited",
+      "note": "techport.nasa.gov"
+    },
+    {
+      "title": "Adafruit STEMMA Soil Sensor (4026)",
+      "url": "https://www.adafruit.com/product/4026",
+      "category": "Works Cited",
+      "note": "adafruit.com"
+    },
+    {
+      "title": "CircuitPython Libraries — Adafruit Learn",
+      "url": "https://learn.adafruit.com/welcome-to-circuitpython/circuitpython-libraries",
+      "category": "Works Cited",
+      "note": "learn.adafruit.com"
+    },
+    {
+      "title": "Adafruit_CircuitPython_seesaw — GitHub",
+      "url": "https://github.com/adafruit/Adafruit_CircuitPython_seesaw",
+      "category": "Works Cited",
+      "note": "github.com"
+    },
+    {
+      "title": "SparkFun Environmental Combo Breakout — ENS160/BME280",
+      "url": "https://www.sparkfun.com/sparkfun-environmental-combo-breakout-ens160-bme280-qwiic.html",
+      "category": "Works Cited",
+      "note": "sparkfun.com"
+    },
+    {
+      "title": "CCS811/BME280 Qwiic Environmental Combo Hookup Guide — SparkFun",
+      "url": "https://learn.sparkfun.com/tutorials/ccs811bme280-qwiic-environmental-combo-breakout-hookup-guide/all",
+      "category": "Works Cited",
+      "note": "learn.sparkfun.com"
+    },
+    {
+      "title": "qwiic_ens160_py — GitHub",
+      "url": "https://github.com/sparkfun/qwiic_ens160_py",
+      "category": "Works Cited",
+      "note": "github.com"
+    },
+    {
+      "title": "qwiic_bme280_py — GitHub",
+      "url": "https://github.com/sparkfun/qwiic_bme280_py",
+      "category": "Works Cited",
+      "note": "github.com"
+    },
+    {
+      "title": "NeoPixel Ring — 16 LED (Adafruit 1463)",
+      "url": "https://www.adafruit.com/product/1463",
+      "category": "Works Cited",
+      "note": "adafruit.com"
+    },
+    {
+      "title": "NeoPixel Ring — 24 LED (Adafruit 1586)",
+      "url": "https://www.adafruit.com/product/1586",
+      "category": "Works Cited",
+      "note": "adafruit.com"
+    },
+    {
+      "title": "CircuitPython NeoPixel documentation",
+      "url": "https://docs.circuitpython.org/projects/neopixel/en/latest/",
+      "category": "Works Cited",
+      "note": "docs.circuitpython.org"
+    },
+    {
+      "title": "pH Kit — Atlas Scientific",
+      "url": "https://atlas-scientific.com/kits/ph-kit/",
+      "category": "Works Cited",
+      "note": "atlas-scientific.com"
+    },
+    {
+      "title": "Adafruit NeoPixel Überguide — NeoPixel Strips",
+      "url": "https://learn.adafruit.com/adafruit-neopixel-uberguide/neopixel-strips",
+      "category": "Works Cited",
+      "note": "learn.adafruit.com"
+    },
+    {
+      "title": "Connecting a pH Sensor to a Raspberry Pi — myhydropi",
+      "url": "https://myhydropi.com/connecting-a-ph-sensor-to-a-raspberry-pi/",
+      "category": "Works Cited",
+      "note": "myhydropi.com"
+    },
+    {
+      "title": "Gravity Analog pH Sensor Meter Kit — Arduino Store",
+      "url": "https://store-usa.arduino.cc/products/gravity-analog-ph-sensor-meter-kit",
+      "category": "Works Cited",
+      "note": "store-usa.arduino.cc"
+    },
+    {
+      "title": "Growing Plants in Space — NASA",
+      "url": "https://www.nasa.gov/exploration-research-and-technology/growing-plants-in-space/",
+      "category": "Works Cited",
+      "note": "nasa.gov"
+    },
+    {
+      "title": "2018 Michigan Plant Substrate — NASA NTRS",
+      "url": "https://ntrs.nasa.gov/api/citations/20230009740/downloads/2018%20Michigan_PlantSubstrate.pdf",
+      "category": "Works Cited",
+      "note": "ntrs.nasa.gov"
+    },
+    {
+      "title": "Kennedy Scientists Develop New Way to Plant, Nourish Seeds in Space — NASA",
+      "url": "https://www.nasa.gov/missions/station/kennedy-scientists-develop-new-way-to-plant-nourish-seeds-in-space/",
+      "category": "Works Cited",
+      "note": "nasa.gov"
+    },
+    {
+      "title": "Plant Pillows in Space — Sierra Nevada Corp.",
+      "url": "https://www.sncorp.com/news-archive/plant-pillows-in-space/",
+      "category": "Works Cited",
+      "note": "sncorp.com"
+    },
+    {
+      "title": "Advanced Plant Habitat — NASA fact sheet",
+      "url": "https://science.nasa.gov/wp-content/uploads/2023/06/advanced-plant-habitat.pdf",
+      "category": "Works Cited",
+      "note": "science.nasa.gov"
+    },
+    {
+      "title": "NASA KSC Biomass Production Chamber — ResearchGate",
+      "url": "https://www.researchgate.net/figure/NASA-Kennedy-Space-Center-Biomass-Production-Chamber-BPC-A-Multilevel-high-altitude_fig2_358267659",
+      "category": "Works Cited",
+      "note": "researchgate.net"
+    },
+    {
+      "title": "NASA TechPort — Project 183165",
+      "url": "https://techport.nasa.gov/projects/183165",
+      "category": "Works Cited",
+      "note": "techport.nasa.gov"
+    },
+    {
+      "title": "U of G Students Demonstrate Plant Growth Chamber for Canadian Space Agency — Greenhouse Canada",
+      "url": "https://www.greenhousecanada.com/u-of-g-students-demonstrate-plant-growth-chamber-for-canadian-space-agency/",
+      "category": "Works Cited",
+      "note": "greenhousecanada.com"
+    },
+    {
+      "title": "U of G Student Team Aims to Advance in Deep Space Food Challenge — U of G News",
+      "url": "https://news.uoguelph.ca/2023/01/u-of-g-student-team-aim-to-advance-to-next-phase-of-deep-space-food-challenge/",
+      "category": "Works Cited",
+      "note": "news.uoguelph.ca"
+    },
+    {
+      "title": "University of Guelph Students in the Race to Grow Food in Space — RCI",
+      "url": "https://ici.radio-canada.ca/rci/en/news/1951640/university-of-guelph-students-are-in-the-race-to-grow-food-in-space",
+      "category": "Works Cited",
+      "note": "ici.radio-canada.ca"
+    },
+    {
+      "title": "Veggie — NASA Science",
+      "url": "https://science.nasa.gov/mission/veggie/",
+      "category": "Works Cited",
+      "note": "science.nasa.gov"
+    },
+    {
+      "title": "Vegetable Production System — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vegetable_Production_System",
+      "category": "Works Cited",
+      "note": "en.wikipedia.org"
+    },
+    {
+      "title": "Vegetable Production System — ISS National Lab",
+      "url": "https://issnationallab.org/facilities/vegetable-production-system/",
+      "category": "Works Cited",
+      "note": "issnationallab.org"
+    },
+    {
+      "title": "Astronaut Vegetable Production System — Science Photo Gallery",
+      "url": "https://sciencephotogallery.com/featured/1-astronaut-vegetable-production-system-nasa.html",
+      "category": "Works Cited",
+      "note": "sciencephotogallery.com"
+    },
+    {
+      "title": "Passive Orbital Nutrient Delivery System — ISS National Lab",
+      "url": "https://issnationallab.org/facilities/passive-orbital-nutrient-delivery-system/",
+      "category": "Works Cited",
+      "note": "issnationallab.org"
+    },
+    {
+      "title": "NASA Testing Method to Grow Bigger Plants in Space — NASA",
+      "url": "https://www.nasa.gov/missions/station/nasa-testing-method-to-grow-bigger-plants-in-space/",
+      "category": "Works Cited",
+      "note": "nasa.gov"
+    },
+    {
+      "title": "PONDS Flysheet — Redwire",
+      "url": "https://redwirespace.com/wp-content/uploads/2023/06/redwire-PONDS-flysheet.pdf",
+      "category": "Works Cited",
+      "note": "redwirespace.com"
+    },
+    {
+      "title": "PONDS Patent KSC-TOPS-81 — NASA Technology Transfer",
+      "url": "https://technology.nasa.gov/patent/KSC-TOPS-81",
+      "category": "Works Cited",
+      "note": "technology.nasa.gov"
+    },
+    {
+      "title": "Green Moon Project — Media",
+      "url": "https://www.greenmoonproject.com/media",
+      "category": "Works Cited",
+      "note": "greenmoonproject.com"
+    },
+    {
+      "title": "Green Moon Project — EPSC2020-22",
+      "url": "https://doi.org/10.5194/epsc2020-22",
+      "category": "Works Cited",
+      "note": "doi.org"
+    },
+    {
+      "title": "Green Moon Project — Scientific Project",
+      "url": "https://www.greenmoonproject.com/gmpscientificproject",
+      "category": "Works Cited",
+      "note": "greenmoonproject.com"
+    },
+    {
+      "title": "Introducing the Green Moon Project — ALEA Global Group",
+      "url": "https://aleaglobalgroup.com/2022/01/24/introducing-the-green-moon-project/",
+      "category": "Works Cited",
+      "note": "aleaglobalgroup.com"
+    },
+    {
+      "title": "MELiSSA — ADS abstract (COSPAR 2008)",
+      "url": "https://ui.adsabs.harvard.edu/abs/2008cosp...37.1706L/abstract",
+      "category": "Works Cited",
+      "note": "ui.adsabs.harvard.edu"
+    },
+    {
+      "title": "MELiSSA — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Melissa",
+      "category": "Works Cited",
+      "note": "en.wikipedia.org"
+    },
+    {
+      "title": "MELiSSA — ScienceDirect",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0016328716301380",
+      "category": "Works Cited",
+      "note": "sciencedirect.com"
+    },
+    {
+      "title": "A Decade-Long Quest to Build an Ecosystem in a Room — Sciencesprings",
+      "url": "https://sciencesprings.wordpress.com/2019/04/06/from-european-space-agency-a-decade-long-quest-to-build-an-ecosystem-in-a-room/",
+      "category": "Works Cited",
+      "note": "sciencesprings.wordpress.com"
+    },
+    {
+      "title": "MELiSSA: How It Began — ESA",
+      "url": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/MELiSSA_How_it_began",
+      "category": "Works Cited",
+      "note": "esa.int"
+    },
+    {
+      "title": "ESA's MELiSSA Life-Support Programme Wins Academic Recognition — ESA",
+      "url": "https://www.esa.int/Enabling_Support/Space_Engineering_Technology/ESA_s_MELiSSA_life-support_programme_wins_academic_recognition",
+      "category": "Works Cited",
+      "note": "esa.int"
+    },
+    {
+      "title": "Patent CN105638413A — Google Patents",
+      "url": "https://patents.google.com/patent/CN105638413A/en?q=%28plants+microgravity+iss%29&oq=plants+microgravity+iss",
+      "category": "Works Cited",
+      "note": "patents.google.com"
+    },
+    {
+      "title": "Five MIT Payloads Deployed on the ISS — MIT News",
+      "url": "https://news.mit.edu/2020/five-mit-payloads-deployed-international-space-station-0325",
+      "category": "Works Cited",
+      "note": "news.mit.edu"
+    },
+    {
+      "title": "NASA SpaceX 31st Commercial Resupply Mission Overview — NASA",
+      "url": "https://www.nasa.gov/general/nasa-spacex-31st-commercial-resupply-mission-overview/",
+      "category": "Works Cited",
+      "note": "nasa.gov"
+    },
+    {
+      "title": "Patent US20220369580A1 — Google Patents",
+      "url": "https://patents.google.com/patent/US20220369580A1/en?q=%28plants+microgravity+iss%29&oq=plants+microgravity+iss",
+      "category": "Works Cited",
+      "note": "patents.google.com"
+    },
+    {
+      "title": "Patent CN108633718A — Google Patents",
+      "url": "https://patents.google.com/patent/CN108633718A/en?q=%28~patent%2FCN105638413A%29",
+      "category": "Works Cited",
+      "note": "patents.google.com"
+    },
+    {
+      "title": "Environmental Sensors — SparkFun",
+      "url": "https://www.sparkfun.com/sensors/environmental-sensors.html",
+      "category": "Works Cited",
+      "note": "sparkfun.com"
+    },
+    {
+      "title": "SparkFun Atmospheric Sensor Breakout — BME280",
+      "url": "https://www.sparkfun.com/sparkfun-atmospheric-sensor-breakout-bme280-qwiic.html",
+      "category": "Works Cited",
+      "note": "sparkfun.com"
+    },
+    {
+      "title": "PEEK — Curbell Plastics",
+      "url": "https://www.curbellplastics.com/materials/plastics/peek/",
+      "category": "Works Cited",
+      "note": "curbellplastics.com"
+    },
+    {
+      "title": "Astronauts Plant Seed Pillows in New Space Agriculture Study — NASA Science",
+      "url": "https://science.nasa.gov/directorates/smd/astronauts-plant-seed-pillows-in-new-space-agriculture-study/",
+      "category": "Works Cited",
+      "note": "science.nasa.gov"
+    },
+    {
+      "title": "China's Astronauts Grow Vegetables on Tiangong — Space.com",
+      "url": "https://www.space.com/china-astronauts-grow-vegetables-tiangong-space-station",
+      "category": "Works Cited",
+      "note": "space.com"
+    }
+  ],
+  "sourcesNote": "Entries with a ↗ link to a verified primary source. The remaining entries name the work consulted; full citations are coming soon, and they are listed here rather than omitted so the research trail stays visible."
+}

@@ -1,0 +1,21 @@
+{
+  "_about": "Slots for assets Lucas will send later. null/false = the page shows a clearly marked slot. Fill the value and the slot becomes the real thing.",
+  "dropVideo": {
+    "src": null,
+    "poster": null,
+    "note": "Drop test video. v2 pointed at /video/drop-test.mp4 but the file is not in v2 or the asset folder."
+  },
+  "undatedPhotos": "Photos captioned 'Undated' need dates from the team.",
+  "teamPhotos": "See people.js: one photo per person.",
+  "glennDates": {
+    "month": "August 2026",
+    "exactDates": null,
+    "sameDay": true
+  },
+  "asgsr": {
+    "month": "December 2026",
+    "exactDates": "2026-12-02 to 2026-12-05",
+    "place": "Crystal City, Virginia",
+    "status": "upcoming"
+  }
+}
