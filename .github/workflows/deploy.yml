@@ -1,5 +1,7 @@
 name: Deploy to GitHub Pages
 
+# Builds the v3 Eleventy site in v3-redesign/site and publishes it to hexaflow.space.
+# The previous Astro site is kept on branch astro-site-backup (rollback: redeploy from there).
 on:
   push:
     branches: [main]
@@ -17,20 +19,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: v3-redesign/site
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+          cache-dependency-path: v3-redesign/site/package-lock.json
       - run: npm ci
       - run: npm run build
-        # Set HF_BASE=/hexaflow only after doing the path refactor in README "Deploy".
-        env:
-          HF_BASE: /
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: v3-redesign/site/_site
 
   deploy:
     needs: build

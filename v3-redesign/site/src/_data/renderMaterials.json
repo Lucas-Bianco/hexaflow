@@ -1,0 +1,303 @@
+{
+ "_readme": "Per-part render material and colour guess for the coming Blender renders (Phase 4b). EVERY value here is estimated (estimated: true): colours were read from the team photos in src/assets/images (shell photo cad-3.jpg #1d1b1f, TDC dome photo cad-5.jpg #454b4c, frame photo project-4.jpg #1d1d1f, white module photo cad-9.jpg #c0c1bf, black clip photos cad-11.jpg and cad-13.jpg, the enclosure-1.jpg CAD view for the PCB), otherwise from the part type and the colours stored in the glTF. Nothing here is a stated fact. Fields: material (what it is made of), colour (sRGB hex), finish, roughness and metallic (0 to 1, Blender principled BSDF hints), alpha (1 = opaque), basis (where the guess comes from). Replace a value as soon as the team states the real one.",
+ "nanolab-assembly": {
+  "estimated": true,
+  "material": "Mixed: PETG, PLA and resin parts",
+  "colour": "#1d1b1f",
+  "finish": "matte",
+  "roughness": 0.6,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Group of the parts below; the shell colour stands in."
+ },
+ "nanolab-shell": {
+  "estimated": true,
+  "material": "PETG",
+  "colour": "#1d1b1f",
+  "finish": "matte",
+  "roughness": 0.6,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Photo cad-3.jpg (near-black printed shell); material from drawing G0001."
+ },
+ "front-door": {
+  "estimated": true,
+  "material": "PETG",
+  "colour": "#1d1b1f",
+  "finish": "matte",
+  "roughness": 0.6,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Black door panels in enclosure-1.jpg and cad-10.jpg; material from drawing G0008."
+ },
+ "back-door": {
+  "estimated": true,
+  "material": "PETG",
+  "colour": "#1d1b1f",
+  "finish": "matte",
+  "roughness": 0.6,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Same black panels as the front door; material from drawing G0009."
+ },
+ "side-doors": {
+  "estimated": true,
+  "material": "PETG",
+  "colour": "#1d1b1f",
+  "finish": "matte",
+  "roughness": 0.6,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Same black panels as the front door; material from drawing G0010."
+ },
+ "rockwool-window": {
+  "estimated": true,
+  "material": "PETG",
+  "colour": "#1d1b1f",
+  "finish": "matte",
+  "roughness": 0.6,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Lucas 2026-11-28: the whole shell and its doors are PETG; the Rockwool Window file is the rockwool cover. Colour matched to the shell (estimated)."
+ },
+ "tdc-assembly-v2": {
+  "estimated": true,
+  "material": "Resin top on a printed bottom",
+  "colour": "#454b4c",
+  "finish": "satin",
+  "roughness": 0.4,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Photo cad-5.jpg (grey dome on a black frame). Group of TDC Bottom V2 and Resin Addin TDC."
+ },
+ "tdc-bottom-v2": {
+  "estimated": true,
+  "material": "PLA",
+  "colour": "#1d1d1f",
+  "finish": "matte",
+  "roughness": 0.6,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Black frame under the dome in project-4.jpg and cad-5.jpg; material from drawing G0003."
+ },
+ "resin-addin-tdc": {
+  "estimated": true,
+  "material": "Resin (SLA)",
+  "colour": "#454b4c",
+  "finish": "satin",
+  "roughness": 0.4,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Grey hexagon dome in project-4.jpg and cad-5.jpg; drawing G0002 says resin for the TDC top."
+ },
+ "substrate-grate": {
+  "estimated": true,
+  "material": "PETG",
+  "colour": "#1d1d1f",
+  "finish": "matte",
+  "roughness": 0.6,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "No photo of this part; printed in black like its neighbours. Material from drawing G0012."
+ },
+ "plant-clip-v2": {
+  "estimated": true,
+  "material": "PLA",
+  "colour": "#1e2023",
+  "finish": "matte",
+  "roughness": 0.55,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Small black printed arc in cad-11.jpg. Material from drawing G0005."
+ },
+ "camera-led-module": {
+  "estimated": true,
+  "material": "PETG, white",
+  "colour": "#c0c1bf",
+  "finish": "matte",
+  "roughness": 0.55,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "White printed holder with a black camera board in cad-9.jpg. Material from drawing G0004."
+ },
+ "ball-socket-camera-mount": {
+  "estimated": true,
+  "material": "PETG",
+  "colour": "#1d1d1f",
+  "finish": "matte",
+  "roughness": 0.6,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "No photo of this part; black like the other printed parts. Material from drawing G0013."
+ },
+ "water-injection": {
+  "estimated": true,
+  "material": "PETG",
+  "colour": "#121314",
+  "finish": "matte",
+  "roughness": 0.55,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Small black printed nozzle (cad-13.jpg style). Material from drawing G0006."
+ },
+ "pump-adapter": {
+  "estimated": true,
+  "material": "PETG",
+  "colour": "#121314",
+  "finish": "matte",
+  "roughness": 0.55,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Small black printed part. Material from drawing G0007."
+ },
+ "rockwool-cover": {
+  "estimated": true,
+  "material": "PETG",
+  "colour": "#1d1d1f",
+  "finish": "matte",
+  "roughness": 0.6,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Same part as rockwool-window (Lucas 2026-11-28: the cover is the Rockwool Window file)."
+ },
+ "soil-moisture-sensor": {
+  "estimated": true,
+  "material": "PCB (FR-4 fibreglass with soldermask)",
+  "colour": "#0b0b0d",
+  "finish": "matte soldermask",
+  "roughness": 0.45,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "The glTF colours the board black. A capacitive sensor is a bare PCB."
+ },
+ "hexaflow-pcb": {
+  "estimated": true,
+  "material": "PCB (FR-4 fibreglass with copper)",
+  "colour": "#3d5c50",
+  "finish": "soldermask",
+  "roughness": 0.4,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Green board in the enclosure-1.jpg CAD view (read as #3d5c50). Real boards are usually a brighter green."
+ },
+ "usb-b-camera-clip": {
+  "estimated": true,
+  "material": "Steel shell with a plastic body (USB-B connector)",
+  "colour": "#b8bcc2",
+  "finish": "brushed metal and matte plastic",
+  "roughness": 0.35,
+  "metallic": 0.9,
+  "alpha": 1,
+  "basis": "Part type. The glTF gives the body a cream colour; cad-13.jpg shows a small black clip on the wall."
+ },
+ "usb-b-s-th-p": {
+  "estimated": true,
+  "material": "Plastic (connector body)",
+  "colour": "#d8d3c4",
+  "finish": "matte",
+  "roughness": 0.6,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Cream plastic in the glTF."
+ },
+ "usb-b-s-b-th-b": {
+  "estimated": true,
+  "material": "Plastic (connector body)",
+  "colour": "#ffffff",
+  "finish": "matte",
+  "roughness": 0.6,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "White plastic in the glTF."
+ },
+ "usb-b-s-th-s": {
+  "estimated": true,
+  "material": "Steel shell with a plastic insert",
+  "colour": "#b8bcc2",
+  "finish": "brushed metal",
+  "roughness": 0.35,
+  "metallic": 0.9,
+  "alpha": 1,
+  "basis": "Part type; the glTF has a cream body and an aluminium-coloured shell."
+ },
+ "m3-heat-set-insert": {
+  "estimated": true,
+  "material": "Brass",
+  "colour": "#c9a24a",
+  "finish": "polished brass",
+  "roughness": 0.3,
+  "metallic": 1,
+  "alpha": 1,
+  "basis": "The glTF colours the m3_short parts polished brass; heat-set inserts are brass. Fig. 5 on Biomimicry & Geometry shows gold inserts."
+ },
+ "m4-heat-set-insert": {
+  "estimated": true,
+  "material": "Brass",
+  "colour": "#c9a24a",
+  "finish": "polished brass",
+  "roughness": 0.3,
+  "metallic": 1,
+  "alpha": 1,
+  "basis": "Heat-set inserts are brass; four gold inserts are visible on the TDC plate in Fig. 5 on Biomimicry & Geometry."
+ },
+ "pcb-board": {
+  "estimated": true,
+  "material": "FR-4 fibreglass with copper",
+  "colour": "#3d5c50",
+  "finish": "soldermask",
+  "roughness": 0.4,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Green board in the enclosure-1.jpg CAD view."
+ },
+ "pcb-pinsocket-2x09": {
+  "estimated": true,
+  "material": "Plastic housing, metal pins",
+  "colour": "#0d0d0f",
+  "finish": "matte",
+  "roughness": 0.5,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Black headers in the enclosure-1.jpg CAD view; pins gold."
+ },
+ "pcb-pinsocket-2x20": {
+  "estimated": true,
+  "material": "Plastic housing, metal pins",
+  "colour": "#0d0d0f",
+  "finish": "matte",
+  "roughness": 0.5,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Black headers in the enclosure-1.jpg CAD view; pins gold."
+ },
+ "pcb-pinsocket-2x02": {
+  "estimated": true,
+  "material": "Plastic housing, metal pins",
+  "colour": "#0d0d0f",
+  "finish": "matte",
+  "roughness": 0.5,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "Black headers in the enclosure-1.jpg CAD view; pins gold."
+ },
+ "pcb-to-92": {
+  "estimated": true,
+  "material": "Black plastic package",
+  "colour": "#050506",
+  "finish": "matte",
+  "roughness": 0.5,
+  "metallic": 0,
+  "alpha": 1,
+  "basis": "TO-92 packages are black epoxy; the glTF colours it black."
+ },
+ "pcb-usb-a": {
+  "estimated": true,
+  "material": "Steel shell with a plastic insert",
+  "colour": "#b8bcc2",
+  "finish": "brushed metal",
+  "roughness": 0.35,
+  "metallic": 0.9,
+  "alpha": 1,
+  "basis": "Silver shells in the enclosure-1.jpg CAD view."
+ }
+}

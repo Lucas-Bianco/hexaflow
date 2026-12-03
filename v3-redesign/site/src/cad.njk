@@ -1,0 +1,190 @@
+---
+layout: false
+permalink: cad.html
+navId: cad
+title: "CAD & Drawings"
+description: "Every HexaFlow engineering drawing in a zoomable viewer, the native SolidWorks and KiCad files to download, and the dated earlier versions of each part."
+---
+{% extends "layouts/base.njk" %}
+{% from "components.njk" import assetslot, sechead, figure, sidenote %}
+{% block main %}
+
+  <section class="opening short dark" aria-labelledby="title">
+    <img src="{{ '/assets/images/cad-9.jpg' | url }}" alt="White printed part with a small black camera board seated in a recess." width="2048" height="1690">
+    <div class="opening-text">
+      <p class="label">Hardware &middot; CAD &amp; Drawings</p>
+      <h1 id="title">A browsable library of every part</h1>
+      <p class="dek">SolidWorks drawings, native CAD files, and 3D models, all in one place. Every custom component was modeled in SolidWorks and documented with its own engineering drawing.</p>
+      <p class="actions"><a class="btn solid" href="#drawings">Browse {{ cad.drawings | length }} drawing sheets</a> <a class="btn" href="#native-files">Download the source files</a> <a class="btn" href="#previous">Previous versions</a></p>
+    </div>
+    <p class="credit">A printed camera plate with its board seated. Photo: HexaFlow team.</p>
+  </section>
+
+  <div class="sheet">
+    <p class="pagehead"><span>HexaFlow &middot; CAD &amp; Drawings</span><span>page {{ (navId | neighbors).index | pad2 }} of {{ (navId | neighbors).total }}</span></p>
+
+    <!-- 1. CAD models -->
+    <section class="wrap sec" id="cad-models" aria-labelledby="models-h">
+      {% call sechead("&sect; 1 &middot; CAD models", "The whole assembly, then each part", "models-h") %}{% endcall %}
+      <div class="two">
+        <div class="prose">
+          <p class="lede">The complete nanolab was exported from SolidWorks to glTF 2.0. The full assembly, {{ cad.parts | length }} parts and fasteners included, can be orbited, zoomed and taken apart in the live viewer on <a href="{{ '/nanolab.html' | url }}">The Nanolab</a> page.</p>
+          <p>Below it sits one entry per part, each with a STEP download you can open in SolidWorks, Fusion, Onshape, FreeCAD or most other CAD tools. Build on our work and remix it; please credit the HexaFlow team (Tri-County RVTHS). The drawings and native SolidWorks files further down the page cover every part exhaustively.</p>
+          <p><a class="btn" href="{{ stepFiles._all.href | url }}" download>Download every part as STEP ({{ (stepFiles._all.bytes / 1048576) | round(0) }} MB zip)</a></p>
+        </div>
+        <div class="prose">
+          <p class="mono">How the parts are listed</p>
+          <p>Every part keeps the name it has in SolidWorks. Open one to read what it does and where it sits in the system. Where a part has an engineering drawing, a link jumps to that sheet in the viewer.</p>
+        </div>
+      </div>
+
+      <ol class="cad-parts" aria-label="Every part and its subsystem">
+        {% for p in cad.parts %}
+        <li>
+          <details>
+            <summary>
+              <span class="pn">{{ p.name }}</span>
+              <span class="ps">{{ p.subsystem }}</span>
+              <span class="pr">{{ p.role }}</span>
+            </summary>
+            <div class="pd">
+              <p>{{ p.description }}</p>
+              <p class="pl">
+                {% if p.drawing %}<a href="#sheet-{{ p.drawing.n }}" data-open-sheet="{{ p.drawing.n }}">Drawing {{ p.drawing.no }}, {{ p.drawing.title }}</a>{% else %}<span class="muted">No drawing sheet for this part</span>{% endif %}
+                {% set st = stepFiles[p.id] %}{% if st %}<a href="{{ st.href | url }}" download>STEP download, {{ (st.bytes / 1048576) | round(1) if st.bytes >= 1048576 else ((st.bytes / 1024) | round(0)) }} {{ "MB" if st.bytes >= 1048576 else "KB" }}{% if st.files | length > 1 %} ({{ st.files | length }} files, zip){% endif %}</a>{% endif %}
+              </p>
+            </div>
+          </details>
+        </li>
+        {% endfor %}
+      </ol>
+
+      <h3 class="cad-h3">Printed parts and renders</h3>
+      <p class="cad-sub">Photographs and renders of the parts as printed. Tap one to enlarge it.</p>
+      <ul class="cad-photos">
+        {% for ph in cad.photos %}
+        <li>
+          <a href="{{ ph.src | url }}" data-lb="cad" data-fig="{{ ph.n }}" data-caption="{{ ph.alt }}" data-credit="HexaFlow team" data-date="" data-w="{{ ph.w }}" data-h="{{ ph.h }}" data-alt="{{ ph.alt }}"><img src="{{ ph.src | url }}" alt="{{ ph.alt }}" loading="lazy" decoding="async" width="{{ ph.w }}" height="{{ ph.h }}"></a>
+          <p class="g-cap"><span class="fn">Fig. {{ ph.n | pad2 }}</span>{{ ph.alt }}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <!-- 2. Drawings -->
+    <section class="wrap sec" id="drawings" aria-labelledby="draw-h">
+      {% call sechead("&sect; 2 &middot; Engineering drawings", "Every documented part, drawn out", "draw-h") %}{% endcall %}
+      <div class="prose">
+        <p class="lede">Each SolidWorks part and assembly was given a dimensioned engineering drawing (.SLDDRW). The HexaFlow PCB is documented with its C+G Module schematic PDF instead.</p>
+        <p>{{ cad.drawings | length }} drawing sheets, numbered G0000 to G0013, are shown below, grouped by subsystem, plus the schematic PDF. Open a sheet to zoom with the mouse wheel or a pinch, drag to pan, and use the keyboard: plus and minus zoom, the arrow keys pan, 0 fits the sheet, the bracket keys move between sheets, Escape closes. The source file for each sheet is linked underneath.</p>
+      </div>
+
+      {% for g in cad.groups %}
+      {% set sheets = g.sheets %}
+      {% if sheets | length or g.id == "Electronics" %}
+      <div class="dr-group">
+        <h3 class="dr-h"><span>{{ g.label }}</span><small>{{ g.blurb }}</small></h3>
+        <ul class="dr-grid">
+          {% for d in sheets %}
+          <li class="dr-card" id="sheet-{{ d.n }}">
+            <a class="dr-thumb" href="{{ d.img | url }}" data-dv="{{ d.n }}" data-no="{{ d.no }}" data-title="{{ d.title }}" data-part="{{ d.part }}" data-file="{{ d.file }}" data-w="{{ d.w }}" data-h="{{ d.h }}" aria-label="Open drawing {{ d.no }}, {{ d.title }}, in the zoom viewer"><img src="{{ d.img | url }}" alt="Engineering drawing {{ d.no }}: {{ d.title }}" loading="lazy" decoding="async" width="{{ d.w }}" height="{{ d.h }}"></a>
+            <p class="dr-meta"><span class="fn">{{ d.no }}</span><b>{{ d.title }}</b></p>
+            <p class="dr-role">{{ d.part }}. {{ d.role }}</p>
+            <p class="dr-file">{% if d.fileExists %}<a href="{{ ('/assets/cad-files/' + d.file) | url }}" download>{{ d.file }}</a>{% else %}<span class="muted">{{ d.file }} (file not in the site folder)</span>{% endif %}</p>
+          </li>
+          {% endfor %}
+          {% if g.id == "Electronics" %}
+          <li class="dr-card dr-pdf">
+            <a class="dr-pdflink" href="{{ cad.schematic.href | url }}" target="_blank" rel="noopener" aria-label="Open the C+G Module PCB schematic as a PDF">
+              <span class="pdf-ext">PDF</span>
+              <span>Schematic</span>
+            </a>
+            <p class="dr-meta"><span class="fn">PCB</span><b>C+G Module (PCB) schematic</b></p>
+            <p class="dr-role">HexaFlow PCB. The circuit that the KiCad project documents. Opens as a PDF, so it uses your browser&rsquo;s own zoom.</p>
+            <p class="dr-file"><a href="{{ cad.schematic.href | url }}" download>{{ cad.schematic.name }}</a> <span class="muted">{{ cad.schematic.size }}</span></p>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+      {% endif %}
+      {% endfor %}
+
+      <p class="cad-note">Parts without a drawing file, such as the Rockwool Window, the TDC Assembly V2, the Resin Addin TDC, the Capacitive Soil Moisture Sensor, and the USB-B Connector, are listed in the native files library below.</p>
+    </section>
+
+    <!-- 3. Native files -->
+    <section class="wrap sec" id="native-files" aria-labelledby="native-h">
+      {% call sechead("&sect; 3 &middot; Native CAD files", "Download the source models", "native-h") %}{% endcall %}
+      <div class="prose">
+        <p class="lede">The native source files for every part are listed here, grouped by subsystem. SolidWorks part (.SLDPRT), assembly (.SLDASM) and drawing (.SLDDRW) files sit alongside the KiCad project for the HexaFlow PCB.</p>
+        <p>{{ cad.totals.all }} native files in total. {{ cad.totals.present }} are in the site folder as direct downloads ({{ cad.mbTotal }} together). {{ cad.totals.missing }} are too large for the site folder and are marked below, with a slot for where they will live.</p>
+      </div>
+      <div class="nf-grid">
+        {% for g in cad.groups %}
+        <section class="nf-group" aria-labelledby="nf-{{ loop.index }}">
+          <h3 id="nf-{{ loop.index }}"><span>{{ g.label }}</span><small>{{ g.items | length }} part{{ "s" if g.items | length != 1 }}</small></h3>
+          <p class="nf-blurb">{{ g.blurb }}</p>
+          {% for it in g.items %}
+          <div class="nf-part">
+            <p class="nf-name">{{ it.name }}<small>{{ it.files | length }} file{{ "s" if it.files | length != 1 }}</small></p>
+            <ul>
+              {% for f in it.files %}
+              {% if f.exists %}
+              <li><a class="nf-file" href="{{ f.href | url }}" download><span class="ext">{{ f.ext }}</span><span class="fn2">{{ f.name }}</span><span class="kd">{{ f.kind }}</span><span class="sz">{{ f.size }}</span></a></li>
+              {% else %}
+              <li class="nf-miss"><span class="nf-file"><span class="ext">{{ f.ext }}</span><span class="fn2">{{ f.name }}</span><span class="kd">{{ f.kind }}</span><span class="sz hand">[not here yet]</span></span><small>Too large for the site folder. Slot for a hosted download link.</small></li>
+              {% endif %}
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </section>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 4. Software -->
+    <section class="wrap sec" id="software" aria-labelledby="soft-h">
+      {% call sechead("&sect; 4 &middot; Software", "Built in SolidWorks and KiCad", "soft-h") %}{% endcall %}
+      <div class="two">
+        <div class="prose">
+          <p class="lede">The mechanical design is SolidWorks throughout. Parts are modeled as .SLDPRT files, assembled into .SLDASM files, and documented with dimensioned .SLDDRW engineering drawings. The full nanolab assembly was exported from SolidWorks to glTF 2.0 for the web viewer.</p>
+        </div>
+        <div class="prose">
+          <p>The HexaFlow PCB is the one exception. It was designed in KiCad, with the board itself modeled in SolidWorks so it appears in the assembly viewer. The C+G Module schematic is published as a PDF and linked in the drawings and native files sections above.</p>
+          <p><a class="btn" href="{{ '/nanolab.html' | url }}">Explore the assembled nanolab</a> <a class="btn" href="{{ '/ai-control.html' | url }}">See the bill of materials</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Previous versions -->
+    <section class="wrap sec" id="previous" aria-labelledby="prev-h">
+      {% call sechead("&sect; 5 &middot; Previous versions", "The parts before they were final", "prev-h") %}{% endcall %}
+      <div class="prose">
+        <p class="lede">The team&rsquo;s CAD folder keeps {{ cad.prev.total }} earlier files. {{ cad.prev.dated }} carry a date in the file name, so they can be placed on the timeline. They are listed here as they are named, {{ cad.prev.familyCount }} parts or assemblies, earliest first.</p>
+        <p>Names, dates and sizes are read from the file names only. The files themselves are not on this site. A month and a day appear in most names (&ldquo;12-5&rdquo; is 5 December); a year is written in only two of them, so no year is added to the rest. Order follows the project timeline, December before January. {{ cad.prev.undated }} further files have no date in the name and are not listed. Render previews will be added with the Blender renders.</p>
+      </div>
+      <div class="pv-list">
+        {% for f in cad.prev.families %}
+        <details class="pv">
+          <summary>
+            <span class="pn">{{ f.name }}</span>
+            <span class="pd2">{{ f.count }} file{{ "s" if f.count != 1 }} &middot; {{ f.first }}{% if f.last != f.first %} to {{ f.last }}{% endif %}</span>
+            <span class="pv-slot">Render preview: coming with the Blender renders</span>
+          </summary>
+          <div class="tablewrap">
+            <table class="data pv-table">
+              <thead><tr><th scope="col">Date in name</th><th scope="col">File</th><th scope="col">Type</th><th scope="col">Size</th></tr></thead>
+              <tbody>
+                {% for v in f.files %}
+                <tr><th scope="row">{{ v.label }}{% if v.time %} <small>{{ v.time }}</small>{% endif %}</th><td class="v">{{ v.file }}{% if v.copy %} <small>copy</small>{% endif %}</td><td>{{ v.ext }}</td><td class="n">{{ v.size }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+{% endblock %}

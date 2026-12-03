@@ -1,0 +1,34 @@
+{% extends "layouts/base.njk" %}
+{% from "components.njk" import assetslot %}
+{% block main %}
+  <section class="opening short dark" aria-labelledby="title">
+    <img src="{{ ('/assets/images/' + image) | url }}" alt="{{ imageAlt }}" width="{{ imageW }}" height="{{ imageH }}">
+    <div class="opening-text">
+      <p class="label">{{ eyebrow | safe }}</p>
+      <h1 id="title">{{ heading | safe }}</h1>
+      <p class="dek">{{ lede | safe }}</p>
+    </div>
+    <p class="credit">{{ imageAlt }} Photo: HexaFlow team.</p>
+  </section>
+
+  <div class="sheet">
+    <p class="pagehead"><span>HexaFlow &middot; {{ title }}</span><span>page {{ (navId | neighbors).index | pad2 }} of {{ (navId | neighbors).total }}</span></p>
+    <section class="wrap stub" aria-labelledby="stub-h">
+      <div class="stub-note">
+        <span class="slot asset"><span class="hand">[This page is being rebuilt]</span><small>Phase 1 placeholder, so every tab works</small></span>
+        <h2 id="stub-h">This page is being rebuilt</h2>
+        <p>The v2 content is kept in full and will move here with the new layout. Nothing below is final copy.</p>
+      </div>
+      <div class="stub-lists">
+        <div>
+          <h3>What it keeps from the current site</h3>
+          <ul>{% for k in keeps %}<li>{{ k | safe }}</li>{% endfor %}</ul>
+        </div>
+        <div>
+          <h3>What is new</h3>
+          <ul>{% for k in news %}<li>{{ k | safe }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+    </section>
+  </div>
+{% endblock %}

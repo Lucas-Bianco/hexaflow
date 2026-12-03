@@ -1,0 +1,353 @@
+---
+layout: false
+permalink: journey.html
+navId: journey
+title: "Design Journey: how a NASA HUNCH constraint became a capillary-action nanolab"
+description: "The full HexaFlow design process, September 2025 to the NASA Glenn drops: problem, ideation, design, build, test and iteration, with the dead ends and the reasoning behind every decision."
+---
+{% extends "layouts/base.njk" %}
+{% from "components.njk" import figure, marked, datatable, slot, assetslot, stamp, counter, hl, since %}
+{% block main %}
+
+{#- one chapter heading from journey.json (date, tag, title come from the data; v2 em dashes are stripped) -#}
+{% macro chap(c, phase, id) %}
+<li class="step" id="{{ id }}" data-date="{{ c.date }}">
+  {{ stamp(c.date, "step-date") }}
+  <p class="label">{{ c.tag }} &middot; {{ phase }}</p>
+  <h3>{{ c.title | nodash }}</h3>
+{% endmacro %}
+
+  <section class="opening dark" aria-labelledby="title">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="{{ '/assets/media/run1-poster.jpg' | url }}" aria-label="Footage from Run 1 at the NASA Glenn 2.2-Second Drop Tower: dyed water pulled into the hexagonal channels the moment the rig reaches zero-g">
+      <source src="{{ '/assets/media/run1-slow.webm' | url }}" type="video/webm">
+      <source src="{{ '/assets/media/run1-slow.mp4' | url }}" type="video/mp4">
+    </video>
+    <div class="opening-text">
+      <p class="label">Process &middot; The Design Journey</p>
+      <h1 id="title">How a NASA HUNCH constraint became a capillary-action nanolab</h1>
+      <p class="dek">Five students, one 2U box, a $100 budget, and a lizard that moves water with its skin. This is the full thought process, problem through research, design, build, test, and iteration. Every decision, dead end, and the reasoning behind it.</p>
+    </div>
+    <p class="credit">Run 1 at the NASA Glenn 2.2-Second Drop Tower, August 6, 2026: the dyed water is pulled into the hexagonal channels when the rig reaches zero-g. Camera: HexaFlow team.</p>
+  </section>
+
+  <section class="story dark" id="story" aria-labelledby="story-h">
+    <div class="wrap">
+      <div class="story-intro">
+        <p class="label">The spine of the project</p>
+        <h2 id="story-h">Eleven chapters, {{ since("since September 2025") }}</h2>
+        <p class="lede">Scroll to walk the build in order. Each chapter is a date, a decision, and what it cost us. The deeper narrative for every phase sits on the paper slips tipped into each chapter.</p>
+      </div>
+
+      <div class="story-grid">
+        <ol class="steps">
+          <li class="rail-li" aria-hidden="true"><svg class="trail" focusable="false"></svg></li>
+
+          <!-- 1 -->
+          {{ chap(journey[0], "Phase 01", "ch-1") }}
+            <p>NASA HUNCH gave us the rules: a 2U nanolab (10&times;10 cm footprint, 20 cm tall), 5 V USB-A power, and water that has to move mainly mechanically: passive where possible, with one pump. We set ourselves a $100 budget on top of that. The problem was bigger than &ldquo;grow a plant in space&rdquo;: study how fluids and plant substrates behave in microgravity, to help feed long-distance spaceflight. Condensation couldn&rsquo;t touch the sensors, everything had to be modular, and it needed a web interface.</p>
+            <div class="insert">
+              <p class="label">Phase 01 &middot; Problem</p>
+              <h4>Study fluids, not just grow plants</h4>
+              <p>The real goal was understanding how fluids and plant substrates behave in microgravity, a step toward feeding long-distance spaceflight. Plants were the means; the behavior of water in weightlessness was the subject. That framing shaped every choice that followed.</p>
+              <p>On Sept 2025, NASA HUNCH handed us the box we had to build inside. Condensation could not touch the sensors, everything had to be modular, and it needed a web interface. Water had to move mainly mechanically, passive where possible. We use one pump.</p>
+              {{ datatable(1, "The constraints", [], [
+                ["Volume", "2U nanolab, 10 x 10 cm footprint, 20 cm tall"],
+                ["Power", "5 V USB-A"],
+                ["Budget", "$100, our own limit"],
+                ["Water volume", "No more than 50 mL on board"],
+                ["Water", "Mainly mechanical, passive where possible; we use one pump"],
+                ["Sensors", "Condensation could not touch them"],
+                ["Form", "Modular, with a web interface"]
+              ]) }}
+            </div>
+            {{ slot("Aidan", "1 to 2 sentences, in your words, about getting the brief from NASA HUNCH") }}
+          </li>
+
+          <!-- 2 -->
+          {{ chap(journey[1], "Phase 02", "ch-2") }}
+            <p>We reviewed NASA Veggie, the Advanced Plant Habitat, U-Michigan&rsquo;s 3D-printed PLA substrate, MIT 2020 payloads, Astrobeat, and related patents. The gap was consistent: too big, not modular, water sources that drew power, not user-friendly. We pulled literature on capillary fluidics and soil-moisture sensors, and started logging everything in individual design notebooks (our &ldquo;D.A.A.N.s&rdquo;).</p>
+            <p>We emailed Dr. Gene Giacomelli, Dr. Murat Kacira, Robert Morrow, John Wetzel and Ariel Ekblaw. Not all of them wrote back, but the ones who did shaped the design.</p>
+            <div class="insert">
+              <p class="label">Phase 02 &middot; Ideation</p>
+              <h4>Read everything, then steal from a lizard</h4>
+              <p>We did not guess. We emailed the people who had done pieces of this before. Not all of them wrote back, but the ones who did shaped the design.</p>
+              <ul>
+                <li>Dr. Gene Giacomelli, University of Arizona, Mars-Lunar Greenhouse</li>
+                <li>Dr. Murat Kacira, University of Arizona</li>
+                <li>Robert Morrow, Sierra Space, extraterrestrial plant growth</li>
+                <li>John Wetzel, Sierra Space</li>
+                <li>Ariel Ekblaw, MIT Space Exploration Initiative</li>
+              </ul>
+            </div>
+            {{ slot("Nate", "1 to 2 sentences, in your words, about writing to the experts and who wrote back", true) }}
+          </li>
+
+          <!-- 3 -->
+          {{ chap(journey[2], "The pivot", "ch-3") }}
+            <p>Eight substrates went into testing in October. Nearly all of them grew mould; only pine bark produced any growth at all. On 22 October the team abandoned growing media entirely and went aeroponic. Hydroponics looked promising until we realized it might make the project&rsquo;s goal obsolete. In November, Nate was watching <em>Wild Kratts</em> with his brother and saw the thorny devil lizard (<em>Moloch horridus</em>), whose grooved skin moves water by capillary action, no pump needed.</p>
+            <p>Nate prototyped the &ldquo;Moloch Horridus Water System&rdquo; in SolidWorks in two sizes. It worked &ldquo;miraculously well,&rdquo; so we renamed the core the TDC, Thorny-Devil Capillary.</p>
+            <p class="dateline">The substrate photo is dated 20 Oct and 31 Oct on the image itself.</p>
+
+          </li>
+
+          <!-- 4 -->
+          {{ chap(journey[3], "Phase 03", "ch-4") }}
+            <p>At Preliminary Design Review, NASA&rsquo;s reviewer called the hexagonal shape and thorny-devil method &ldquo;terrific.&rdquo; The feedback that reshaped the build: reposition the camera to capture fluid dynamics, not plant growth (the test is too short to grow anything); use food coloring to see the water; add 1&ndash;2 containment layers; and test at least two substrates. Peer teams warned wicking doesn&rsquo;t work in microgravity.</p>
+            <div class="insert">
+              <p class="label">Phase 03 &middot; PDR, Nov 19, 2025</p>
+              <h4>What the reviewers told us</h4>
+              <p>We presented to NASA HUNCH mentors, including Nancy Hall (NASA Glenn) and Glenn Johnson (NASA Johnson): the thorny-devil hex pattern holding water upside down, our October substrate tests, our sensor choices, and the first web UI.</p>
+              <ul>
+                <li>Glenn Johnson called the hexagonal shape and our upside-down demo &ldquo;really smart&rdquo; and &ldquo;a terrific method,&rdquo; and suggested short drops at school, from 10 ft or off a building, to catch a brief moment of zero-g on camera.</li>
+                <li>Use dyed water, and aim the camera at the fluid movement rather than plant growth, since the drop test is so short.</li>
+                <li>Nancy Hall told us to focus on one plant with a backup; for the drop, the experiment should already be running when it falls.</li>
+                <li>Lighting matters: the camera needs light, position it to avoid reflections, and consider a second light on the opposite side to shine through.</li>
+              </ul>
+              <p><a class="arrow-link" href="https://www.youtube.com/watch?v=hFFCSkvaE-c&amp;t=1427s" target="_blank" rel="noopener noreferrer">Watch our PDR on YouTube (23:47 to 46:16) &#8599;</a></p>
+            </div>
+            {{ slot("Aidan", "1 to 2 sentences, in your words, about hearing &ldquo;terrific&rdquo; at Preliminary Design Review") }}
+          </li>
+
+          <!-- 5 -->
+          {{ chap(journey[4], "Phase 03", "ch-5") }}
+            <p>We scored four substrates on system compatibility, microgravity feasibility, and modularity. Rockwool won: it screws into existing holes, its binding agent won&rsquo;t escape into the channels, and water moves through it better in microgravity. Clay pebbles won as the second pick (11.5 mm pebbles can&rsquo;t enter the 0.51 mm channels). Pine bark was rejected, because fragments would clog the channels. Illite was rejected, because the fine powder would escape and force a redesign.</p>
+            <div class="insert">
+              <p class="label">Phase 03 &middot; Design</p>
+              <h4>The matrix let us choose on purpose instead of on preference</h4>
+              <p>On Dec 15, 2025, we scored four substrates on system compatibility, microgravity feasibility, and modularity.</p>
+              {{ datatable(2, "Substrate verdicts", ["Substrate", "Verdict"], [
+                ["Rockwool", "Won. Screws into existing holes, its binding agent will not escape into the channels, and water moves through it better in microgravity."],
+                ["Clay pebbles", "Second pick. 11.5 mm pebbles cannot enter the 0.51 mm channels."],
+                ["Pine bark", "Rejected. Fragments would clog the channels."],
+                ["Illite", "Rejected. The fine powder would escape and force a redesign."]
+              ]) }}
+              {{ figure("substrate-2.jpg", "Spreadsheet scoring pine bark, illite, rockwool and clay pebbles on system compatibility, feasibility in microgravity and modularity, with a total column", 665, 149, "Fig. 2", "The scoring matrix, as a spreadsheet screenshot. Dated 15 Dec 2025.", dev=false, cls="photo") }}
+            </div>
+            {{ slot("Sabrina", "1 to 2 sentences, in your words, about choosing the substrates", true) }}
+          </li>
+
+          <!-- 6 -->
+          {{ chap(journey[5], "Phase 06", "ch-6") }}
+            <p>We iterated the enclosure seven times: wire holes 5 mm to 8 mm, walls 4 mm to 2 mm, door screws M3 &times; 6 mm, half-slotted modules that kept falling off the rails until we added supports. The reservoir became removable to stop moisture contaminating the electronics: a heat-sealed pouch in a friction-fit pocket.</p>
+            <p>Then our new resin printer&rsquo;s VOCs shriveled the test plants overnight, a sharp lesson that emissions and biology don&rsquo;t share a room. The kale kept dying, and the cause turned out to be the team&rsquo;s own new resin printer, running unventilated in the same room. Both plants shriveled before anyone connected the two. Fix: move the plants, tent them, ventilate.</p>
+            <div class="insert">
+              <p class="label">Prototyping milestones</p>
+              <h4>Seven shells and a lesson about resin</h4>
+              <ul>
+                <li><b>Door screws:</b> M3 &times; 6 mm on the front door; M2.5 on the side and back doors.</li>
+                <li><b>Substrate modules:</b> M4 &times; 6 mm screws with M4 thread inserts, a stronger, repeatable mount.</li>
+                <li><b>Wiring:</b> went solderless and swappable. Pin headers plus side and back clips mean boards can be swapped without soldering.</li>
+                <li><b>Substrate Testing:</b> 8 materials tested; pine bark showed growth; all developed mold, so we pivoted to aeroponics.</li>
+                <li><b>TDC V1:</b> first hexagonal capillary plate in SLA resin. Verified capillary action and inversion water retention at 10.12 mL capacity.</li>
+                <li><b>TDC V2:</b> combined resin construction with 3D-printed framing to cut weight and cost, and added a camera slot for pump and reservoir monitoring.</li>
+                <li><b>Drop Test Iteration:</b> removed TDS and pH sensors, upgraded to a high-capacity pump to fill as much of the &asymp; 10.12 mL channel capacity as possible in 2.2 s.</li>
+                <li><b>AI Integration:</b> vision model trained on root moisture data, dual-mode system for drop test and long-term operation.</li>
+                <li><b>Custom Carrier Board:</b> consolidated electronics onto one board (RPi, 4-camera hub, direct ADC, power breakouts) to simplify wiring.</li>
+              </ul>
+              {{ figure("cad-5.jpg", "Printed grey capillary dome in a square housing, photographed from above", 1536, 2048, "Print", "A printed TDC housing. Undated.", dev=false, cls="photo") }}
+            </div>
+            {{ slot("Maddie", "1 to 2 sentences, in your words, about the modules that kept falling off the rails") }}
+          </li>
+
+          <!-- 7 -->
+          {{ chap(journey[6], "Phase 05", "ch-7") }}
+            <p>We dropped the TDC from 14 feet, with dyed water, measuring the water radius before and after each drop: about 0.9 seconds of free-fall per drop, simulating NASA Glenn&rsquo;s 2.2-second zero-gravity window, which the team later tested in Ohio.</p>
+            <p>This was the local drop rig (14 ft, about 0.9 s of free fall), not NASA Glenn; the three NASA Glenn drops are chapter 10. Two suites were run on it: six drops first, averaging about 9.9 mm of capillary movement; then nine more after the module was revised, averaging 14.7 mm, a 48% improvement. Mean capillary movement reached 14.7 mm across the revised suite; the spread across the nine ran from 4.28 mm to 31.79 mm.</p>
+            <p>We built up in three stages: bare module, then module plus camera, then the full nanolab with pump, sensors, and a web UI recording the whole thing. We couldn&rsquo;t get a microgravity simulation running in software, and keeping a plant alive in physical substrates was &ldquo;almost definitely user error.&rdquo;</p>
+            <p class="pull">We stopped trusting the sim and started dropping the real thing.</p>
+            <div class="insert">
+              <p class="label">Phase 05 &middot; Test</p>
+              <h4>Drop, measure, repeat</h4>
+              <div class="nums">
+                {{ counter(14.7, 1, "mm", "Mean capillary rise", "local rig, revised Suite B") }}
+                {{ counter(9, 0, "", "Local-rig drops", "Suite B, 14 ft") }}
+                {{ counter(48, 0, "%", "Improvement", "local rig, Suite A to B") }}
+                {{ counter(0.9, 1, "s", "Free fall per drop", "local rig, 14 ft") }}
+              </div>
+            </div>
+            {{ slot("Nate", "1 to 2 sentences, in your words, about the first drop and what the dye did", true) }}
+          </li>
+
+          <!-- 8 -->
+          {{ chap(journey[7], "Phase 06", "ch-8") }}
+            <p>A later learning (Feb 9): clay pebbles and rockwool must stay continuously damp to wick water, impractical in microgravity, where wetting is intermittent at best. The team&rsquo;s fix was to thread the roots through the bottom of the rockwool so they reach the nutrient water directly, sidestepping the wicking problem entirely.</p>
+            <p>Takeaway: the substrate anchors the plant and is part of the water-delivery path. Routing roots through its base lets the rockwool support the stem while the roots drink straight from the reservoir.</p>
+            <div class="insert">
+              <p class="label">Substrate covers</p>
+              <h4>Twenty tries to keep the substrate in</h4>
+              <div class="nums nums3">
+                {{ counter(20, 0, "", "Total iterations", "both covers") }}
+                {{ counter(2, 0, "", "Rockwool cover", "iterations") }}
+                {{ counter(18, 0, "", "Clay pebble cover", "iterations") }}
+              </div>
+              <p>To test a cover, we filled one of the aeroponic modules with the substrate, held the cover tight over the opening, turned the whole system upside down, and shook it to see if the substrate stayed inside.</p>
+              <ul>
+                <li>The first clay pebble concept used a center hole, which was abandoned because it restricted plant growth.</li>
+                <li>After consulting with our teacher, the final design moved to a horizontal grate pattern.</li>
+                <li>We sourced larger clay pebbles to allow better spacing in the grate.</li>
+              </ul>
+            </div>
+            {{ slot("Sabrina", "1 to 2 sentences, in your words, about the kale and the roots-through-rockwool fix") }}
+          </li>
+
+          <!-- 9 -->
+          {{ chap(journey[8], "Phase 04", "ch-9") }}
+            <p>By Critical Design Review the system was whole: TDC capillary channels, dual pumps (1 mL/min for the long term, 150 mL/min for the drop test), a Raspberry Pi Zero 2W running an AI vision model, aeroponics plus rockwool and clay pebbles, and a modular shelf enclosure. The vision model reads root moisture and waters only when the roots look dry, a feedback loop designed to avoid overwatering. Keeping a living plant healthy is still untested.</p>
+            <p>The vision model came out of extensive brainstorming on how to pump water through the system in a loop, until Aidan realized a vision model could watch the roots and pump only the amount the plant actually needed. The main critique at CDR: more water. Our design held about 10 mL, and it needed to handle 50 mL.</p>
+            <div class="insert">
+              <p class="label">Vision model in action</p>
+              <h4>Dry, wet, dry again</h4>
+              <figure class="jr-video jr-portrait">
+                <video autoplay muted loop playsinline preload="metadata" poster="{{ '/assets/media/ai-demo-poster.jpg' | url }}">
+                  <source src="{{ '/assets/media/ai-demo.webm' | url }}" type="video/webm">
+                  <source src="{{ '/assets/media/ai-demo.mp4' | url }}" type="video/mp4">
+                </video>
+                <figcaption>A live test of the root-moisture model. The camera watches the roots in a hex-channel dome; the bars show the model&rsquo;s confidence in real time.</figcaption>
+              </figure>
+              <ul>
+                <li><b>Dry roots:</b> the model reads them as dry, up to 96% confident.</li>
+                <li><b>Roots moistened:</b> once they are back in the dome, it flips to wet at 95%.</li>
+                <li><b>Roots dried out:</b> after blotting them with a towel, it returns to dry at 100%.</li>
+              </ul>
+              <p>That dry or wet call is what decides whether the pump runs.</p>
+            </div>
+            <p>After CDR we retired the original TDC, &ldquo;the brick.&rdquo; Internally we thought it was comically heavy to ship anywhere, and we wanted the cameras on the inside. That gave birth to the TDC V2.</p>
+            <p>The honest open items: a custom PCB to replace the wiring, waterproofing, and a live-plant run. A geometry problem caught only at assembly: the Atlas Scientific pH probe is 153 mm; we had 47 mm of clearance. The kind of thing that only shows up when you build it.</p>
+            <div class="insert">
+              <p class="label">Phase 04 &middot; Build</p>
+              <h4>A custom carrier board</h4>
+              <p>A custom carrier board consolidated the electronics onto one board: Raspberry Pi, a 4-camera hub, direct ADC, and power breakouts, which simplified wiring for reliability.</p>
+              <h4>Caught only at assembly</h4>
+              <p>The Atlas Scientific pH probe is 153 mm. We had 47 mm of clearance. A geometry problem that only shows up when you build it, not when you model it.</p>
+              {{ figure("ai-3.jpg", "A green printed circuit board with a hexagonal pattern of pins, lit purple on a desk", 1536, 2048, "Board", "The custom carrier board, built. Undated.", dev=false, cls="photo") }}
+            </div>
+            {{ slot("Aidan", "1 to 2 sentences, in your words, about the 153 mm probe and 47 mm of clearance", true) }}
+          </li>
+
+          <!-- 10: extended past Spring 2026 -->
+          <li class="step" id="ch-10" data-date="Aug 6, 2026">
+            {{ stamp("Aug 6, 2026", "step-date") }}
+            <p class="label">Test &middot; NASA Glenn</p>
+            <h3>Three drops at the NASA Glenn 2.2-Second Drop Tower</h3>
+            <p>The drops the team had been preparing for were run at the NASA Glenn Research Center in Ohio, on the 2.2-Second Drop Tower. Three drops were documented: Drop 1, which produced the best capillary dispersal; Drop 2, after the hexagons were cleaned out; and Drop 3, with double water, added for a chance to see more data: how the water would react, and whether the channels would fill up more.</p>
+            <p>The 5.18-second Zero Gravity Research Facility is a separate, larger facility at the same center. HexaFlow did not test there.</p>
+            <p>All three drops were run on the same day, August 6, 2026.</p>
+            <p>Nine teams from the NASA HUNCH final design showcase in Houston were invited to test at NASA Glenn Research Center in Cleveland. Ours was the one team that met every requirement in time, so we drove out to Ohio for the drop.</p>
+            <p>The 2.2-second drop tower is eight stories tall. We installed the nanolab in the test rig in the shop, the rig went inside a drag shield (so it falls free of air resistance), and the whole assembly was hoisted to the top of the tower, released, and caught by an airbag at the bottom. The camera logged a frame every 0.1 seconds, saved straight to the Pi&rsquo;s SD card because Wi-Fi drops out during the fall.</p>
+            <div class="insert">
+              <p class="label">NASA Glenn &middot; the tower</p>
+              <h4>Eight stories, 2.2 seconds</h4>
+              <div class="nums">
+                {{ counter(2.2, 1, "s", "Of microgravity", "per drop") }}
+                {{ counter(8, 0, "", "Story tower", "NASA Glenn") }}
+                {{ counter(3, 0, "", "Drops", "same day") }}
+                {{ counter(10, 0, "fps", "Camera capture", "one frame every 0.1 s") }}
+              </div>
+            </div>
+            <div class="jr-runs">
+              {% set runs = [
+                {slug: "run1", name: "Run 1", tag: "Dry start", desc: "The dome started completely dry. Before release the dyed water pooled as a blob around the nozzle; the moment the rig hit zero-g, capillary action snapped it away into the channels. A small bubble appeared and then went away."},
+                {slug: "run2", name: "Run 2", tag: "Dry start", desc: "Starting dry again, the water flowed out through the channels. A bubble formed at a channel junction from bottlenecking, exactly what our capillary flow calculations predicted, then shrank as the channels pulled water out of it."},
+                {slug: "run3-double-water", name: "Run 3", tag: "Double water", desc: "We added double the water for a chance to see more data: how it would react, and whether the channels would fill up more. Big bubbles formed at the switch to zero-g, but the water still distributed through the channels instead of pooling, with visibly more volume in each channel."}
+              ] %}
+              {% for r in runs %}
+              <figure class="jr-video jr-run" data-run>
+                <video autoplay muted loop playsinline preload="metadata" poster="{{ ('/assets/media/' + r.slug + '-poster.jpg') | url }}"
+                  data-slow-webm="{{ ('/assets/media/' + r.slug + '-slow.webm') | url }}" data-slow-mp4="{{ ('/assets/media/' + r.slug + '-slow.mp4') | url }}"
+                  data-real-webm="{{ ('/assets/media/' + r.slug + '-realtime.webm') | url }}" data-real-mp4="{{ ('/assets/media/' + r.slug + '-realtime.mp4') | url }}">
+                  <source src="{{ ('/assets/media/' + r.slug + '-slow.webm') | url }}" type="video/webm">
+                  <source src="{{ ('/assets/media/' + r.slug + '-slow.mp4') | url }}" type="video/mp4">
+                </video>
+                <figcaption><span class="jr-run-head"><b>{{ r.name }}</b><span class="label">{{ r.tag }}</span><button type="button" class="jr-toggle" aria-pressed="false">Real speed</button></span>{{ r.desc }}</figcaption>
+              </figure>
+              {% endfor %}
+              <p class="dateline">Every frame the camera captured, played back in order. The first and last few frames of each run are in normal gravity, before release and after landing. The button switches between frame by frame and real speed.</p>
+            </div>
+            <div class="insert">
+              <p class="label">What we saw</p>
+              <ul>
+                <li>The instant the rig reached zero-g, capillary action pulled the pooled water into the hex channels.</li>
+                <li>The bubble we predicted from our capillary flow calculations formed at a channel junction, and then drained, which suggests bubbles wouldn&rsquo;t persist in a longer test.</li>
+                <li>On our best run, water moved through the channels past the sensor inserts.</li>
+              </ul>
+            </div>
+            <figure class="jr-yt">
+              <div class="jr-yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/8B1lfm5dP1o" title="NASA Glenn Research Center Drop Tower with Tri-County Student Experiment" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+              <figcaption><b>Interview with NASA HUNCH.</b> Glenn Johnson of NASA HUNCH Design and Prototype walks through the drop tower and talks with our team about the experiment and results.</figcaption>
+            </figure>
+            <p>What impressed us most was how old everything was: equipment from decades ago, built to last and still in use for real research. We also toured the center: we walked inside the Icing Research Tunnel and its gigantic fan, and looked down the Zero Gravity Research Facility, the 5.18-second drop tower where the shaft is so deep you can see it curve.</p>
+            <div class="insert">
+              <p class="label">If we did it again</p>
+              <ul>
+                <li><b>Beat the glare:</b> fewer lights, true-white LEDs instead of RGB, and frosted LEDs to diffuse the light.</li>
+                <li><b>Test other fluids:</b> water at different temperatures, added nutrients, and other solutes, and how each changes surface tension and capillary behavior.</li>
+                <li><b>Pump in microgravity:</b> with a longer drop or another zero-g platform, start pumping after release so the water goes straight into the channels without pooling first.</li>
+                <li><b>Beyond plants:</b> explore the geometry for other fluid problems in microgravity, like the medical field.</li>
+                <li><b>Keep the data link:</b> Wi-Fi dropped as the rig fell, so we had to sprint downstairs to get signal and see the results. A link that survives the drop is at the top of the list.</li>
+                <li><b>Easier access:</b> a more reliable USB hub so bottom cameras work, a dome cover that comes off without all the screws, and more settings adjustable from the UI.</li>
+              </ul>
+            </div>
+            {{ slot("Nate", "1 to 2 sentences, in your words, about being at NASA Glenn", true) }}
+          </li>
+
+          <!-- 11 -->
+          <li class="step" id="ch-11" data-date="Dec 2026">
+            {{ stamp("Dec 2026", "step-date") }}
+            <p class="label">Up next &middot; ASGSR</p>
+            <h3>Up next: ASGSR 2026 in Virginia</h3>
+            <p>With the Glenn drops done, the team is traveling to Crystal City, Virginia, for ASGSR 2026, the annual meeting of the American Society for Gravitational and Space Research (December 2 to 5, 2026). The team presents a poster on the Thorny Devil Capillary system at the high school poster session on Saturday, December 5.</p>
+            <p><a class="arrow-link" href="{{ '/drop-testing.html' | url }}">Next: Drop Testing at NASA Glenn &rarr;</a></p>
+          </li>
+        </ol>
+
+        <div class="stage">
+          <div class="stage-top"><span>Chapter <span id="stage-count">01</span> / 11</span><span class="hand" id="stage-date">Sept 2025</span></div>
+          <div class="stage-box">
+            <figure class="stage-img light"><div class="pic"><div class="marked"><img src="{{ '/assets/images/enclosure-1.jpg' | url }}" alt="Exploded enclosure diagram with labelled USB port, tabbed door and cable channels" width="2048" height="1423"></div></div><figcaption><b>The box.</b> 2U enclosure, 20&times;10&times;10 cm. Diagram: HexaFlow team CAD.</figcaption></figure>
+            <figure class="stage-img light"><div class="pic"><div class="marked"><img src="{{ '/assets/images/geometry-1.jpg' | url }}" alt="Electron micrographs of thorny devil skin with a hexagon geometry diagram" width="850" height="780" loading="lazy"></div></div><figcaption><b>The lizard&rsquo;s skin.</b> Micrographs and channel geometry from the skin morphology study cited in Sources.</figcaption></figure>
+            <figure class="stage-img"><div class="pic">{% call marked('[{"t":"arrow","x1":27,"y1":9,"x2":19,"y2":38,"bend":-0.2},{"t":"label","x":29,"y":8,"text":"pine bark"}]', 9, photo=true, manual=true) %}<img src="{{ '/assets/images/substrate-7.jpg' | url }}" alt="Two trays of substrate samples photographed on October 20th and October 31st, with yellow sticky notes and a red circle around the pine bark cells" width="1035" height="578" loading="lazy">{% endcall %}</div><figcaption><b>The planning board.</b> Substrate trays dated 20 Oct and 31 Oct on the photo. Photo: HexaFlow team.</figcaption></figure>
+            <figure class="stage-img light"><div class="pic"><div class="marked"><img src="{{ '/assets/images/geometry-2.jpg' | url }}" alt="CAD render of the hexagonal capillary dome on a square plate" width="873" height="793" loading="lazy"></div></div><figcaption><b>The TDC.</b> Hexagonal capillary dome, Thorny-Devil Capillary. CAD: HexaFlow team.</figcaption></figure>
+            <figure class="stage-img"><div class="pic"><div class="marked"><img src="{{ '/assets/images/substrate-5.jpg' | url }}" alt="Rockwool pad seated in the capillary plate with a thin sprout, held in a hand" width="1363" height="1418" loading="lazy"></div></div><figcaption><b>Rockwool, seated.</b> The winning substrate in the TDC plate. Photo: HexaFlow team.</figcaption></figure>
+            <figure class="stage-img"><div class="pic"><div class="marked"><img src="{{ '/assets/images/project-3.jpg' | url }}" alt="Grey 3D-printed enclosure shell with the hexagon dome inside" width="1536" height="2048" loading="lazy"></div></div><figcaption><b>One of seven shells.</b> Printed enclosure iteration, which one is undated. Photo: HexaFlow team.</figcaption></figure>
+            <figure class="stage-img"><div class="pic">{% call marked('[{"t":"circle","x":65,"y":36,"rx":12,"ry":8},{"t":"label","x":4,"y":24,"text":"dyed water\\nafter a drop"},{"t":"arrow","x1":28,"y1":26,"x2":52,"y2":33,"bend":-0.15}]', 4, photo=true, manual=true) %}<img src="{{ '/assets/images/drop-test-1.jpg' | url }}" alt="Hexagonal capillary dome with a purple dyed water bead after a drop" width="1080" height="1582" loading="lazy">{% endcall %}</div><figcaption><b>After a drop.</b> Dyed water on the hex lattice. Photo: HexaFlow team.</figcaption></figure>
+            <figure class="stage-img"><div class="pic"><div class="marked"><img src="{{ '/assets/images/substrate-8.jpg' | url }}" alt="Rockwool pad in the capillary plate with a small sprout and a white pen line drawn on it" width="1536" height="2048" loading="lazy"></div></div><figcaption><b>Roots and rockwool.</b> Photo: HexaFlow team.</figcaption></figure>
+            <figure class="stage-img light"><div class="pic"><div class="marked"><img src="{{ '/assets/images/ai-1.jpg' | url }}" alt="Custom carrier board layout with a hexagonal pattern" width="460" height="433" loading="lazy"></div></div><figcaption><b>Carrier board.</b> Custom PCB layout for the Raspberry Pi, cameras and sensors. Design: HexaFlow team.</figcaption></figure>
+            <figure class="stage-img"><div class="pic"><div class="marked"><img src="{{ '/assets/images/drop/first-run/f-10.jpg' | url }}" alt="Drop 1, frame 10 of 18, from the NASA Glenn 2.2-Second Drop Tower footage" width="640" height="480" loading="lazy"></div></div><figcaption><b>Drop 1, frame 10.</b> From the NASA Glenn result footage. Camera: HexaFlow team.</figcaption></figure>
+            <figure class="stage-img"><div class="pic"><div class="marked"><img src="{{ '/assets/images/team-fdr.jpg' | url }}" alt="The five HexaFlow team members beside their display board and the nanolab hardware" width="2000" height="1500" loading="lazy"></div></div><figcaption><b>Next stop, Virginia.</b> The team with its display at the NASA HUNCH Final Design Review. Photo: HexaFlow team.</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet flat">
+    <p class="pagehead"><span>HexaFlow &middot; Design Journey</span><span>closing page</span></p>
+    <section class="wrap sec" id="learned" aria-labelledby="learn-h">
+      <div class="sec-head">
+        <span class="num">What we learned</span>
+        <h2 id="learn-h">Failures we kept</h2>
+        <p class="lede">Every failure below became a design decision. That is the loop: build the thing, drop it, measure, and listen when the result disagrees with the model.</p>
+      </div>
+      <div class="learn">
+        <article>
+          <h3>Kale kept dying</h3>
+          <p>Clay pebbles and rockwool have to stay continuously damp, which is impractical in microgravity. Fix: thread the roots through the bottom of the rockwool so they reach the nutrient water directly.</p>
+        </article>
+        <article>
+          <h3>Resin printer killed the plants</h3>
+          <p>Our new resin printer shared an unventilated room with the test plants, and its VOCs shriveled them overnight. Fix: move the plants, tent them, ventilate. Emissions and biology do not mix.</p>
+        </article>
+        <article>
+          <h3>The pH probe was too long</h3>
+          <p>The Atlas Scientific pH probe is 153 mm, and we had 47 mm of clearance. A geometry problem we caught only at assembly, the kind of thing that only shows up when you build it.</p>
+        </article>
+        <article>
+          <h3>No microgravity sim in software</h3>
+          <p>We could not get a microgravity simulation running in software, and keeping a plant alive in physical substrates was &ldquo;almost definitely user error.&rdquo; We stopped trusting the sim and started dropping the real thing.</p>
+        </article>
+      </div>
+      <p class="closing-note">The process that worked differed from the one we planned: we stopped trusting the simulation, built the real thing, and let drops of dyed water tell us what the model could not: fifteen on our own 14-foot rig (six, then nine after a redesign), then three at NASA Glenn. {{ since("Since September 2025") }}: seven enclosure shells, fifteen drops on the local rig, three at NASA Glenn, and one lizard. That is {{ hl("HexaFlow") }}.</p>
+    </section>
+
+  </div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{
+  "Capacitive_Soil_Moisture_Sensor-1": [
+    0,
+    0,
+    -0.125575
+  ],
+  "Back Door-2": [
+    0,
+    0,
+    0.05
+  ],
+  "Side Doors-2": [
+    0.049965,
+    0,
+    0
+  ],
+  "Side Doors-1": [
+    -0.0506,
+    0,
+    0
+  ],
+  "Ball + Socket Camera Mount-1": [
+    0.001175,
+    0.00078,
+    -0.123475
+  ],
+  "Substrate_Grate-1": [
+    0,
+    0,
+    -0.125575
+  ],
+  "Camera+LED Module-1": [
+    0,
+    0,
+    -0.1
+  ],
+  "Plant Clip V2-1": [
+    0,
+    0.000005,
+    -0.125576
+  ],
+  "Water Injection-1": [
+    -0.00028,
+    0,
+    -0.125989
+  ],
+  "Front Door-1": [
+    0,
+    0,
+    -0.172221
+  ],
+  "TDC Assembly V2": [
+    0,
+    0,
+    -0.125575
+  ],
+  "HexaFlow_PCB": [
+    0,
+    0,
+    -0.08
+  ]
+}

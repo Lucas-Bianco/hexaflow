@@ -1,0 +1,23 @@
+{
+  "name": "hexaflow-v3",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HexaFlow v3 website (Eleventy), live at hexaflow.space.",
+  "scripts": {
+    "dev": "node scripts/build-3d.mjs && eleventy --serve --port=8081",
+    "build": "node scripts/build-3d.mjs && eleventy",
+    "build:3d": "node scripts/build-3d.mjs",
+    "build:model": "node scripts/compress-model.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "esbuild": "^0.28.2",
+    "meshoptimizer": "^1.3.0"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}

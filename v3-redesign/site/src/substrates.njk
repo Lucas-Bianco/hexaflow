@@ -1,0 +1,249 @@
+---
+layout: false
+permalink: substrates.html
+navId: substrates
+title: "Substrates"
+description: "Eight substrates grown in October, four scored in a decision matrix, rockwool and clay pebbles chosen on purpose. Try your own weights."
+---
+{% extends "layouts/base.njk" %}
+{% from "components.njk" import figure, marked, datatable, slot, assetslot, counter, hl, sidenote, sechead, stamp %}
+{% block main %}
+{% set mx = substrates.matrix %}
+{% set verdicts = {
+  "Rockwool": "Screws into existing holes; its binding agent stays put; water moves through it better in microgravity.",
+  "Clay Pebbles": "11.5 mm pebbles cannot enter the 0.51 mm channels, so containment is built into the geometry.",
+  "Illite (Clay)": "The fine powder would escape the stem opening and clog the channels.",
+  "Pine Bark": "Fragments lodge in the channels, the material is acidic, and screen sizing becomes a mass-production problem."
+} %}
+
+  <section class="opening short dark" aria-labelledby="title">
+    <img src="{{ '/assets/images/substrate-5.jpg' | url }}" alt="Rockwool pad seated in the capillary plate with a thin sprout, held in a hand" width="1363" height="1418">
+    <div class="opening-text">
+      <p class="label">Science &middot; Materials &middot; Substrate selection</p>
+      <h1 id="title">Choosing a substrate that holds up in microgravity</h1>
+      <p class="dek">Eight substrates went into a preliminary grow test. Four made it to a scored decision matrix. Two survived. This is the engineering reasoning behind rockwool and clay pebbles, and what was rejected and why.</p>
+    </div>
+    <p class="credit">Rockwool seated in the capillary plate. Photo: HexaFlow team.</p>
+  </section>
+
+  <div class="sheet">
+    <p class="pagehead"><span>HexaFlow &middot; Substrates</span><span>page {{ ('substrates' | neighbors).index | pad2 }} of {{ ('substrates' | neighbors).total }}</span></p>
+
+    <!-- 1 October grow test -->
+    <section class="wrap sec" id="october-test" aria-labelledby="oct-h">
+      {{ sechead("&sect; 1 &middot; October 2025 &middot; Preliminary grow test", "Eight substrates, one survivor", "oct-h") }}
+      <div class="two">
+        <div class="prose">
+          <p class="lede">The team tested eight substrate materials. {{ hl("Only pine bark produced substantial plant growth") }}; mold developed rapidly across every substrate. Those results drove the pivot toward aeroponics and hydroponics over traditional soil substrates.</p>
+          {% set sm = substrates.octoberTest.samples %}
+          <div class="tablewrap">
+            <table class="data samples">
+              <caption><b>Table 1</b>The eight October samples and what grew. Result words are the team&rsquo;s own.</caption>
+              <thead><tr><th scope="col">Sample</th><th scope="col">Result</th></tr></thead>
+              <tbody>
+                {% for s in sm %}<tr class="res-{{ s.result }}"><th scope="row"><span class="nm">{{ s.name }}</span></th><td class="v">{{ s.label }}</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <h3>Conclusion</h3>
+            <p>{{ substrates.octoberTest.conclusion }}</p>
+          </div>
+          {{ slot("Sabrina", "what the trays looked like on day one and on day eleven") }}
+        </div>
+        {{ figure("substrate-7.jpg", "Two trays of substrate samples photographed on October 20th and October 31st, with yellow sticky notes and a red circle around the pine bark cells", 1035, 578, "Fig. 1", "The substrate trays on the planning board, dated 20 Oct and 31 Oct on the photo. The red circle on the photo is the team&rsquo;s own.", "Photo: HexaFlow team.", '[{"t":"arrow","x1":27,"y1":9,"x2":19,"y2":38,"bend":-0.2},{"t":"label","x":29,"y":8,"text":"pine bark"}]', 9, cls="photo fig") }}
+      </div>
+    </section>
+
+    <!-- 2 Decision matrix -->
+    <section class="wrap sec" id="decision-matrix" aria-labelledby="mx-h">
+      {{ sechead("&sect; 2 &middot; December 2025 &middot; Scored decision", "Four substrates, three criteria, on a 1 to 5 scale", "mx-h") }}
+      <div class="prose">
+        <p class="lede">Four substrates were evaluated using three criteria on a 1 to 5 scale: System Compatibility, Feasibility in Microgravity, and Modularity. The data keys here are microgravity, containment, and growth, mapped from those original criteria. The matrix let the team {{ hl("choose on purpose instead of on preference") }}.</p>
+      </div>
+
+      <div class="panel mx js-only" id="matrix" data-matrix aria-labelledby="mx-h">
+        <div class="mx-ctl">
+          <p class="label acc">Change what matters, watch the ranking move</p>
+          <div class="ctl"><label for="mx-m">Microgravity <output id="mx-m-o" for="mx-m">1</output></label><input type="range" id="mx-m" min="0" max="5" step="1" value="1"></div>
+          <div class="ctl"><label for="mx-c">Containment <output id="mx-c-o" for="mx-c">1</output></label><input type="range" id="mx-c" min="0" max="5" step="1" value="1"></div>
+          <div class="ctl"><label for="mx-g">Growth <output id="mx-g-o" for="mx-g">1</output></label><input type="range" id="mx-g" min="0" max="5" step="1" value="1"></div>
+          <div class="seg-group presets" role="group" aria-label="Weight presets">
+            <button type="button" class="seg" data-w="1,1,1" aria-pressed="true">Our choice</button>
+            <button type="button" class="seg" data-w="5,0,0" aria-pressed="false">Only microgravity</button>
+            <button type="button" class="seg" data-w="0,5,0" aria-pressed="false">Only containment</button>
+            <button type="button" class="seg" data-w="0,0,5" aria-pressed="false">Only growth</button>
+          </div>
+          <p class="hand ourchoice" id="mx-ours">our choice: all three count the same</p>
+        </div>
+        <div class="mx-out">
+          <ol class="mx-list" id="mx-list" aria-label="Substrates ranked under the current weights"></ol>
+          <p class="ex-words" id="mx-words" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="tablewrap" id="mx-table-wrap">
+        <table class="data mxtable" id="mx-table">
+          <caption><b>Table 2</b>The team&rsquo;s real scores, 1 to 5. These never change on this page; the sliders only change how much each column counts. Our choice weights the three columns equally, so the total is the plain sum.</caption>
+          <thead><tr><th scope="col">Substrate</th><th scope="col">Microgravity<small>Feasibility in Microgravity</small></th><th scope="col">Containment<small>System Compatibility</small></th><th scope="col">Growth<small>Modularity</small></th><th scope="col">Total</th><th scope="col">Team decision</th></tr></thead>
+          <tbody>
+            {% for r in mx %}
+            {% set dec = "Chosen" if "Chosen" in r.notes else "Rejected" %}
+            <tr data-name="{{ r.name }}" data-m="{{ r.scores.microgravity }}" data-c="{{ r.scores.containment }}" data-g="{{ r.scores.growth }}" data-dec="{{ dec }}">
+              <th scope="row">{{ r.name }}<small class="verdict">{{ verdicts[r.name] }}</small></th>
+              <td>{{ r.scores.microgravity }}</td><td>{{ r.scores.containment }}</td><td>{{ r.scores.growth }}</td>
+              <td class="v">{{ r.total }}</td><td class="v">{{ dec }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <p class="cap stack">The highest total, Rockwool, was chosen. All four substrates were selected for further testing. Clay Pebbles and Illite tie at 12; the team chose Clay Pebbles, and the reasons Illite lost are under Rejected below.</p>
+
+      <div class="two even">
+        {{ figure("substrate-2.jpg", "Spreadsheet of the substrate decision matrix with colour-coded scores for System Compatibility, Feasibility in Microgravity and Modularity", 665, 149, "Fig. 2", "The team&rsquo;s own scoring sheet for the matrix.", "Screenshot: HexaFlow team.", "", 5, photo=false, cls="photo fig") }}
+      </div>
+
+      <h3 class="ladder-h" id="chosen-h">Chosen</h3>
+      <div class="verdict-grid">
+        {% for r in mx %}{% if "Chosen" in r.notes %}
+        <article class="v-chosen">
+          <p class="label acc">{{ r.name }} &middot; Chosen</p>
+          <p>{{ r.notes | copyfix | replace("; ★", "") }}</p>
+        </article>
+        {% endif %}{% endfor %}
+      </div>
+    </section>
+
+    <!-- 3 Rejected -->
+    <section class="wrap sec" id="rejected" aria-labelledby="rej-h">
+      {{ sechead("&sect; 3 &middot; What failed the matrix", "Rejected, on engineering grounds", "rej-h") }}
+      <div class="prose">
+        <p class="lede">Both rejected substrates had real horticultural promise. Both lost on containment: powder escaping, fragments lodging, screens that cannot be mass-produced. The notes below come straight from the decision matrix.</p>
+      </div>
+      <div class="verdict-grid">
+        {% for r in mx %}{% if "Rejected" in r.notes %}
+        <article class="v-rejected">
+          <p class="label">{{ r.name }} &middot; Rejected</p>
+          <p>{{ r.notes | copyfix }}</p>
+        </article>
+        {% endif %}{% endfor %}
+      </div>
+    </section>
+
+    <!-- 4 Grate iteration -->
+    <section class="wrap sec" id="grate-iteration" aria-labelledby="grate-h">
+      {{ sechead("&sect; 4 &middot; Iteration &middot; Containing the clay pebbles", "Five attempts at a grate that holds", "grate-h") }}
+      <div class="prose">
+        <p class="lede">Containing the clay pebbles took five tries. Each material was tested, failed, and fed the next prototype, until the team landed on a geometry that held.</p>
+      </div>
+      {% set att = substrates.grateIteration.attempts %}
+      <div class="panel stepper" id="grate" data-stepper>
+        <ol class="st-list">
+          {% for a in att %}
+          <li class="st-item{% if loop.first %} on{% endif %}" data-step="{{ loop.index }}">
+            <div class="st-text">
+              <p class="stamp">{{ a.attempt }}</p>
+              <h3>{{ a.name | nodash | replace('"', '&ldquo;', 1) | replace('"', '&rdquo;') | safe }}</h3>
+              <p><b>What happened.</b> {{ a.result | copyfix }}</p>
+              <p><b>What came next.</b>
+              {% if not loop.last %}{% set nx = att[loop.index0 + 1] %}{% if nx.attempt == "Final" %}The final design, a horizontal grate.{% else %}{{ nx.attempt }}: {{ nx.name | nodash | replace('"', '&ldquo;', 1) | replace('"', '&rdquo;') | safe }}.{% endif %}
+              {% else %}{{ substrates.grateIteration.parallelNote | copyfix }}{% endif %}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+        <div class="st-nav js-only" role="group" aria-label="Grate attempts">
+          <button type="button" class="seg" id="st-prev">Previous</button>
+          <div class="st-dots" id="st-dots"></div>
+          <button type="button" class="seg" id="st-next">Next</button>
+        </div>
+        <p class="mono st-count js-only" id="st-count" aria-live="polite">Attempt 1 of 5</p>
+      </div>
+      <div class="prose"><p>{{ substrates.grateIteration.parallelNote | copyfix }}</p>
+        {{ slot("Sabrina", "what you changed between attempts, one line each") }}</div>
+    </section>
+
+    <!-- 5 Roots fix -->
+    <section class="wrap sec" id="roots-fix" aria-labelledby="roots-h">
+      {{ sechead("&sect; 5 &middot; 9 February 2026 &middot; A later learning", "Roots through the bottom of the rockwool", "roots-h") }}
+      {{ stamp("9 Feb 2026") }}
+      <div class="two">
+        <div class="prose">
+          <p class="lede">Clay pebbles and rockwool must stay continuously damp to wick water, which is impractical in microgravity, where wetting is intermittent at best. The team&rsquo;s fix was to thread the roots through the bottom of the rockwool so they reach the nutrient water directly, sidestepping the wicking problem entirely.</p>
+          <div class="callout">
+            <h3>Takeaway</h3>
+            <p>The substrate anchors the stem and is also part of the water-delivery path. Routing roots through its base lets the rockwool support the stem while the roots drink straight from the reservoir.</p>
+          </div>
+        </div>
+        <div class="photos stack2">
+          {{ figure("substrate-5.jpg", "Rockwool pad seated in the capillary plate with a thin sprout, held in a hand", 1363, 1418, "Fig. 3", "Rockwool seated in the capillary plate, with a sprout.", "Photo: HexaFlow team.", '[{"t":"circle","x":46,"y":36,"rx":16,"ry":12},{"t":"label","x":58,"y":14,"text":"sprout"},{"t":"arrow","x1":62,"y1":18,"x2":52,"y2":30,"bend":0.2}]', 31, cls="photo fig") }}
+          {{ figure("substrate-8.jpg", "Rockwool pad in the capillary plate with a small sprout and a white pen line drawn on it", 1536, 2048, "Fig. 4", "Rockwool pad with a small sprout and the team&rsquo;s own pen line.", "Photo: HexaFlow team.", "", 5, cls="photo fig") }}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Inversion test -->
+    <section class="wrap sec" id="microgravity-test" aria-labelledby="inv-h">
+      {{ sechead("&sect; 6 &middot; Test &middot; 1-minute inversion", "A stand-in for weightlessness", "inv-h") }}
+      <div class="two">
+        <div class="prose">
+          <p class="lede">Planted substrates were inverted with their covers for one minute to simulate weightlessness, a stand-in for the free-fall conditions the hardware will see in flight.</p>
+          <h4>Procedure</h4>
+          <ol class="proc">
+            {% for step in substrates.microgravityTest.procedure %}<li>{{ step }}</li>{% endfor %}
+          </ol>
+          <div class="callout"><h3>Result</h3><p>{{ substrates.microgravityTest.result | copyfix | replace(" ✓ Passed.", " Passed.") }}</p></div>
+        </div>
+        {{ figure("substrate-3-web.jpg", "A hand holding the plate assembly upside down, with a small sprout hanging from it", 1400, 1181, "Fig. 5", "The assembly held upside down for the inversion test, sprout still in place.", "Photo: HexaFlow team.", "", 5, cls="photo fig") }}
+      </div>
+    </section>
+
+    <!-- 7 Covers -->
+    <section class="wrap sec" id="covers" aria-labelledby="cov-h">
+      {{ sechead("&sect; 7 &middot; Containment &middot; One cover per substrate", "Purpose-built covers for microgravity", "cov-h") }}
+      <div class="prose">
+        <p class="lede">In microgravity, loose substrate would float free. Each substrate needs a purpose-built cover that stops migration, holds the plant in place, and lets the hex channels reach the roots. In the 1-minute inversion test, every cover and substrate stayed put, a strong sign the designs will hold in actual microgravity.</p>
+      </div>
+      <div class="covers">
+        {% for c in substrates.covers %}
+        <article>
+          <p class="label acc">{{ c.role }}</p>
+          <h4>{{ c.name }}</h4>
+          <p>{{ c.description | copyfix }}</p>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="callout">
+        <h3>Sensor cutout tradeoff</h3>
+        <p>{{ substrates.coverTradeoff | copyfix }}</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- 8 Photos -->
+  <section class="band dark" id="substrate-photos" aria-labelledby="ph-h">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">&sect; 8 &middot; Gallery</span><h2 id="ph-h">Cover photos and test photos</h2>
+        <p>The cover and prototype photos, in the order they are filed, and two substrate test photos. Captions say what the photo shows; matching each one to a specific attempt is an open item for Sabrina.</p></div>
+      <div class="contact">
+        {% set cph = [
+          ["cover-1.jpg", 784, 602, "CAD of a square cover plate with a round opening."],
+          ["cover-2.jpg", 877, 941, "A clear cover plate with a round recess, on a speckled counter."],
+          ["cover-3.jpg", 1536, 2048, "Rockwool seated in the cover plate, top view."],
+          ["cover-4.jpg", 651, 735, "CAD of a grate cover with long slots."],
+          ["cover-5.jpg", 1258, 1231, "A clear plate with fine parallel slots, on a speckled counter."],
+          ["cover-6.jpg", 1536, 2048, "Clay pebbles held under a grate with horizontal bars."],
+          ["cover-7.jpg", 1536, 2048, "Rockwool in the plate, held up to the camera."],
+          ["cover-8.jpg", 1536, 2048, "Clay pebbles under a grate with wide bars, in hand."],
+          ["substrate-4.jpg", 1536, 2048, "Clay pebbles in the capillary plate under a grate with vertical bars."],
+          ["substrate-6.jpg", 1697, 2087, "Clay pebbles under a grate with bars, held in a hand."]
+        ] %}
+        {% for p in cph %}
+        <figure class="dev"><img src="{{ ('/assets/images/' + p[0]) | url }}" alt="{{ p[3] }}" width="{{ p[1] }}" height="{{ p[2] }}" loading="lazy"><figcaption><span class="fn">Photo {{ loop.index }}</span>{{ p[3] }}</figcaption></figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

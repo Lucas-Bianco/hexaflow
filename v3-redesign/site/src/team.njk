@@ -1,0 +1,94 @@
+---
+layout: false
+permalink: team.html
+navId: team
+title: "Meet the Team"
+description: "The five students who built HexaFlow at Tri-County RVTHS: Aidan, Nate, Sabrina, Maddie and Lucas, with their roles and how to reach them."
+---
+{% extends "layouts/base.njk" %}
+{% from "components.njk" import slot, assetslot, marked %}
+{% block main %}
+
+{% set placed = people | selectattr("groupPos") | list %}
+{% set allPlaced = (placed | length) == (people | length) %}
+
+  <section class="tm-open dark" aria-labelledby="title">
+    <div class="wrap tm-open-head">
+      <p class="label">People &middot; {{ team.teamMeta.subtitle }}</p>
+      <h1 id="title">Meet the team</h1>
+      <p class="dek">Five students, one 2U box. Aidan, Nate, Sabrina, Maddie and Lucas built HexaFlow. Their roles and how to reach them are below.</p>
+    </div>
+
+    <figure class="tm-group">
+      <div class="tm-frame">
+        <img src="{{ ('/assets/' + team.teamMeta.photo) | url }}" alt="{{ team.teamMeta.photoAlt }}" width="{{ team.teamMeta.photoW }}" height="{{ team.teamMeta.photoH }}">
+        {% if placed | length %}
+        <svg class="tm-spots" viewBox="0 0 {{ team.teamMeta.photoW }} {{ team.teamMeta.photoH }}" role="group" aria-label="Tap a person in the photo to jump to their section">
+          {% for p in placed %}
+          <a class="spot" href="#{{ p.id }}" data-person="{{ p.id }}" aria-label="{{ p.name }}, {{ p.role }}">
+            <circle class="hit" cx="{{ (p.groupPos.x * team.teamMeta.photoW / 100) | round(1) }}" cy="{{ (p.groupPos.y * team.teamMeta.photoH / 100) | round(1) }}" r="130"/>
+            <circle class="ring" cx="{{ (p.groupPos.x * team.teamMeta.photoW / 100) | round(1) }}" cy="{{ (p.groupPos.y * team.teamMeta.photoH / 100) | round(1) }}" r="86"/>
+            <text class="nm" x="{{ (p.groupPos.x * team.teamMeta.photoW / 100) | round(1) }}" y="{{ (p.groupPos.y * team.teamMeta.photoH / 100 + 190) | round(1) }}" text-anchor="middle">{{ p.name }}</text>
+          </a>
+          {% endfor %}
+        </svg>
+        {% endif %}
+      </div>
+      <figcaption class="tm-cap">
+        <span class="fn">Fig. 1</span>{{ team.teamMeta.photoCaption }} Photo: HexaFlow team.
+      </figcaption>
+    </figure>
+
+    <div class="wrap tm-who">
+      <ul class="tm-whoset" aria-label="Tap a name to find that person in the photo">
+        {% for p in people %}
+        <li>
+          {% if p.groupPos %}<a class="who on" href="#{{ p.id }}" data-person="{{ p.id }}"><b>{{ p.name }}</b><small>{{ p.role }}</small></a>
+          {% else %}<button type="button" class="who" disabled><b>{{ p.name }}</b><small>{{ p.role }}</small></button>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="tm-people" aria-label="The team">
+    <div class="wrap">
+      <p class="pagehead"><span>HexaFlow &middot; Meet the Team</span><span>page {{ (navId | neighbors).index | pad2 }} of {{ (navId | neighbors).total }}</span></p>
+      <ul class="tm-cards">
+        {% for p in people %}
+        <li class="tm-card person" id="{{ p.id }}" data-person="{{ p.id }}">
+          <figure class="tm-photo">
+            {% if p.photo %}
+            <img src="{{ p.photo | url }}" alt="{{ p.photoAlt or ('Portrait of ' + p.name) }}" width="800" height="1000" loading="lazy">
+            {% else %}
+            <div class="person-photo"><span>Placeholder</span></div>
+            {% endif %}
+          </figure>
+          <div class="tm-info">
+          <h2 class="tm-name">{{ p.name }}</h2>
+          <p class="tm-role">{{ p.role }}</p>
+          {% set hasLi = p.linkedin and (p.linkedin | string).startsWith("https://") %}
+          {% set hasMail = p.email and "@" in p.email %}
+          {% set hasWeb = p.website and (p.website | string).startsWith("https://") %}
+          {% if hasLi or hasMail or hasWeb %}
+          <ul class="tm-contact">
+            {% if hasLi %}<li><a href="{{ p.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>{% endif %}
+            {% if hasWeb %}<li><a href="{{ p.website }}" target="_blank" rel="noopener noreferrer">{{ p.websiteLabel or "Personal website" }}</a></li>{% endif %}
+            {% if hasMail %}<li><small>Any questions? Contact me here</small><a href="mailto:{{ p.email }}">{{ p.email }}</a></li>{% endif %}
+          </ul>
+          {% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <div class="sheet flat">
+    <section class="wrap sec tm-close" aria-labelledby="close-h">
+      <h2 id="close-h">Read what we built</h2>
+      <p class="lede">The people above built the project you can read about on every other page. Start with the design journey, or go to the sources and credits.</p>
+      <p><a class="btn" href="{{ '/journey.html' | url }}">Read the design journey</a> <a class="btn" href="{{ '/sources.html#credits' | url }}">Team credits and sources</a></p>
+    </section>
+  </div>
+{% endblock %}

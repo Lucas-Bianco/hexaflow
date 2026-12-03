@@ -1,0 +1,328 @@
+---
+layout: false
+permalink: drop-testing.html
+navId: drop
+title: "Drop Testing at NASA Glenn: 2.2 seconds"
+description: "Three drops at the NASA Glenn 2.2-Second Drop Tower in Ohio, scrubbed frame by frame, with the results from the local 14-foot rig."
+---
+{% extends "layouts/base.njk" %}
+{% from "components.njk" import figure, marked, datatable, slot, assetslot, counter, hl, sidenote %}
+{% block main %}
+{% set st = dropTests.stats %}
+
+  <section class="drop-hero dark" aria-labelledby="title">
+    <div class="wrap drop-hero-grid">
+      <div>
+        <p class="label">{{ dropTests.location }}</p>
+        <h1 id="title">2.2 Seconds at NASA Glenn</h1>
+        <p class="dek">Three drops at the NASA Glenn 2.2-Second Drop Tower in Ohio. This is the test that turns HexaFlow&rsquo;s bench-top capillary data into a real microgravity result, and the engineering centerpiece of the project.</p>
+        <ul class="chips">
+          <li><span data-count="{{ dropTests.drops }}" data-dp="0">{{ dropTests.drops }}</span> drops</li>
+          <li><span data-count="{{ dropTests.heightSeconds }}" data-dp="1">{{ dropTests.heightSeconds }}</span> s microgravity per drop</li>
+          <li>{{ st.dropHeight }} local rig, {{ st.freeFall }} free-fall</li>
+        </ul>
+      </div>
+      <figure class="jr-video drop-hero-video">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="{{ '/assets/media/run1-poster.jpg' | url }}" aria-label="Footage from Run 1 at the NASA Glenn 2.2-Second Drop Tower: dyed water pulled into the hexagonal channels the moment the rig reaches zero-g">
+          <source src="{{ '/assets/media/run1-slow.webm' | url }}" type="video/webm">
+          <source src="{{ '/assets/media/run1-slow.mp4' | url }}" type="video/mp4">
+        </video>
+        <figcaption><span class="fn">Video</span>Run 1 at the NASA Glenn 2.2-Second Drop Tower, frame by frame: the dyed water is pulled into the hexagonal channels when the rig reaches zero-g. Camera: HexaFlow team.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="sheet flat">
+    <!-- 1 Facility -->
+    <section class="wrap sec" id="facility" aria-labelledby="fac-h">
+      <div class="sec-head">
+        <span class="num">&sect; 1 &middot; The facility</span>
+        <h2 id="fac-h">The 2.2-Second Drop Tower</h2>
+      </div>
+      <div class="two">
+        <div class="prose">
+          <p class="lede">The NASA Glenn 2.2-Second Drop Tower is a NASA Glenn Research Center test facility in Ohio that produces about {{ hl("2.2 seconds of microgravity") }} per drop. A sealed experiment package is released down a vertical chamber and falls freely for the full window while cameras and sensors record what happens inside. For HexaFlow, that window is long enough to watch dyed water move through the hex lattice the way it would in orbit, not the way it moves on a lab bench.</p>
+          <p>HexaFlow ran {{ dropTests.drops }} drops at the 2.2-Second Drop Tower, all on the same day. The results on this page come from those runs, plus the local 14-foot classroom rig that prepared the team to go to Ohio.</p>
+          {% call sidenote("which tower?") %}Two towers share one center. The 2.2 s tower is the one HexaFlow used; the 5.18 s facility is separate.{% endcall %}
+          <div class="callout">
+            <h3>Not the 5.18 s Zero Gravity Research Facility</h3>
+            <p>NASA Glenn also operates the 5.18-second Zero Gravity Research Facility (ZGRF), a separate and larger drop tower at the same center. HexaFlow did <strong>not</strong> test at the ZGRF. Every reference on this page to a Glenn drop means the 2.2-Second Drop Tower. The two facilities are kept distinct everywhere in this project.</p>
+          </div>
+          {{ slot("Nate", "1 to 2 sentences, in your words, about being at NASA Glenn") }}
+        </div>
+        <dl class="facts">
+          <div><dt>Facility</dt><dd>{{ dropTests.facility }}</dd></div>
+          <div><dt>Location</dt><dd>{{ dropTests.location }}</dd></div>
+          <div><dt>Microgravity window</dt><dd>{{ st.glennWindow }}</dd></div>
+          <div><dt>Drops run</dt><dd>{{ dropTests.drops }}</dd></div>
+          <div><dt>Local rig height</dt><dd>{{ st.dropHeight }}</dd></div>
+          <div><dt>Local rig free-fall</dt><dd>{{ st.freeFall }}</dd></div>
+        </dl>
+      </div>
+
+      <h3 class="ladder-h" id="ladder-h">A ladder of approximations</h3>
+      <div class="prose">
+        <p>At Preliminary Design Review, peer teams raised the objection that has shaped every test since: wicking may not behave in microgravity the way it behaves in a classroom. There is no way around that from a school workshop, so the team built a ladder of approximations. Each rung can falsify a different assumption. None of them can prove flight readiness.</p>
+      </div>
+      <ol class="ladder" aria-labelledby="ladder-h">
+        <li class="rail-li" aria-hidden="true"><svg class="rail" focusable="false"></svg></li>
+        {% for step in dropTests.microgravityLadder %}
+        <li>
+          <span class="st">STEP {{ step.step }}</span>
+          <h4>{{ step.title | copyfix }}</h4>
+          <p>{{ step.body | copyfix }}</p>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+  </div>
+
+  <!-- 2 The three drops: the scrub -->
+  <section class="band dark" id="three-drops" aria-labelledby="drops-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">&sect; 2 &middot; The three drops</span>
+        <h2 id="drops-h">Scrubbing through the Glenn drops</h2>
+      </div>
+      <div class="prose">
+        <p class="lede">The runs below are the three drops HexaFlow ran at the NASA Glenn 2.2-Second Drop Tower, plus the dry-run baseline. Scroll to scrub through the 18 frames of any drop.</p>
+        {% for r in dropRuns %}{% if not r.available %}{{ assetslot("Frames for " + r.short + " are not in the asset folder yet") }}{% endif %}{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="scrub dark" id="scrub" aria-label="Frame-by-frame scrub of the NASA Glenn drop">
+    <div class="scrub-pin">
+      <div class="scrub-side">
+        <div class="eyebrow"><p class="label">Drop tower footage</p></div>
+        <div class="runsel" role="group" aria-label="Choose a run">
+          {% for r in dropRuns %}
+          <button type="button" data-run="{{ r.id }}" data-dir="{{ r.dir | url }}" data-label="{{ r.label }}" data-narr="{{ r.narrative }}" aria-pressed="{{ 'true' if r.id == 'first-run' else 'false' }}"{% if not r.available %} disabled title="Frames not added yet"{% endif %}>{{ r.short }}</button>
+          {% endfor %}
+        </div>
+        <div class="beats" aria-live="polite">
+          <div class="beat on">
+            <p class="no">I</p>
+            <p class="label">The window</p>
+            <h2>2.2 seconds of free-fall</h2>
+            <p>The NASA Glenn 2.2-Second Drop Tower gives a longer free-fall window than the 14-foot drop, under instrumented conditions.</p>
+            <span class="src">caption: dropTests.microgravityLadder, step 04</span>
+          </div>
+          <div class="beat">
+            <p class="no">II</p>
+            <p class="label">What we expect</p>
+            <h2>Water climbs the channels</h2>
+            <p>In weightlessness, water should climb upward into the channels by capillary action, reaching and hydrating the roots.</p>
+            <span class="src">caption: dropTests.methodology</span>
+          </div>
+          <div class="beat">
+            <p class="no">III</p>
+            <p class="label">This drop</p>
+            <h2 id="run-name">{{ dropRuns[1].label }}</h2>
+            <p id="run-narr">{{ dropRuns[1].narrative }}</p>
+            <span class="src">caption: dropTests.runs</span>
+          </div>
+          <div class="beat">
+            <p class="no">IV</p>
+            <p class="label">What we can say</p>
+            <h2>Holds, moves, improves</h2>
+            <p>The geometry holds water when inverted, moves it measurably in free-fall, and improved by about 48% between revisions on the local 14-foot rig.</p>
+            <span class="src">caption: dropTests.footnote</span>
+          </div>
+        </div>
+      </div>
+      <div class="scrub-view">
+        <p class="hud"><span id="hud-run">{{ dropRuns[1].label }}</span> &middot; frame <b id="hud-frame">01 / 18</b> &middot; t &asymp; <b id="hud-t">0.00 s</b> nominal</p>
+        <div class="frame-wrap">
+          <div class="marked" id="frame-marks" data-manual data-photo data-seed="12" data-marks='[{"t":"circle","x":49,"y":47,"rx":17,"ry":23},{"t":"label","x":3,"y":88,"text":"dyed water spreading\nfrom the center"}]'>
+            <img id="frame" src="{{ (dropRuns[1].dir + 'f-01.jpg') | url }}" alt="{{ dropRuns[1].label }}, frame 1 of 18, from the NASA Glenn 2.2-Second Drop Tower footage" width="640" height="480">
+          </div>
+        </div>
+      </div>
+      <div class="ruler">
+        <div class="ruler-line" id="ruler-line" aria-hidden="true"><i class="playhead" id="playhead"></i></div>
+        <p class="ruler-note"><span><b>0 to 2.2 s</b>, nominal. The 18 frames are assumed evenly spaced across the 2.2 s window, so times are nominal, not measured.</span><span>Frames from the NASA Glenn result footage. Camera: HexaFlow team. Shown at up to 1.5&times; the 640&times;480 original.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet flat">
+    <section class="wrap sec" id="runs" aria-labelledby="runs-h">
+      <div class="sec-head">
+        <span class="num">&sect; 2.1 &middot; What each drop was</span>
+        <h2 id="runs-h">Three drops, three conditions</h2>
+      </div>
+      <div class="drops">
+        <article>
+          <div class="tagrow"><span class="hand">Drop 1</span><span class="label">{{ dropRuns[1].label }}</span></div>
+          <h3>Full system, best dispersal</h3>
+          <p>The whole HexaFlow assembly ran as designed: sealed module, dyed water in the TDC center, hex lattice in place. This first drop produced the best capillary dispersal of the three. It is the run every other drop is compared against, and the closest the geometry came to behaving the way the models predict.</p>
+        </article>
+        <article>
+          <div class="tagrow"><span class="hand">Drop 2</span><span class="label">{{ dropRuns[2].label }}</span></div>
+          <h3>Hexagons cleaned out</h3>
+          <p>Before this drop the hexagons were cleaned out, so the channels started dry and empty. Removing the residue left by the first run isolated how the bare geometry moves water when nothing is left behind to help or hinder it. The dispersal here is the clean-lattice baseline.</p>
+        </article>
+        <article>
+          <div class="tagrow"><span class="hand">Drop 3</span><span class="label">{{ dropRuns[3].label }}</span></div>
+          <h3>Double water</h3>
+          <p>Water was left in the system because the code that sequences the drops could not be changed between runs. Leaving the water in was the only way to get more water into the module for the final drop. It is a constraint of the test sequence, not a design choice, and it shows up as a different dispersal signature than the first two.</p>
+        </article>
+      </div>
+      <p class="cap">Baseline: {{ dropRuns[0].label }}. {{ dropRuns[0].narrative }}</p>
+      {{ slot("Sabrina", "1 to 2 sentences, in your words, about what you wrote down during the drops") }}
+    </section>
+
+    <!-- 3 Results -->
+    <section class="wrap sec" id="results" aria-labelledby="res-h">
+      <div class="sec-head">
+        <span class="num">&sect; 3 &middot; Results</span>
+        <h2 id="res-h">What the drops measured</h2>
+      </div>
+      <div class="prose">
+        <p class="lede">The results that count are the {{ hl("three drops at the NASA Glenn 2.2-Second Drop Tower") }}, each with a 2.2 s free-fall window: Drop 1 gave the best capillary dispersal, the hexagons were cleaned out before Drop 2, and Drop 3 had double the water. The footage is above, frame by frame.</p>
+        <p>The millimetre measurements below come from a different test, the <strong>local drop rig (14 ft, about 0.9 s of free fall), not NASA Glenn</strong>. The team could run enough drops there to build a baseline before going to Ohio.</p>
+      </div>
+      <div class="nums">
+        {{ counter(3, 0, "drops", "Drops at NASA Glenn", "2.2-Second Drop Tower") }}
+        {{ counter(2.2, 1, "s", "NASA Glenn microgravity window", "per drop, 2.2-Second Drop Tower") }}
+      </div>
+
+      <h3 class="local-h" id="local-h">Local drop rig (14&nbsp;ft, about 0.9&nbsp;s of free fall), not NASA Glenn</h3>
+      <div class="prose">
+        <p>Mean capillary movement rose from roughly 9.9 mm in the first suite to 14.7 mm after the module was revised, {{ hl("an improvement of about 48%") }}. Nine drops in the revised suite, six in the first.</p>
+      </div>
+      <div class="nums six">
+        {{ counter(14.7, 1, "mm", "Mean capillary rise", "Local rig, Suite B, nine drops", '', 0) }}
+        {{ counter(48, 0, "%", "Improvement between revisions", "Local rig, Suite A to Suite B, mean rise") }}
+        {{ counter(9, 0, "drops", "Suite B drops", "Local rig, revised module") }}
+        {{ counter(9.9, 1, "mm", "Suite A mean, pre-revision", "Local rig, first 6-drop suite") }}
+        {{ counter(4.28, 2, "mm", "Minimum rise observed", "Local rig, low end of the Suite B spread") }}
+        {{ counter(31.79, 2, "mm", "Maximum rise observed", "Local rig, high end of the Suite B spread") }}
+      </div>
+
+      <div class="rise-grid" id="rise-grid">
+        <figure class="rise-fig" id="rise">
+          <p class="mono acc">Capillary rise, driven by scroll</p>
+          <p class="cap">The water level below climbs as you scroll, synced to the mean rise measured on the local 14-foot rig.</p>
+          <svg viewBox="0 0 240 300" role="img" aria-label="A single capillary channel with a millimetre scale; water climbs it with a curved meniscus up to 14.7 millimetres as you scroll">
+            <rect x="40" y="262" width="160" height="30" class="wf"/>
+            <path id="rise-water" class="wf" d="M96 270 L96 262 L144 262 L144 270 Z"/>
+            <path class="tube" d="M96 10 L96 270 M144 10 L144 270"/>
+            <path class="tube" d="M40 262 L96 262 M144 262 L200 262 M40 262 L40 292 L200 292 L200 262"/>
+            <path id="rise-surface" class="ws" d="M96 258 Q120 266 144 258"/>
+            <g id="rise-ticks">
+              <path class="tk" d="M82 262 h8 M86 246 h4 M86 230 h4 M86 214 h4 M86 198 h4 M82 182 h8 M86 166 h4 M86 150 h4 M86 134 h4 M86 118 h4 M82 102 h8 M86 86 h4 M86 70 h4 M86 54 h4 M86 38 h4 M82 22 h8"/>
+              <text x="72" y="258" text-anchor="end">0</text>
+              <text x="72" y="185" text-anchor="end">5</text>
+              <text x="72" y="105" text-anchor="end">10</text>
+              <text x="72" y="25" text-anchor="end">15 mm</text>
+            </g>
+            <text id="rise-label" class="big" x="152" y="262">0.0 mm</text>
+            <text x="48" y="283">water supply</text>
+          </svg>
+          <p class="readout"><span>Capillary rise <b><span id="rise-val">0.0</span> mm</b></span><span>Channel width <b>{{ st.channelWidth }}</b></span><span>Capacity <b>{{ st.capacity }}</b></span></p>
+          <figcaption><span class="fn">Fig. 4</span>One channel, drawn to illustrate the mean rise of 14.7 mm measured on the local 14-foot rig (not NASA Glenn). The channel is shown wider than 0.51 mm.</figcaption>
+        </figure>
+        {{ datatable(1, "Full results", ["Quantity", "Value", "Basis"], [
+          ["Mean capillary rise", st.meanRise, "Local drop rig (14 ft), Suite B, nine drops"],
+          ["Suite A mean (pre-revision)", "9.9 mm", "Local rig, first 6-drop suite, before the module was revised"],
+          ["Minimum rise observed", "4.28 mm", "Local rig, low end of the Suite B spread"],
+          ["Maximum rise observed", "31.79 mm", "Local rig, high end of the Suite B spread"],
+          ["Improvement between revisions", "~48%", "Local rig, Suite A to Suite B, mean rise"],
+          ["Saturated channel capacity", st.capacity, "Fully saturated lattice"],
+          ["Channel width", st.channelWidth, "0.020 in gap"],
+          ["Local drop height", st.dropHeight, st.dropHeightMeters],
+          ["Local free-fall per drop", st.freeFall, "Local rig, 14-ft classroom drop, not NASA Glenn"],
+          ["NASA Glenn window", st.glennWindow, "NASA Glenn 2.2-Second Drop Tower"],
+          ["Dyed water per drop", st.waterVolume, "Added to the TDC center, injector sealed"],
+          ["Local baseline drops", st.drops, "Local rig, across two suites"],
+          ["Expected result", (st.expectedResult | copyfix), "Design target in microgravity"]
+        ]) }}
+      </div>
+    </section>
+
+    <!-- 4 How we tested -->
+    <section class="wrap sec" id="how-we-tested" aria-labelledby="how-h">
+      <div class="sec-head">
+        <span class="num">&sect; 4 &middot; How we tested</span>
+        <h2 id="how-h">The local drop rig</h2>
+      </div>
+      <div class="method-grid">
+        <div class="prose">
+          {% for p in dropTests.methodology | paras %}<p>{{ p | nodash }}</p>{% endfor %}
+          {{ slot("Aidan", "1 to 2 sentences, in your words, about building and using the 14-foot rig", true) }}
+        </div>
+        <dl class="facts">
+          <div><dt>Drop height</dt><dd>{{ st.dropHeight }}<small>{{ st.dropHeightMeters }}</small></dd></div>
+          <div><dt>Free-fall</dt><dd>{{ st.freeFall }}<small>per local drop</small></dd></div>
+          <div><dt>Water volume</dt><dd>{{ st.waterVolume }}<small>dyed, per drop</small></dd></div>
+          <div><dt>Channel width</dt><dd>{{ st.channelWidth }}<small>0.020 in gap</small></dd></div>
+          <div><dt>Baseline suites</dt><dd>{{ st.drops }}<small>6 drops, then 9</small></dd></div>
+          <div><dt>Glenn window</dt><dd>{{ st.glennWindow }}<small>NASA Glenn 2.2-Second Drop Tower</small></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 5 Footage -->
+    <section class="wrap sec" id="footage" aria-labelledby="foot-h">
+      <div class="sec-head">
+        <span class="num">&sect; 5 &middot; Footage</span>
+        <h2 id="foot-h">Drop test footage and photos</h2>
+        <p class="credit-line">Photos by the HexaFlow team</p>
+      </div>
+      <div class="two">
+        <div class="prose">
+          <p class="lede">Dyed water on the TDC hex lattice during outdoor drop testing. The blue bead shows the water held on the hexagonal channels rather than dispersing.</p>
+          {% if placeholders.dropVideo.src %}
+          <video controls preload="none" width="640"{% if placeholders.dropVideo.poster %} poster="{{ placeholders.dropVideo.poster | url }}"{% endif %}><source src="{{ placeholders.dropVideo.src | url }}" type="video/mp4"></video>
+          {% else %}
+          <figure class="jr-video">
+            <video controls muted playsinline preload="metadata" poster="{{ '/assets/media/run1-poster.jpg' | url }}">
+              <source src="{{ '/assets/media/run1-realtime.webm' | url }}" type="video/webm">
+              <source src="{{ '/assets/media/run1-realtime.mp4' | url }}" type="video/mp4">
+            </video>
+            <figcaption><span class="fn">Video</span>Run 1 at the NASA Glenn 2.2-Second Drop Tower, real speed. All three runs, with slow-motion, are in <a href="{{ '/journey.html#ch-10' | url }}">chapter 10 of the design journey</a>.</figcaption>
+          </figure>
+          {% endif %}
+        </div>
+        <figure class="dev">
+          {% call marked('[{"t":"circle","x":41,"y":43,"rx":13,"ry":8},{"t":"label","x":28,"y":60,"text":"blue bead,\\nheld on the hexagons"},{"t":"arrow","x1":52,"y1":57,"x2":47,"y2":49,"bend":-0.2}]', 8, photo=true) %}
+            <img src="{{ '/assets/images/drop-test-3.jpg' | url }}" alt="Calipers beside the hexagonal dome, with a blue dyed water bead sitting on the lattice" width="1152" height="2048" loading="lazy">
+          {% endcall %}
+          <figcaption><span class="fn">Still</span>Dyed water on the TDC hex lattice during outdoor drop testing. Photo: HexaFlow team.</figcaption>
+        </figure>
+      </div>
+      <div class="photos">
+        <figure class="dev">
+          {% call marked('[{"t":"circle","x":65,"y":36,"rx":12,"ry":8},{"t":"label","x":4,"y":22,"text":"dye"},{"t":"arrow","x1":14,"y1":24,"x2":52,"y2":33,"bend":-0.15}]', 2, photo=true) %}<img src="{{ '/assets/images/drop-test-1.jpg' | url }}" alt="Hexagonal capillary dome with a purple dyed water bead after a drop" width="1080" height="1582" loading="lazy">{% endcall %}
+          <figcaption><span class="fn">Photo 1</span>{{ dropTests.photos[0].caption | nodash | replace(", filtered", ": filtered") }}</figcaption>
+        </figure>
+        <figure class="dev">
+          <img src="{{ '/assets/images/drop-test-2.jpg' | url }}" alt="Hexagonal capillary dome seen from above on a wooden table, with dyed water beading on the lattice" width="1080" height="1138" loading="lazy">
+          <figcaption><span class="fn">Photo 2</span>{{ dropTests.photos[1].caption | nodash | replace(", channels", ": channels") }}</figcaption>
+        </figure>
+        <figure class="dev">
+          {% call marked('[{"t":"label","x":4,"y":8,"text":"calipers"},{"t":"arrow","x1":28,"y1":10,"x2":44,"y2":20,"bend":-0.2}]', 15, photo=true) %}<img src="{{ '/assets/images/drop-test-3.jpg' | url }}" alt="Calipers beside the hexagonal dome, with a blue dyed water bead sitting on the lattice" width="1152" height="2048" loading="lazy">{% endcall %}
+          <figcaption><span class="fn">Photo 3</span>{{ dropTests.photos[2].caption }}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6 Notes -->
+    <section class="wrap sec" id="notes" aria-labelledby="notes-h">
+      <div class="sec-head">
+        <span class="num">&sect; 6 &middot; Notes</span>
+        <h2 id="notes-h">What we can and cannot say</h2>
+      </div>
+      <div class="note-box">
+        <p class="lede">{{ dropTests.footnote }}</p>
+      </div>
+      <div class="note-box">
+        <p class="label">Data note</p>
+        <p>{{ dropTests.dataNote }}</p>
+      </div>
+      <p><a class="arrow-link" href="{{ '/journey.html#ch-7' | url }}">&larr; Back to the design journey, chapter 07</a></p>
+    </section>
+  </div>
+{% endblock %}

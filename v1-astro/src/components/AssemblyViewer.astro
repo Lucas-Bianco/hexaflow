@@ -1,0 +1,543 @@
+---
+import { parts, subsystems, subsystemColor } from '../data/parts.js';
+
+// Group parts by subsystem in declaration order, preserving the parts.js grouping.
+const groups = subsystems.map(s => ({
+  ...s,
+  items: parts.filter(p => p.subsystem === s.id),
+})).filter(g => g.items.length);
+---
+
+<section class="av">
+  <p class="av-intro" data-reveal>
+    The full HexaFlow nanolab, exported from SolidWorks. <strong>Scroll</strong> through the parts
+    on the right and the 3D model highlights each one as it enters view — the whole assembly stays in
+    frame so you keep context. <strong>Click a part</strong> — in the model or the list — and the panel
+    on the right explains it. <strong>Double-click</strong> to isolate that part and hide everything
+    else. (Clicking the model never yanks the page — that was the point.)
+  </p>
+
+  <div class="av-scroll-stage" data-reveal>
+    <!-- ── 3D viewer (pinned on desktop, scroll-driven) ────────────────────── -->
+    <div class="av-viewer-pin">
+      <div class="hf3d-host" id="hf3d-host">
+        <div class="hf3d-loading" id="hf3d-loading">
+          <div class="hf3d-spin"></div>
+          <span>Loading 3D assembly…</span>
+        </div>
+        <div class="hf3d-stage" id="hf3d-stage"></div>
+        <div class="hf3d-hint" id="hf3d-hint">Drag to orbit · Scroll to zoom · Click a part to focus</div>
+      </div>
+
+      <!-- 3D toolbar -->
+      <div class="hf3d-toolbar" id="hf3d-toolbar">
+        <button id="hf-reset" title="Reset view + show all">↺ Show all</button>
+        <label class="hf3d-chk"><input type="checkbox" id="hf-wireframe" /> Wireframe</label>
+        <label class="hf3d-chk"><input type="checkbox" id="hf-labels" checked /> Labels</label>
+        <label class="hf3d-chk"><input type="checkbox" id="hf-fasteners" /> Fasteners</label>
+        <label class="hf3d-chk"><input type="checkbox" id="hf-isolate" /> Isolate</label>
+        <label class="hf3d-slider">Explode <input type="range" id="hf-explode" min="0" max="1" step="0.01" value="0" /></label>
+        <button id="hf-fullscreen" title="Fullscreen" style="margin-left:auto">⛶</button>
+      </div>
+    </div>
+
+    <!-- ── Parts (scroll through these; each drives the 3D viewer) ─────────── -->
+    <div class="av-steps" id="hf-steps">
+      <input class="av-search" id="hf-search" type="search" placeholder="Filter parts…" aria-label="Filter parts" />
+
+      <!-- Detail panel: explains whatever is currently selected. Populated by
+           JS from parts.js so there is a single source of truth. -->
+      <div class="av-detail" id="hf-detail" aria-live="polite">
+        <div class="av-detail-media" id="hf-detail-media" hidden></div>
+        <nav class="av-crumb" id="hf-detail-crumb" aria-label="Assembly path"></nav>
+        <span class="av-tag" id="hf-detail-tag"></span>
+        <h3 class="av-detail-h font-display" id="hf-detail-name">Select a part</h3>
+        <p class="av-detail-role" id="hf-detail-role"></p>
+        <p class="av-detail-desc" id="hf-detail-desc">
+          Click any part in the model or the list to read about it.
+          Double-click to isolate it and hide everything else.
+        </p>
+        <details class="av-files" id="hf-detail-files" hidden>
+          <summary class="av-files-sum" id="hf-detail-files-sum">⬇ Files</summary>
+          <div class="av-files-body" id="hf-detail-files-body"></div>
+        </details>
+      </div>
+      {groups.map(g => (
+        <div class="av-group" data-subsystem={g.id}>
+          <div class="av-group-head" data-reveal>
+            <span class="av-dot" style={`background:${subsystemColor[g.id]}`}></span>
+            <span class="av-group-name">{g.label}</span>
+            <span class="av-group-count">{g.items.length}</span>
+          </div>
+          <p class="av-group-blurb" data-reveal>{g.blurb}</p>
+          {g.items.map(p => (
+            /* Compact row. Full explanation lives in the detail panel above —
+               keeping the row to one line means the scroll→3D bridge steps
+               through parts quickly instead of one screen-height per part. */
+            <h3 class="av-step-h">
+              <button class="av-step" data-part={p.id}
+                      style={`--accent:${subsystemColor[p.subsystem]}`}>
+                <span class="av-step-idx" aria-hidden="true">{p.id === 'nanolab-assembly' ? '◎' : '⬡'}</span>
+                <span class="av-step-name font-display">{p.name}</span>
+                <span class="av-step-role">{p.role}</span>
+              </button>
+            </h3>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initViewer } from '../scripts/assembly3d.js';
+  import { parts, subsystemColor, model } from '../data/parts.js';
+  import { withBase, withBaseURI } from '../lib/base.js';
+
+  // The glTF is fetched at runtime, so Astro never sees this URL. Prefix it here;
+  // the .bin buffers and textures inside resolve relative to it and follow along.
+  const basedModel = { ...model, src: withBase(model.src) };
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  let viewer = null;
+  let isolateMode = false;     // mirrors the toolbar checkbox
+  let currentScrollId = null;  // dedupes the scroll→3D bridge
+  // A deliberate pick (row, breadcrumb, or mesh) owns the selection briefly.
+  // Without this the bridge overwrote it on the very next IntersectionObserver
+  // callback — and populating the panel resizes it, which reflows the list and
+  // fires that callback, so a click could undo itself with no scrolling at all.
+  let claimUntil = 0;
+  const claim = (id) => { currentScrollId = id; claimUntil = performance.now() + 700; };
+
+  // ── Selection visuals (DOM only — NEVER scrolls the page) ──────────────
+  // This is the core of the isolate fix: highlighting a part updates the
+  // active card + list state and the 3D viewer, but does not call
+  // scrollIntoView. The user's scroll position is theirs to control.
+  function setActive(id) {
+    $$('.av-step').forEach(el => el.classList.toggle('is-active', el.dataset.part === id));
+    $$('.av-crumb-btn').forEach(el => el.classList.toggle('is-active', el.dataset.part === id));
+  }
+
+  // ── Detail panel ────────────────────────────────────────────────────────
+  const partById = Object.fromEntries(parts.map(p => [p.id, p]));
+  const chainOf = (p) => {
+    const chain = []; let cur = p;
+    while (cur) { chain.unshift(cur); cur = cur.parentAssembly ? partById[cur.parentAssembly] : null; }
+    return chain;
+  };
+
+  // Rendering the panel rebuilds the breadcrumb and re-points the <img>, so
+  // repeating it for the part that is already shown makes the image blink.
+  // It used to run twice per selection: once here, then again when
+  // viewer.select() fired its own onSelect callback back at us.
+  let renderedId = null;
+
+  function renderDetail(id) {
+    const p = partById[id];
+    if (!p || id === renderedId) return;
+    renderedId = id;
+    $('#hf-detail').style.setProperty('--accent', subsystemColor[p.subsystem] || 'var(--hex-gold)');
+    $('#hf-detail-name').textContent = p.name;
+    $('#hf-detail-role').textContent = p.role || '';
+    $('#hf-detail-desc').textContent = p.description || '';
+    $('#hf-detail-tag').textContent = p.subsystem || '';
+
+    // Media block is omitted entirely when a part has no render — no
+    // placeholder, and no reserved space for one.
+    const media = $('#hf-detail-media');
+    if (p.image) {
+      media.innerHTML =
+        `<img src="${withBase(p.image)}" alt="${p.name}" loading="lazy" decoding="async" />`;
+      media.hidden = false;
+    } else {
+      media.innerHTML = '';
+      media.hidden = true;
+    }
+
+    // Breadcrumb
+    const crumb = $('#hf-detail-crumb');
+    crumb.innerHTML = '';
+    chainOf(p).forEach((c, i, arr) => {
+      const b = document.createElement('button');
+      b.className = 'av-crumb-btn'; b.dataset.part = c.id; b.textContent = c.name;
+      b.addEventListener('click', () => selectFromClick(c.id));
+      crumb.appendChild(b);
+      if (i < arr.length - 1) {
+        const s = document.createElement('span');
+        s.className = 'av-crumb-sep'; s.textContent = '›';
+        crumb.appendChild(s);
+      }
+    });
+
+    // Files
+    const names = (p.nativeFiles || []).map(f => f.split('/').pop());
+    const count = (p.drawingFile ? 1 : 0) + names.length;
+    const files = $('#hf-detail-files');
+    if (count) {
+      $('#hf-detail-files-sum').textContent = `⬇ Files (${count})`;
+      const body = $('#hf-detail-files-body');
+      body.innerHTML = [
+        p.drawingFile
+          ? `<a class="av-dl av-dl-drawing" href="${withBaseURI(p.drawingFile)}" target="_blank" rel="noopener">Drawing (${p.drawingFile.split('.').pop().toUpperCase()})</a>`
+          : '',
+        ...names.map(f => `<a class="av-dl" href="${withBaseURI('/cad-files/' + f)}" download title="${f}">⬇ ${f}</a>`),
+      ].join('');
+      files.hidden = false;
+    } else {
+      files.hidden = true;
+    }
+  }
+
+  function selectFromClick(id) {
+    claim(id);
+    setActive(id);
+    renderDetail(id);
+    if (viewer) viewer.select(id, { isolate: isolateMode });
+  }
+
+  // Double-click isolates, regardless of the toolbar toggle, and syncs the
+  // checkbox so the UI never lies about the state the model is in.
+  function isolateFromDblClick(id) {
+    claim(id);
+    setActive(id);
+    renderDetail(id);
+    isolateMode = true;
+    const box = $('#hf-isolate');
+    if (box) box.checked = true;
+    viewer?.setIsolateMode(true);
+    viewer?.select(id, { isolate: true });
+  }
+
+  // Rows + breadcrumbs focus a part in 3D without scrolling the page.
+  $$('.av-step, .av-crumb-btn').forEach(el => {
+    el.addEventListener('click', () => selectFromClick(el.dataset.part));
+    el.addEventListener('dblclick', (e) => { e.preventDefault(); isolateFromDblClick(el.dataset.part); });
+  });
+
+  // ── Search ─────────────────────────────────────────────────────────────
+  $('#hf-search').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    $$('.av-step').forEach(step => {
+      const name = (step.querySelector('.av-step-name')?.textContent || '').toLowerCase();
+      const role = (step.querySelector('.av-step-role')?.textContent || '').toLowerCase();
+      const hit = !q || name.includes(q) || role.includes(q);
+      // Hide the heading wrapper so no empty row is left behind.
+      (step.closest('.av-step-h') || step).style.display = hit ? '' : 'none';
+    });
+    $$('.av-group').forEach(g => {
+      g.style.display = $$('.av-step-h', g).some(s => s.style.display !== 'none') ? '' : 'none';
+    });
+  });
+
+  // ── Boot the 3D viewer ───────────────────────────────────────────────────
+  (async () => {
+    try {
+      viewer = await initViewer(document.getElementById('hf3d-stage'), {
+        parts, subsystemColor, model: basedModel,
+        // mesh click → update active card state ONLY. No scrollIntoView.
+        // Empty-space click (id === null) returns to the overview card.
+        onSelect: (id) => {
+          const pick = id || 'nanolab-assembly';
+          // Picking in the model is a deliberate choice too — claim it so the
+          // scroll bridge does not overwrite it on the next scroll event.
+          claim(pick);
+          setActive(pick);
+          renderDetail(pick);
+        },
+      });
+      $('#hf3d-loading').style.display = 'none';
+      $('#hf3d-hint').style.opacity = '1';
+      viewer.select('nanolab-assembly', { isolate: false });
+      setActive('nanolab-assembly');
+      renderDetail('nanolab-assembly');
+      bootScrollBridge();
+
+      // Double-click the 3D model to isolate whatever is currently picked.
+      // The preceding single click has already set the selection, so we just
+      // promote it to isolation here.
+      $('#hf3d-stage').addEventListener('dblclick', () => {
+        const active = $('.av-step.is-active');
+        const id = active?.dataset.part;
+        if (id && id !== 'nanolab-assembly') isolateFromDblClick(id);
+      });
+    } catch (err) {
+      console.error('HexaFlow 3D init failed:', err);
+      $('#hf3d-loading').innerHTML =
+        `<span>Could not load the 3D model.<br><code>${(err && err.message) ? err.message : err}</code><br><small>The parts list and details below still work.</small></span>`;
+    }
+  })();
+
+  // ── Scroll → 3D bridge ──────────────────────────────────────────────────
+  // As each .av-step crosses an anchor line just below the sticky detail
+  // panel, highlight it in the 3D viewer. One-way (scroll → 3D); never scrolls
+  // the page. Respects the Isolate toolbar toggle so users who opted into
+  // isolation keep it while scrolling.
+  function bootScrollBridge() {
+    const steps = $$('.av-step');
+    if (!steps.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Only meaningful where the viewer is actually pinned. Below 1024px the
+    // grid is one column: the model is far above the list, so driving it from
+    // scroll changes something nobody can see while still paying for a
+    // material traversal and a panel rebuild per row.
+    const pinned = window.matchMedia('(min-width: 1024px)');
+
+    // The anchor line: the row nearest this y drives the model. The old
+    // -42%/-42% band straddled y=302–418 at 720px tall, but the sticky detail
+    // panel covers y=80–~360 — so the row being highlighted was usually
+    // underneath the panel describing it. Sit the band below the panel.
+    const stickyOffset = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue('--sticky-offset')) || 80;
+
+    let io = null;
+    const live = new Set();   // rows currently inside the band
+
+    function anchorY() {
+      const panel = $('#hf-detail');
+      const below = pinned.matches && panel ? panel.getBoundingClientRect().height : 0;
+      // Keep the anchor on screen even if the panel is unusually tall.
+      return Math.min(stickyOffset + below + 24, innerHeight * 0.75);
+    }
+
+    // Visible means "actually laid out": the search filter hides the
+    // .av-step-h wrapper, not the .av-step button, so checking the button's
+    // own inline display (as this used to) never matched and filtered-out
+    // rows kept driving the model.
+    const isVisible = (el) => el.offsetParent !== null;
+
+    // 19 rows over ~1200px of scroll is ~63px per part — a single wheel notch
+    // can cross two. Applying every crossing strobes the panel and re-traverses
+    // every material. Leading edge fires at once, then at most once per 110ms
+    // with a trailing pass so the final resting row always wins.
+    let last = 0, trailing = 0;
+    function apply() {
+      let best = null, bestD = Infinity;
+      const y = anchorY();
+      for (const el of live) {
+        if (!isVisible(el)) continue;
+        const r = el.getBoundingClientRect();
+        const d = Math.abs(r.top + r.height / 2 - y);
+        if (d < bestD) { bestD = d; best = el; }
+      }
+      const id = best?.dataset.part;
+      if (!id || id === currentScrollId) return;
+      if (performance.now() < claimUntil) return;   // a click owns it for now
+      currentScrollId = id;
+      setActive(id);
+      renderDetail(id);
+      viewer?.select(id, { isolate: isolateMode });
+    }
+    function schedule() {
+      const now = performance.now();
+      clearTimeout(trailing);
+      if (now - last >= 110) { last = now; apply(); }
+      trailing = setTimeout(() => { last = performance.now(); apply(); }, 120);
+    }
+
+    function connect() {
+      const y = anchorY();
+      const band = 90;
+      io = new IntersectionObserver((entries) => {
+        // Track membership across callbacks: IO only reports rows whose
+        // intersection *changed*, so choosing among `entries` alone could
+        // pick a row entering the far edge over one already sitting on the
+        // anchor. `live` holds every row currently in the band.
+        for (const e of entries) {
+          if (e.isIntersecting) live.add(e.target); else live.delete(e.target);
+        }
+        schedule();
+      }, {
+        rootMargin: `-${Math.round(y)}px 0px -${Math.round(Math.max(0, innerHeight - y - band))}px 0px`,
+        threshold: 0,
+      });
+      steps.forEach(s => io.observe(s));
+    }
+    function disconnect() { io?.disconnect(); io = null; live.clear(); }
+
+    const sync = () => { disconnect(); if (pinned.matches) connect(); };
+    sync();
+    pinned.addEventListener('change', sync);
+    // The band is expressed in px, so it has to be rebuilt when the viewport
+    // (or the panel's height) changes.
+    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(sync, 200); });
+  }
+
+  // ── 3D toolbar ──────────────────────────────────────────────────────────
+  $('#hf-wireframe').addEventListener('change', e => viewer?.setWireframe(e.target.checked));
+  $('#hf-labels').addEventListener('change', e => viewer?.setLabels(e.target.checked));
+  $('#hf-fasteners').addEventListener('change', e => viewer?.setFastenersVisible(e.target.checked));
+  $('#hf-isolate').addEventListener('change', e => {
+    isolateMode = e.target.checked;
+    viewer?.setIsolateMode(isolateMode);
+    // apply the new mode to the currently-active part
+    const active = $('.av-step.is-active');
+    if (active && viewer) viewer.select(active.dataset.part, { isolate: isolateMode });
+  });
+  $('#hf-explode').addEventListener('input', e => viewer?.setExplode(parseFloat(e.target.value)));
+  $('#hf-reset').addEventListener('click', () => {
+    viewer?.resetView();
+    $('#hf-explode').value = 0;
+    currentScrollId = null;
+    setActive('nanolab-assembly');
+    viewer?.select('nanolab-assembly', { isolate: false });
+  });
+  $('#hf-fullscreen').addEventListener('click', () => viewer?.toggleFullscreen());
+</script>
+
+<style>
+  .av { max-width: 72rem; margin: 0 auto; }
+  .av-intro { color: var(--hex-muted); line-height: 1.65; font-size: 0.95rem; margin: 0 0 1.5rem; max-width: 46rem; }
+  .av-intro strong { color: var(--hex-text); }
+
+  /* ── Pinned viewer + scrolling steps ──────────────────────────────────── */
+  .av-scroll-stage { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  @media (min-width: 1024px) {
+    .av-scroll-stage { grid-template-columns: 1.05fr 1fr; align-items: start; gap: 2rem; }
+    .av-viewer-pin {
+      position: sticky; top: var(--sticky-offset);
+      height: calc(100vh - var(--sticky-offset) - 1rem);
+      display: flex; flex-direction: column; gap: .75rem;
+    }
+    .av-viewer-pin .hf3d-host { aspect-ratio: auto; flex: 1; min-height: 0; }
+
+    /* A sticky element stops sticking at the bottom of its containing block,
+       and .av-steps IS the containing block — it ends at the last part row.
+       With tall cards that cost one part; with 44px rows the pin unstuck a
+       full viewer-height (624px ≈ 8 of 19 rows) before the list ended, so the
+       bottom 40% of the list highlighted a model sliding off screen. This
+       runway keeps the stage taller than the rows by exactly one pinned
+       viewer. */
+    .av-steps { padding-bottom: calc(100vh - var(--sticky-offset) - 1rem); }
+
+    .av-detail { position: sticky; top: var(--sticky-offset); z-index: 2; }
+  }
+
+  /* ── 3D viewer ─────────────────────────────────────────────────────────── */
+  .hf3d-host { position: relative; aspect-ratio: 4 / 3; border-radius: .9rem; overflow: hidden;
+    background: #060e1c; border: 1px solid var(--hex-line);
+    box-shadow: 0 18px 50px -20px rgba(0,0,0,0.8); }
+  .hf3d-stage { position: absolute; inset: 0; }
+  .hf3d-loading { position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: .75rem; color: var(--hex-muted);
+    font-size: .9rem; z-index: 2; text-align: center; padding: 1rem; }
+  .hf3d-loading code { color: #fda4af; font-size: .8rem; word-break: break-word; }
+  .hf3d-spin { width: 30px; height: 30px; border-radius: 50%;
+    border: 2px solid rgba(212,160,23,.25); border-top-color: var(--hex-gold);
+    animation: hf3d-spin 0.8s linear infinite; }
+  @keyframes hf3d-spin { to { transform: rotate(360deg); } }
+  .hf3d-hint { position: absolute; left: 50%; bottom: .6rem; transform: translateX(-50%);
+    font-size: .72rem; color: rgba(240,244,255,0.7); background: rgba(6,14,28,0.6);
+    border: 1px solid var(--hex-line); padding: .25rem .6rem; border-radius: 999px;
+    opacity: 0; transition: opacity .4s; pointer-events: none; white-space: nowrap; z-index: 2; }
+  .hf3d-labels { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .hf3d-label { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: .3rem;
+    font: 600 .68rem 'Inter', sans-serif; color: #f0f4ff; background: rgba(6,14,28,0.82);
+    border: 1px solid rgba(212,160,23,0.3); padding: .15rem .45rem; border-radius: .3rem;
+    white-space: nowrap; transform-origin: 50% 100%; pointer-events: none; }
+  .hf3d-label-dot { width: .45rem; height: .45rem; border-radius: 50%; }
+
+  .hf3d-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem;
+    padding: .6rem .8rem; background: var(--hex-card); border: 1px solid var(--hex-line); border-radius: .6rem; }
+  .hf3d-toolbar button { background: rgba(212,160,23,.1); border: 1px solid rgba(212,160,23,.25); color: var(--hex-gold);
+    border-radius: .4rem; padding: .4rem .75rem; font: 600 .8rem 'Inter', sans-serif; cursor: pointer; transition: background .15s; }
+  .hf3d-toolbar button:hover { background: rgba(212,160,23,.18); }
+  .hf3d-chk { display: inline-flex; align-items: center; gap: .35rem; color: #cbd5e1; font: 500 .8rem 'Inter', sans-serif; cursor: pointer; }
+  .hf3d-chk input { accent-color: var(--hex-gold); }
+  .hf3d-slider { display: inline-flex; align-items: center; gap: .4rem; color: #cbd5e1; font: 500 .8rem 'Inter', sans-serif; }
+  .hf3d-slider input[type=range] { accent-color: var(--hex-gold); width: 100px; }
+
+  /* ── Steps ─────────────────────────────────────────────────────────────── */
+  .av-steps { display: flex; flex-direction: column; gap: .35rem; }
+  .av-search { padding: .55rem .8rem; background: #060e1c;
+    border: 1px solid rgba(212,160,23,.2); border-radius: .5rem; color: #f0f4ff;
+    font: 500 .85rem 'Inter', sans-serif; }
+  .av-search:focus { outline: none; border-color: rgba(212,160,23,.5); }
+  .av-group { display: flex; flex-direction: column; gap: .2rem; }
+  .av-group-head { display: flex; align-items: center; gap: .5rem; padding-top: 1rem; }
+  .av-dot { width: .6rem; height: .6rem; border-radius: 50%; }
+  .av-group-name { font: 700 .72rem 'Space Grotesk', sans-serif; color: #fff; text-transform: uppercase; letter-spacing: .08em; }
+  .av-group-count { margin-left: auto; font-size: .68rem; color: var(--hex-muted-2); }
+  .av-group-blurb { font-size: .72rem; color: var(--hex-muted-2); margin: 0 0 .5rem; line-height: 1.5; max-width: 32rem; }
+
+  /* ── Compact part rows ────────────────────────────────────────────────
+     One line each. The explanation now lives in the sticky detail panel, so
+     the row only has to be a target — which also means the scroll→3D bridge
+     advances a part every ~44px instead of every screen-height. */
+  .av-step-h { margin: 0; }
+  .av-step {
+    width: 100%; display: grid; grid-template-columns: auto auto 1fr;
+    align-items: baseline; gap: .5rem; text-align: left;
+    background: none; border: 0; border-left: 2px solid transparent;
+    /* Deleting the stale `.av-step-role { margin: 0 0 .6rem }` override took
+       10px off every row, leaving a 34px click target. Pay it back as real
+       padding: back over the 40px hit-target floor, and the list keeps enough
+       length for the pinned viewer to have something to be pinned through. */
+    padding: .55rem .5rem .55rem .6rem; cursor: pointer; border-radius: .35rem;
+    color: var(--hex-text); font: inherit;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .av-step:hover { background: rgba(212,160,23,.06); }
+  .av-step.is-active { background: rgba(212,160,23,.1); border-left-color: var(--accent); }
+  .av-step-idx { font-size: .85rem; color: var(--accent); }
+  .av-step-name { font-size: .9rem; font-weight: 600; white-space: nowrap; }
+  .av-step-role {
+    font-size: .76rem; color: var(--hex-muted-2); margin: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+  }
+  .av-step:focus-visible { outline: 2px solid var(--hex-gold); outline-offset: 2px; }
+
+  /* ── Detail panel ─────────────────────────────────────────────────────
+     Sticky only where the viewer is also pinned (>=1024px, see the media
+     query above). Below that the viewer scrolls away, so a pinned panel is
+     just a 250–320px opaque block — a third of a phone screen — describing a
+     model the reader can no longer see. It scrolls with the list instead. */
+  .av-detail {
+    background: var(--hex-card); border: 1px solid var(--hex-line);
+    border-left: 3px solid var(--accent, var(--hex-gold));
+    border-radius: .75rem; padding: 1.1rem 1.25rem; margin-bottom: .5rem;
+  }
+  .av-detail-media { margin: -0.2rem 0 .85rem; }
+  .av-detail-media img {
+    width: 100%; max-height: 190px; object-fit: cover;
+    border-radius: .55rem; border: 1px solid var(--hex-line); display: block;
+  }
+  .av-detail-h { font-size: 1.05rem; font-weight: 700; color: var(--hex-text); margin: .15rem 0 .3rem; }
+  .av-detail-role { font: 600 .85rem 'Inter', sans-serif; color: var(--hex-gold); margin: 0 0 .5rem; }
+  .av-detail-desc { color: var(--hex-muted); line-height: 1.6; font-size: .86rem; margin: 0 0 .7rem; }
+
+  .av-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem; margin-bottom: .5rem; }
+  .av-crumb-btn { background: none; border: 0; color: #7090b8; font: 600 .78rem 'Inter', sans-serif; padding: 0; cursor: pointer; }
+  .av-crumb-btn:hover, .av-crumb-btn.is-active { color: var(--hex-gold); }
+  .av-crumb-sep { color: var(--hex-muted-2); margin: 0 .15rem; }
+  .av-tag { display: inline-block; font: 600 .68rem 'Space Grotesk', sans-serif; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    padding: .2rem .6rem; border-radius: 999px; margin-bottom: .6rem; }
+  /* NOTE: the old card layout's `.av-step-title` / `.av-step-idx` /
+     `.av-step-role` / `.av-step-desc` rules used to live here. They outranked
+     the compact-row rules above by source order and re-styled `.av-step-role`
+     as 0.95rem gold text with a 0.6rem bottom margin — bigger and louder than
+     the part name it sits next to. Deleted, not overridden: the compact-row
+     block above is now the only definition. */
+  .av-files { margin-top: .25rem; }
+  .av-files-sum { cursor: pointer; display: inline-flex; align-items: center; gap: .35rem;
+    font: 600 .76rem 'Inter', sans-serif; color: var(--hex-gold);
+    background: rgba(212,160,23,.08); border: 1px solid rgba(212,160,23,.25);
+    border-radius: .45rem; padding: .4rem .7rem; list-style: none; user-select: none;
+    transition: background .15s, border-color .15s; }
+  .av-files-sum::-webkit-details-marker { display: none; }
+  .av-files-sum::after { content: '▾'; font-size: .65rem; opacity: .65; transition: transform .2s ease; }
+  .av-files[open] .av-files-sum { background: rgba(212,160,23,.16); border-color: rgba(212,160,23,.4); }
+  .av-files[open] .av-files-sum::after { transform: rotate(180deg); }
+  .av-files-body { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+  .av-dl { display: inline-flex; align-items: center; gap: .3rem; padding: .4rem .7rem; border-radius: .45rem;
+    font: 600 .76rem 'Inter', sans-serif; text-decoration: none; background: rgba(212,160,23,.08);
+    border: 1px solid rgba(212,160,23,.25); color: var(--hex-gold); transition: background .15s; }
+  .av-dl:hover { background: rgba(212,160,23,.16); }
+  .av-dl-drawing { background: rgba(147,197,253,.08); border-color: rgba(147,197,253,.3); color: #93c5fd; }
+
+  @media (prefers-reduced-motion: reduce) { .av-step { transform: none !important; } }
+</style>

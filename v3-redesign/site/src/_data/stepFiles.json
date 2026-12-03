@@ -1,0 +1,129 @@
+{
+ "nanolab-assembly": {
+  "href": "/assets/step/hexaflow-nanolab-assembly-step.zip",
+  "bytes": 37488390,
+  "files": [
+   "Nanolab Assembly.STEP",
+   "Nanolab Assembly Closed.STEP"
+  ]
+ },
+ "nanolab-shell": {
+  "href": "/assets/step/hexaflow-nanolab-shell.step",
+  "bytes": 1119911,
+  "files": [
+   "Nanolab Shell.STEP"
+  ]
+ },
+ "back-door": {
+  "href": "/assets/step/hexaflow-back-door.step",
+  "bytes": 66847,
+  "files": [
+   "Back Door.STEP"
+  ]
+ },
+ "side-doors": {
+  "href": "/assets/step/hexaflow-side-doors.step",
+  "bytes": 66654,
+  "files": [
+   "Side Doors.STEP"
+  ]
+ },
+ "rockwool-window": {
+  "href": "/assets/step/hexaflow-rockwool-window.step",
+  "bytes": 49279,
+  "files": [
+   "Rockwoll Window.STEP"
+  ]
+ },
+ "tdc-assembly-v2": {
+  "href": "/assets/step/hexaflow-tdc-assembly-v2-step.zip",
+  "bytes": 15551783,
+  "files": [
+   "TDC Assembly V2.STEP"
+  ]
+ },
+ "tdc-bottom-v2": {
+  "href": "/assets/step/hexaflow-tdc-bottom-v2.step",
+  "bytes": 549882,
+  "files": [
+   "TDC Bottom V2.STEP"
+  ]
+ },
+ "resin-addin-tdc": {
+  "href": "/assets/step/hexaflow-resin-addin-tdc-step.zip",
+  "bytes": 15584880,
+  "files": [
+   "Resin Addin TDC.STEP"
+  ]
+ },
+ "substrate-grate": {
+  "href": "/assets/step/hexaflow-substrate-grate.step",
+  "bytes": 177890,
+  "files": [
+   "Substrate_Grate.STEP"
+  ]
+ },
+ "plant-clip-v2": {
+  "href": "/assets/step/hexaflow-plant-clip-v2.step",
+  "bytes": 28303,
+  "files": [
+   "Plant Clip V2.STEP"
+  ]
+ },
+ "camera-led-module": {
+  "href": "/assets/step/hexaflow-camera-led-module.step",
+  "bytes": 125782,
+  "files": [
+   "Camera+LED Module.STEP"
+  ]
+ },
+ "ball-socket-camera-mount": {
+  "href": "/assets/step/hexaflow-ball-socket-camera-mount.step",
+  "bytes": 112091,
+  "files": [
+   "Ball + Socket Camera Mount.STEP"
+  ]
+ },
+ "water-injection": {
+  "href": "/assets/step/hexaflow-water-injection.step",
+  "bytes": 63608,
+  "files": [
+   "Water Injection.STEP"
+  ]
+ },
+ "pump-adapter": {
+  "href": "/assets/step/hexaflow-pump-adapter.step",
+  "bytes": 30307,
+  "files": [
+   "Pump_Adapter.STEP"
+  ]
+ },
+ "soil-moisture-sensor": {
+  "href": "/assets/step/hexaflow-soil-moisture-sensor.step",
+  "bytes": 1495844,
+  "files": [
+   "Capacitive_Soil_Moisture_Sensor.STEP"
+  ]
+ },
+ "hexaflow-pcb": {
+  "href": "/assets/step/hexaflow-hexaflow-pcb-step.zip",
+  "bytes": 1209294,
+  "files": [
+   "HexaFlow_PCB.STEP"
+  ]
+ },
+ "usb-b-camera-clip": {
+  "href": "/assets/step/hexaflow-usb-b-camera-clip-step.zip",
+  "bytes": 255129,
+  "files": [
+   "USB-B-S-F-B-TH.STEP",
+   "USB-B-S-B-TH_B.STEP",
+   "USB-B-S-TH_P.STEP",
+   "USB-B-S-TH_S.STEP"
+  ]
+ },
+ "_all": {
+  "href": "/assets/step/hexaflow-all-parts-step.zip",
+  "bytes": 70787524
+ }
+}

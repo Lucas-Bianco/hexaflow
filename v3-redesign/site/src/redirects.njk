@@ -1,0 +1,22 @@
+---
+pagination:
+  data: redirects
+  size: 1
+  alias: r
+permalink: "{{ r.from }}/index.html"
+layout: false
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HexaFlow: this page has moved</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ ('/' + r.to) | url }}">
+<meta http-equiv="refresh" content="0; url={{ ('/' + r.to) | url }}">
+</head>
+<body>
+<p>This page has moved. <a href="{{ ('/' + r.to) | url }}">Go to the new page</a>.</p>
+</body>
+</html>

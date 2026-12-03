@@ -1,0 +1,125 @@
+---
+layout: false
+permalink: sources.html
+navId: sources
+title: "Sources & Credits"
+description: "What each claim on the HexaFlow site rests on, who made it, the NASA HUNCH credit, and plain notes on privacy and accessibility."
+---
+{% extends "layouts/base.njk" %}
+{% from "components.njk" import sechead %}
+{% block main %}
+
+{#- site colophon notes that changed because v3 is built differently from v2; every other note is v2's text unchanged -#}
+{% set colophonNotes = {
+  "Astro": "Static site framework behind the earlier 16-page version of this site",
+  "Three.js": "WebGL renderer powering the interactive Assembly Viewer",
+  "Lenis": "Smooth-scroll library behind the earlier version. Not used on this version",
+  "Tailwind CSS": "Utility layer behind the earlier version. Not used on this version"
+} %}
+{% set extraColophon = [
+  { title: "Eleventy", url: "https://www.11ty.dev", category: "Site Colophon", note: "Static site generator that builds this version into plain HTML files" },
+  { title: "Google Fonts", url: "https://fonts.google.com", category: "Site Colophon", note: "Instrument Serif, Newsreader, IBM Plex Mono and Reenie Beanie, the four typefaces on this site" }
+] %}
+
+  <section class="opening short dark" aria-labelledby="title">
+    <img src="{{ ('/assets/' + team.teamMeta.photo) | url }}" alt="{{ team.teamMeta.photoAlt }}" width="{{ team.teamMeta.photoW }}" height="{{ team.teamMeta.photoH }}">
+    <div class="opening-text">
+      <p class="label">People &middot; References</p>
+      <h1 id="title">Sources &amp; Credits</h1>
+      <p class="dek">Research references, programs, and documentation cited across every HexaFlow section. Good engineering shows its work. This page names the works consulted, links the ones with verified primary sources, and marks the ones still to come as coming soon.</p>
+    </div>
+    <p class="credit">{{ team.teamMeta.photoCaption }} Photo: HexaFlow team.</p>
+  </section>
+
+  <div class="sheet">
+    <p class="pagehead"><span>HexaFlow &middot; Sources &amp; Credits</span><span>page {{ (navId | neighbors).index | pad2 }} of {{ (navId | neighbors).total }}</span></p>
+
+    <section class="wrap sec" id="citation-status" aria-labelledby="cit-h">
+      {% call sechead("How to read this page", "Citation status", "cit-h") %}{% endcall %}
+      <div class="note-box src-note">
+        <p>{{ sources.sourcesNote | nodash }}</p>
+      </div>
+    </section>
+
+    <section class="wrap sec" id="sources" aria-labelledby="src-h">
+      {% call sechead("Research trail", "Sources by category", "src-h") %}{% endcall %}
+      <p class="lede src-lede">Grouped by the section of work they informed. Entries with an arrow link to a verified primary source. Entries tagged &ldquo;coming soon&rdquo; name the work consulted; full citations will be added after the team compiles them.</p>
+
+      {% set groups = sources.sources | groupby("category") %}
+      {% for cat, list in groups %}
+      <section class="src-cat" aria-labelledby="sc-{{ loop.index }}">
+        <h3 id="sc-{{ loop.index }}">{{ cat }}<small>{{ list | length }}{% if cat == "Site Colophon" %} + {{ extraColophon | length }}{% endif %}</small></h3>
+        <ul class="src-list">
+          {% for s in list %}
+          <li>
+            <p class="src-t">{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.title | nodash }}<span aria-hidden="true"> &#8599;</span></a>{% else %}{{ s.title | nodash }}{% endif %}{% if not s.url %}<span class="src-pend">coming soon</span>{% endif %}</p>
+            <p class="src-n">{{ (colophonNotes[s.title] if (cat == "Site Colophon" and colophonNotes[s.title]) else s.note) | nodash }}</p>
+            {% if s.url %}<p class="src-u">{{ s.url | replace("https://", "") | replace("http://", "") }}</p>{% endif %}
+          </li>
+          {% endfor %}
+          {% if cat == "Site Colophon" %}{% for s in extraColophon %}
+          <li>
+            <p class="src-t"><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.title }}<span aria-hidden="true"> &#8599;</span></a></p>
+            <p class="src-n">{{ s.note }}</p>
+            <p class="src-u">{{ s.url | replace("https://", "") }}</p>
+          </li>
+          {% endfor %}{% endif %}
+        </ul>
+      </section>
+      {% endfor %}
+    </section>
+
+    <section class="wrap sec" id="credits" aria-labelledby="team-h">
+      {% call sechead("Team &amp; credits", "The HexaFlow team", "team-h") %}{% endcall %}
+      <p class="lede src-lede">HexaFlow was built by a five-member student team from {{ team.teamMeta.school }} in {{ team.teamMeta.location }}, through the {{ team.teamMeta.program }} program.</p>
+      <ul class="src-team">
+        {% for m in team.team %}
+        <li><a href="{{ ('/team.html#' + (m.name | lower)) | url }}"><span class="in">{{ m.name | first }}</span><b>{{ m.name }}</b><span>{{ m.role }}</span></a></li>
+        {% endfor %}
+      </ul>
+      <p class="tm-fine">{{ team.teamMeta.subtitle }}. Photographs, CAD and drop-tower frames: HexaFlow team. Website built by Lucas.</p>
+    </section>
+
+    <section class="wrap sec" id="nasa-hunch" aria-labelledby="hunch-h">
+      {% call sechead("Program credit", "NASA HUNCH", "hunch-h") %}{% endcall %}
+      <div class="note-box src-note">
+        <p>HexaFlow was developed as part of <b>NASA HUNCH</b> (High School Students United with NASA to Create Hardware), a program that pairs student teams with NASA engineers to build flight-grade hardware and experiments. The team tested at the NASA Glenn 2.2-Second Drop Tower in Ohio.</p>
+      </div>
+    </section>
+
+    <section class="wrap sec" id="privacy" aria-labelledby="priv-h">
+      {% call sechead("Plain notes", "Privacy", "priv-h") %}{% endcall %}
+      <div class="two even">
+        <div class="prose">
+          <p class="lede">This site has no tracking, no cookies and no analytics. It has no accounts, no forms and no comments, so it collects nothing about you.</p>
+          <p>It does not store anything in your browser either, and it does not load advertising or social media scripts.</p>
+        </div>
+        <div class="prose">
+          <p>The four typefaces are hosted on this site itself, so opening a page does not contact any font service. The embedded YouTube videos (the PDR and the NASA Glenn interview) use YouTube&rsquo;s privacy-enhanced mode. The Gallery&rsquo;s link to the Google photo album and the source links on this page only open if you choose to follow them.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap sec" id="accessibility" aria-labelledby="a11y-h">
+      {% call sechead("Plain notes", "Accessibility", "a11y-h") %}{% endcall %}
+      <div class="two even">
+        <div class="prose">
+          <p class="lede">Every page can be used from the keyboard and is built from headings, lists and landmarks so a screen reader can move through it. Every page also works without JavaScript: the filters, the zoom viewer and the animations are extras, and the content under them is plain HTML.</p>
+          <ul class="a11y-list">
+            <li><b>Keyboard.</b> A skip link jumps past the menu. The gallery lightbox and the drawing viewer open and close from the keyboard, with arrow keys, plus and minus, and Escape.</li>
+            <li><b>Motion.</b> If your device asks for reduced motion, nothing animates: every drawing, count and highlight shows its finished state at once.</li>
+            <li><b>Images.</b> Photos and drawings have text descriptions. Captions credit the HexaFlow team.</li>
+          </ul>
+        </div>
+        <div class="prose">
+          <ul class="a11y-list">
+            <li><b>Phones.</b> The pages are built to fit a 375 px wide screen with no sideways scrolling.</li>
+            <li><b>Colour.</b> Text is dark on paper or light on dark, with one accent colour used for labels and links, never as the only way to tell things apart.</li>
+            <li><b>What we have not done.</b> The site has not had an outside accessibility audit. If something does not work for you, please tell the team.</li>
+          </ul>
+          <p>To report a problem with the site, email the team at <a href="mailto:{{ site.contactEmail }}">{{ site.contactEmail }}</a>.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+{% endblock %}

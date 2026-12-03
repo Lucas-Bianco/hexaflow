@@ -1,0 +1,73 @@
+{#- HexaFlow components. Import with:  {% from "components.njk" import figure, slot %}
+    Text arguments are trusted author copy and are rendered with | safe so entities such as &nbsp; work. -#}
+
+{#- Figure: image + "Fig. n" caption + credit. marks = JSON string of pen marks (see marked). -#}
+{% macro figure(src, alt, w, h, label, caption, credit="", marks="", seed=7, photo=true, dev=true, lazy=true, cls="") %}
+<figure class="{{ cls }}{% if dev %} dev{% endif %}">
+  {% if marks %}<div class="marked" {% if photo %}data-photo {% endif %}data-seed="{{ seed }}" data-marks='{{ marks | safe }}'>{% endif %}
+  <img src="{{ ('/assets/images/' + src) | url }}" alt="{{ alt }}" width="{{ w }}" height="{{ h }}"{% if lazy %} loading="lazy"{% endif %}>
+  {% if marks %}</div>{% endif %}
+  <figcaption><span class="fn">{{ label }}</span>{{ caption | safe }}{% if credit %} <span class="src">{{ credit | safe }}</span>{% endif %}</figcaption>
+</figure>
+{% endmacro %}
+
+{#- Pen mark host: wraps content (call block). Draws SVG circle/arrow/underline/label when scrolled into view. -#}
+{% macro marked(marks, seed=7, photo=false, inline=false, manual=false, id="") %}
+<div class="marked{% if inline %} inline{% endif %}"{% if id %} id="{{ id }}"{% endif %}{% if photo %} data-photo{% endif %}{% if manual %} data-manual{% endif %} data-seed="{{ seed }}" data-marks='{{ marks | safe }}'>{{ caller() }}</div>
+{% endmacro %}
+
+{#- Inline pen-marked word (underline/circle) -#}
+{% macro penword(text, marks, seed=3) %}<span class="marked inline" data-seed="{{ seed }}" data-marks='{{ marks | safe }}'>{{ text | safe }}</span>{% endmacro %}
+
+{#- Sidenote: margin note on desktop, inline on phones -#}
+{% macro sidenote(label="Note") %}<aside class="sidenote"><span class="hand">{{ label }}</span>{{ caller() }}</aside>{% endmacro %}
+
+{#- Data table: rows = [[th, td, td...], ...]; heads = [..] or empty -#}
+{% macro datatable(n, caption, heads, rows, cls="") %}
+<div class="tablewrap">
+<table class="data {{ cls }}{% if heads | length > 2 %} stack-sm{% endif %}">
+  <caption><b>Table {{ n }}</b>{{ caption | safe }}</caption>
+  {% if heads | length %}<thead><tr>{% for h in heads %}<th scope="col">{{ h | safe }}</th>{% endfor %}</tr></thead>{% endif %}
+  <tbody>
+  {% for r in rows %}<tr>{% for c in r %}{% if loop.first %}<th scope="row">{{ c | safe }}</th>{% else %}<td{% if heads | length > 2 %} data-label="{{ heads[loop.index0] | striptags }}"{% endif %}{% if loop.index0 == 1 and r | length > 2 %} class="v"{% elif loop.index0 == 2 %} class="n"{% endif %}>{{ c | safe }}</td>{% endif %}{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+
+{#- Note slot: was a placeholder for a team member's own words. Lucas, 2026-12-03: no time for the team to
+    write them, so it renders NOTHING. Calls are left in the pages so the slots can come back later. -#}
+{% macro slot(name, about, right=false, extra="") %}{% endmacro %}
+
+{#- Marked slot for a missing asset (video, frames, photo) -#}
+{% macro assetslot(text, small="Open item for the final site") %}
+<span class="slot asset"><span class="hand">[{{ text | safe }}]</span><small>{{ small }}</small></span>
+{% endmacro %}
+
+{#- Build-log date stamp (handwriting) -#}
+{% macro stamp(text, cls="") %}<p class="stamp {{ cls }}">{{ text | safe }}</p>{% endmacro %}
+
+{#- Counter cell: counts up once. circle = JSON pen marks to circle the number. -#}
+{% macro counter(value, dp, unit, label, note, marks="", seed=11) %}
+<div class="num-cell">
+  {% if marks %}<div class="marked inline" data-seed="{{ seed }}" data-marks='{{ marks | safe }}'>{% endif %}
+  <p class="num-big"><span data-count="{{ value }}" data-dp="{{ dp }}">{{ value }}</span>{% if unit %}<small>{{ unit }}</small>{% endif %}</p>
+  {% if marks %}</div>{% endif %}
+  <p class="num-l">{{ label | safe }}</p><p class="num-n">{{ note | safe }}</p>
+</div>
+{% endmacro %}
+
+{#- Highlighter phrase -#}
+{% macro hl(text) %}<mark class="hl">{{ text | safe }}</mark>{% endmacro %}
+
+{#- Project length: static fallback text, month count added by main.js -#}
+{% macro since(label="Since September 2025") %}<span class="since" data-since="2025-09">{{ label }}</span>{% endmacro %}
+
+{#- Section head -#}
+{% macro sechead(num, title, id) %}
+<div class="sec-head"><span class="num">{{ num | safe }}</span><h2 id="{{ id }}">{{ title | safe }}</h2>{{ caller() if caller else "" }}</div>
+{% endmacro %}
+
+{#- Hand-drawn current-tab underline -#}
+{% macro ink() %}<svg class="tab-ink" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1.5 6.5 C 14 2.5, 28 8.5, 44 5 S 78 3.5, 98.5 6" pathLength="1"/></svg>{% endmacro %}

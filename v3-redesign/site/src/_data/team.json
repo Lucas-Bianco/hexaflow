@@ -1,0 +1,35 @@
+{
+  "team": [
+    {
+      "name": "Aidan",
+      "role": "Project Manager & Embedded Systems Lead"
+    },
+    {
+      "name": "Nate",
+      "role": "Correspondent & Lead ASGSR Presenter"
+    },
+    {
+      "name": "Sabrina",
+      "role": "Note Taker & Substrate Lead"
+    },
+    {
+      "name": "Maddie",
+      "role": "Modularity Lead"
+    },
+    {
+      "name": "Lucas",
+      "role": "Web Development Lead"
+    }
+  ],
+  "teamMeta": {
+    "school": "Tri-County RVTHS",
+    "program": "NASA HUNCH",
+    "location": "Franklin, Massachusetts",
+    "subtitle": "Tri-County RVTHS · Franklin, Massachusetts",
+    "photo": "/images/team-fdr.jpg",
+    "photoW": 2000,
+    "photoH": 1500,
+    "photoAlt": "The five HexaFlow team members in matching black pullovers with the hexagon logo, standing beside their display board and the nanolab hardware on a NASA HUNCH table",
+    "photoCaption": "The HexaFlow team with their display at the NASA HUNCH Final Design Review."
+  }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} | HexaFlow</title>
+<meta name="description" content="{{ description or 'HexaFlow: a NASA HUNCH nanolab from Tri-County RVTHS that moves water to plant roots in free-fall with hexagonal capillary channels copied from the thorny devil lizard.' }}">
+<link rel="icon" href="{{ '/assets/images/logo-gold-64.png' | url }}" type="image/png">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}?v={{ buildId }}">
+<script>document.documentElement.classList.add("js");</script>
+<script src="{{ '/assets/js/main.js' | url }}?v={{ buildId }}" defer></script>
+</head>
+<body data-base="{{ '/' | url }}" data-page="{{ navId }}">
+<a class="skip" href="#main">Skip to content</a>
+{% set nb = navId | neighbors %}
+{% include "partials/header.njk" %}
+
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+
+{% include "partials/pager.njk" %}
+{% include "partials/footer.njk" %}
+</body>
+</html>
